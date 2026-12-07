@@ -33,7 +33,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 <h1>تدريب المحادثة بالإنجليزي</h1>
 <p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="wr">كتابة</button><button data-t="kd">أطفال</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="wr">كتابة</button><button data-t="kd">أطفال</button><button data-t="qz">اختبارات</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
@@ -388,12 +388,12 @@ function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0
 function shadow(){const SENT=LV[lvl],key=lvl+'_sh',d=(P.sh&&P.sh[key])||{},done=Object.values(d).filter(x=>x.reps>=3).length,cur=d[si]||{reps:0,best:0},s=SENT[si];
  $('#view').innerHTML=lvsel()+`<div class="mute">أتممت ${done} من ${SENT.length} جمل</div><div class="bar"><i style="width:${100*done/SENT.length}%"></i></div>
  <div class="card"><div class="mute">جملة ${si+1} / ${SENT.length}${cur.best?' · أفضل نتيجة '+cur.best+'%':''}</div><div class="en">${esc(s[0])}</div><div class="ar">${s[1]}</div><div id="c">${ctl()}</div>
- <div class="row"><button class="b" id="rep">كررتها ✔ (${cur.reps}/3)</button></div><div class="tip">💡 ${s[2]}</div></div>
+ <div class="row"><button class="b" id="rep">كررتها ✔ (${cur.reps}/3)</button></div><div class="tip">💡 ${s[2]}</div><div id="drb"></div></div>
  <div class="row"><button class="b" id="pv" ${si==0?'disabled':''}>السابقة</button><button class="b" id="nx" ${si==SENT.length-1?'disabled':''}>التالية</button></div>`;
- lvwire();const upd=f=>{P.sh=P.sh||{};P.sh[key]=P.sh[key]||{};const c=P.sh[key][si]||{reps:0,best:0};f(c);P.sh[key][si]=c;save()};
+ drillUI($('#drb'),s[0]);lvwire();const upd=f=>{P.sh=P.sh||{};P.sh[key]=P.sh[key]||{};const c=P.sh[key][si]||{reps:0,best:0};f(c);P.sh[key][si]=c;save()};
  wire($('#c'),s[0],p=>{upd(c=>c.best=Math.max(c.best,p))});
  $('#rep').onclick=()=>{upd(c=>c.reps++);shadow()};
- $('#pv').onclick=()=>{si--;shadow()};$('#nx').onclick=()=>{si++;shadow()}}
+ $('#pv').onclick=()=>{si--;drM=null;drS=0;shadow()};$('#nx').onclick=()=>{si++;drM=null;drS=0;shadow()}}
 function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri];
  $('#view').innerHTML=lvsel()+`<div class="card"><div class="row"><label>النص: <select id="sel">${R.map((x,i)=>`<option value="${i}" ${i==ri?'selected':''}>${x[0]}</option>`).join('')}</select></label></div>
  <div class="para">${esc(r[1])}</div><details><summary class="mute">الترجمة بالعربي</summary><div class="ar">${r[2]}</div></details><div id="c">${ctl()}</div>
@@ -404,7 +404,7 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['','c3','اختبارات قصيرة','قريبًا']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
  $('#view').innerHTML=`<div class="hero"><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -595,7 +595,44 @@ function kids(){
   draw();return}
  if(kdM=='chants'){$('#view').innerHTML=kdHead('أناشيد')+KCH.map((c,i)=>`<div class="card"><b>${c[0]}</b><div class="para">${esc(c[1])}</div><div class="row"><button class="b" data-c="${i}">🔊 اسمع</button><button class="b" data-cs="${i}">ببطء</button></div></div>`).join('');
   $('#kb').onclick=back;document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>speak(KCH[b.dataset.c][1],.8));document.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>speak(KCH[b.dataset.cs][1],.55))}}
-function show(){({kd:kids,wr:writing,wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
+
+let drM=null,drS=0;
+function drillSteps(text,mode){const w=text.split(/\s+/);const n=w.length;
+ if(mode=='back'){return w.map((_,i)=>({show:w.slice(n-1-i).join(' '),say:w.slice(n-1-i).join(' '),target:w.slice(n-1-i).join(' ')}))}
+ if(mode=='fwd'){return w.map((_,i)=>({show:w.slice(0,i+1).join(' '),say:w.slice(0,i+1).join(' '),target:w.slice(0,i+1).join(' ')}))}
+ if(mode=='fade'){const out=[];for(let k=0;k<=4;k++){const hide=Math.round(n*k/4);const idx=w.map((_,i)=>i).filter(i=>i%2==0||k==4);const hs=new Set(idx.slice(0,Math.round(idx.length*k/4)));
+   out.push({show:w.map((x,i)=>hs.has(i)?'____':x).join(' '),say:text,target:text})}return out}
+ if(mode=='slow'){return [{show:text,say:text,target:text,rate:.5,label:'ببطء جدًا'},{show:text,say:text,target:text,rate:.7,label:'ببطء'},{show:text,say:text,target:text,rate:1,label:'سرعة طبيعية'}]}
+ return []}
+function drillUI(box,text){
+ const names={back:'ابنِ من الآخر',fwd:'ابنِ من الأول',fade:'الكلمات تختفي',slow:'من البطيء للطبيعي'};
+ box.innerHTML=`<div class="card" style="background:#f7f4ec"><b>تدريب متدرج</b><div class="row">${Object.keys(names).map(k=>`<button class="b ${drM==k?'p':''}" data-dm="${k}">${names[k]}</button>`).join('')}</div><div id="dr"></div></div>`;
+ box.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{drM=b.dataset.dm;drS=0;drillUI(box,text)});
+ if(!drM)return;const steps=drillSteps(text,drM);if(drS>=steps.length){$('#dr').innerHTML='<div class="tip">خلصت التدريب! جرب وضع تاني أو الجملة كاملة بالمايك.</div>';return}
+ const s=steps[drS];$('#dr').innerHTML=`<div class="mute">خطوة ${drS+1} / ${steps.length}${s.label?' · '+s.label:''}</div><div class="en" style="font-size:1.25rem">${esc(s.show)}</div><div class="row"><button class="b" id="dl">🔊 اسمع</button><button class="b p" id="dm">🎙 كررها</button><button class="b" id="dn">التالية ←</button></div><div id="do"></div>`;
+ const play=()=>speak(s.say,s.rate||+(P.spd||.9));$('#dl').onclick=play;$('#dn').onclick=()=>{drS++;drillUI(box,text)};
+ const mb=$('#dm');mb.onclick=()=>record(s.target,$('#do'),mb,null)}
+function bank(){return UN.flatMap(u=>u.w)}
+let qzK=null,qzL=[],qzI=0,qzOk=0,qzMiss=[];
+function quizzes(){const st=(P.qz=P.qz||{});
+ if(!qzK){$('#view').innerHTML=lvsel()+`<div class="grid">${[['gram','c1','قواعد (مستوى '+lvl+')','٥ أسئلة مع الشرح'],['vocab','c2','مفردات','١٠ كلمات عشوائية'],['listen','c3','اسمع واختار','اسمع الكلمة واختار معناها'],['hard','c4','كلماتي الصعبة','مراجعة ما غلطت فيه']].map(c=>`<button class="sc ${c[1]}" data-q="${c[0]}"><b>${c[2]}</b><span>${c[3]}${st[c[0]]!=null?' · أفضل '+st[c[0]]+'%':''}</span></button>`).join('')}</div>`;
+  lvwire();document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>startQ(b.dataset.q));return}
+ const it=qzL[qzI];
+ if(!it){const pct=Math.round(100*qzOk/qzL.length);st[qzK]=Math.max(st[qzK]||0,pct);const hd=(P.wd=P.wd||{}).hard=(P.wd.hard||[]);qzMiss.filter(m=>m&&!hd.includes(m)).forEach(m=>hd.push(m));save();
+  $('#view').innerHTML=`<div class="card"><h2 style="margin:0">${pct}%</h2><div>${qzOk} من ${qzL.length}</div><div class="tip">${pct>=80?'ممتاز!':'راجع وحاول تاني.'}</div><div class="row"><button class="b p" id="qa">أعد</button><button class="b" id="qh">كل الاختبارات</button></div></div>`;
+  $('#qa').onclick=()=>startQ(qzK);$('#qh').onclick=()=>{qzK=null;quizzes()};return}
+ $('#view').innerHTML=`<div class="card"><div class="mute">سؤال ${qzI+1} / ${qzL.length}</div><div class="bar"><i style="width:${100*qzI/qzL.length}%"></i></div>
+ <div class="en">${esc(it.q)}</div>${it.say?'<div class="row"><button class="b" id="qs">🔊</button></div>':''}<div class="row" style="${it.ltr?'direction:ltr':''}">${it.o.map((o,k)=>`<button class="b" data-o="${k}">${esc(o)}</button>`).join('')}</div><div id="qf"></div></div>`;
+ if(it.say){$('#qs').onclick=()=>speak(it.say,.8);setTimeout(()=>speak(it.say,.8),300)}
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===it.a;if(ok)qzOk++;else qzMiss.push(it.word);document.querySelectorAll('[data-o]').forEach((x,k)=>{x.disabled=true;if(k==it.a)x.style.background='#d9f0e0'});if(!ok)b.style.background='#f8d9d6';$('#qf').innerHTML=it.exp?`<div class="tip">${it.exp}</div>`:'';setTimeout(()=>{qzI++;quizzes()},it.exp?2200:900)})}
+function startQ(k){qzK=k;qzI=0;qzOk=0;qzMiss=[];const sh=a=>a.slice().sort(()=>Math.random()-.5);const all=bank();
+ const wq=(w,say)=>{const o=[w[1]];for(const p of sh(all)){if(o.length>=4)break;if(!o.includes(p[1]))o.push(p[1])}const oo=sh(o);return{q:say?'🔊 اختار المعنى':w[0],say:say?w[0]:null,o:oo,a:oo.indexOf(w[1]),word:w[0]}};
+ if(k=='gram'){const L=sh(PT.filter(t=>t[0]==lvl)).slice(0,5);qzL=L.map(t=>{const o=sh(t[2].map((x,i)=>[x,i]));return{q:t[1],o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]==t[3]),ltr:1,exp:'الإجابة الصحيحة: '+esc(t[2][t[3]])}})}
+ else if(k=='vocab')qzL=sh(all).slice(0,10).map(w=>wq(w,false));
+ else if(k=='listen')qzL=sh(all).slice(0,10).map(w=>wq(w,true));
+ else{const hd=(P.wd&&P.wd.hard)||[];const hw=all.filter(w=>hd.includes(w[0]));if(!hw.length){qzK=null;$('#view').innerHTML='<div class="card"><div class="tip">مفيش كلمات صعبة لسه. علّم كلمات بالنجمة في تبويب الكلمات أو اعمل اختبار مفردات.</div><div class="row"><button class="b" id="qh">رجوع</button></div></div>';$('#qh').onclick=quizzes;return}qzL=sh(hw).slice(0,10).map(w=>wq(w,false))}
+ quizzes()}
+function show(){({qz:()=>{qzK=null;quizzes()},kd:kids,wr:writing,wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
 if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
 if(window.speechSynthesis)speechSynthesis.getVoices();
