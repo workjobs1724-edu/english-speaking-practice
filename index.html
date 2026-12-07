@@ -32,7 +32,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 <h1>تدريب المحادثة بالإنجليزي</h1>
 <p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
@@ -213,6 +213,45 @@ C1:[["To what extent should individuals be held responsible for climate change?"
 };
 const LINKS=["because","but","however","so","and","although","then","finally","also","on the other hand","for example","consequently","whereas","nevertheless","first","besides"];
 
+const UN=[
+{lv:"A1",t:"Family and friends",ta:"الأسرة والأصدقاء",w:[
+["mother","أم","My mother cooks dinner every day."],["father","أب","My father drives to work."],["brother","أخ","My brother plays football."],["sister","أخت","My sister is ten years old."],["friend","صديق","He is my best friend."],["teacher","معلم","The teacher is kind."],["baby","طفل رضيع","The baby is sleeping."],["neighbour","جار","Our neighbour is very friendly."],["family","أسرة","I love my family."],["grandmother","جدة","My grandmother tells nice stories."]],
+s:"My family is small. My mother is a teacher and my father drives a bus. My brother and my sister go to school with me. Our neighbour has a baby, and my grandmother loves him. Every Friday, my best friend visits our family.",sa:"أسرتي صغيرة. أمي معلمة وأبي يسوق باص. أخي وأختي يروحوا المدرسة معي. جارنا عنده طفل رضيع وجدتي بتحبه. كل جمعة صديقي المفضل يزور أسرتنا."},
+{lv:"A1",t:"Food and drink",ta:"الأكل والشرب",w:[
+["bread","خبز","I eat bread for breakfast."],["rice","أرز","We have rice and chicken for lunch."],["water","مياه","Please give me a glass of water."],["milk","لبن","The children drink milk."],["apple","تفاحة","She eats an apple every day."],["egg","بيضة","I want one egg, please."],["cheese","جبنة","He likes cheese sandwiches."],["tea","شاي","My father drinks tea in the morning."],["fish","سمك","We eat fish on Friday."],["hungry","جعان","I am very hungry."]],
+s:"Today I am hungry. For breakfast I eat bread, cheese and an egg. I drink tea, and my sister drinks milk. For lunch, we have rice and fish. After lunch, I eat an apple and drink a lot of water.",sa:"النهارده أنا جعان. في الفطار باكل عيش وجبنة وبيضة. أشرب شاي وأختي تشرب لبن. في الغدا بناكل أرز وسمك. بعد الغدا باكل تفاحة وأشرب مياه كتير."},
+{lv:"A1",t:"Daily actions",ta:"أفعال يومية",w:[
+["wake up","يستيقظ","I wake up at six."],["eat","يأكل","We eat dinner together."],["go","يذهب","I go to school by bus."],["study","يذاكر","She studies English at night."],["play","يلعب","They play in the garden."],["read","يقرأ","He reads a book every evening."],["sleep","ينام","The baby sleeps early."],["work","يعمل","My father works in a bank."],["walk","يمشي","I walk to the shop."],["help","يساعد","I help my mother at home."]],
+s:"I wake up early every day. I eat breakfast and go to school. After school I study and play with my friends. In the evening I help my mother and read a book. At night I sleep early.",sa:"بصحى بدري كل يوم. بفطر وأروح المدرسة. بعد المدرسة بذاكر وألعب مع أصحابي. بالليل بساعد أمي وأقرأ كتاب. وبنام بدري."},
+{lv:"A1",t:"Places and things",ta:"أماكن وأشياء",w:[
+["house","بيت","Our house is near the park."],["school","مدرسة","My school is big."],["shop","محل","The shop opens at nine."],["street","شارع","The street is very busy."],["car","سيارة","My uncle has a new car."],["table","طاولة","The book is on the table."],["door","باب","Please close the door."],["window","شباك","Open the window, it is hot."],["city","مدينة","Cairo is a big city."],["park","حديقة","We play in the park."]],
+s:"I live in a house near the park. In my city, the streets are busy and there are many shops and cars. My school is not far. At home, I do my homework at the table, next to the window. When I finish, I close the door and go to play.",sa:"أنا ساكن في بيت جنب الحديقة. في مدينتي الشوارع زحمة وفيها محلات وعربيات كتير. مدرستي مش بعيدة. في البيت بحل الواجب على الطاولة جنب الشباك. لما أخلص أقفل الباب وأروح ألعب."},
+{lv:"A2",t:"Travel",ta:"السفر",w:[
+["ticket","تذكرة","I bought a train ticket."],["airport","مطار","The airport is far from the city."],["luggage","أمتعة","My luggage is very heavy."],["passport","جواز سفر","Don't forget your passport."],["journey","رحلة","The journey takes four hours."],["hotel","فندق","We stayed in a small hotel."],["arrive","يصل","We arrive at ten o'clock."],["leave","يغادر","The train leaves at noon."],["map","خريطة","Look at the map."],["tourist","سائح","Many tourists visit Egypt."]],
+s:"Last summer, we planned a journey to Alexandria. I bought the tickets and packed my luggage. At the station, a tourist asked me for a map. We arrived in the afternoon, and the hotel was near the sea. The next morning, the train left late, but we enjoyed the trip.",sa:"الصيف اللي فات خططنا لرحلة للإسكندرية. اشتريت التذاكر وجهزت الشنط. في المحطة سائح طلب مني خريطة. وصلنا العصر والفندق كان جنب البحر. تاني يوم القطار اتأخر لكن استمتعنا بالرحلة."},
+{lv:"A2",t:"Health",ta:"الصحة",w:[
+["headache","صداع","I have a headache."],["medicine","دواء","Take this medicine twice a day."],["fever","حرارة","The child has a fever."],["cough","كحة","He has a bad cough."],["tired","متعب","I feel tired today."],["healthy","صحي","Fruit is healthy."],["pain","ألم","I have a pain in my back."],["rest","راحة","You need to rest."],["hospital","مستشفى","My uncle works in a hospital."],["advice","نصيحة","The doctor gave me good advice."]],
+s:"Yesterday I felt tired and I had a headache. My mother said I had a fever, so we went to the hospital. The doctor gave me some medicine and good advice: rest, drink water and eat healthy food. Now I do not have any pain, but I still have a little cough.",sa:"إمبارح كنت تعبان وعندي صداع. أمي قالت إن عندي حرارة فروحنا المستشفى. الدكتور إداني دوا ونصيحة: ارتاح واشرب مياه وكل أكل صحي. دلوقتي مفيش ألم بس لسه عندي كحة بسيطة."},
+{lv:"A2",t:"Shopping and money",ta:"التسوق والفلوس",w:[
+["price","سعر","What is the price of this shirt?"],["cheap","رخيص","This bag is cheap."],["expensive","غالي","That phone is too expensive."],["pay","يدفع","I pay by card."],["change","باقي الحساب","Here is your change."],["discount","خصم","There is a ten percent discount."],["customer","عميل","The customer wants a bigger size."],["size","مقاس","What size do you wear?"],["receipt","إيصال","Keep the receipt."],["buy","يشتري","I want to buy new shoes."]],
+s:"On Saturday, I went shopping with my sister. I wanted to buy new shoes, but the first shop was expensive. In the second shop, there was a discount, and the price was cheap. The shop assistant asked about my size. I paid, took my change and kept the receipt.",sa:"يوم السبت رحت أتسوق مع أختي. كنت عايز أشتري جزمة جديدة لكن المحل الأول غالي. في المحل التاني كان فيه خصم والسعر رخيص. البائع سألني عن مقاسي. دفعت وخدت الباقي واحتفظت بالإيصال."},
+{lv:"A2",t:"Weather and seasons",ta:"الطقس والفصول",w:[
+["weather","طقس","The weather is nice today."],["sunny","مشمس","It is sunny and hot."],["rainy","ممطر","It is rainy in winter."],["cloudy","غائم","The sky is cloudy."],["windy","عاصف / فيه رياح","It is very windy today."],["cold","بارد","I feel cold."],["hot","حار","The summer is hot."],["winter","شتاء","I love winter."],["summer","صيف","We travel in summer."],["season","فصل","Spring is my favourite season."]],
+s:"In my country, the summer is hot and sunny, and the winter is cold and sometimes rainy. Today the weather is cloudy and windy, so I wear a jacket. My favourite season is spring because it is not too hot and not too cold.",sa:"في بلدي الصيف حار ومشمس والشتا بارد وساعات مطر. النهارده الطقس غائم وفيه رياح فلبست جاكيت. فصلي المفضل الربيع لأنه مش حار قوي ولا بارد قوي."},
+{lv:"B1",t:"Work and careers",ta:"العمل والمهن",w:[
+["salary","راتب","He receives his salary every month."],["employee","موظف","The company has fifty employees."],["manager","مدير","The manager called a meeting."],["deadline","موعد نهائي","The deadline is Friday."],["experience","خبرة","She has five years of experience."],["apply","يتقدم (لوظيفة)","I want to apply for this job."],["career","مسار مهني","He wants a career in medicine."],["colleague","زميل عمل","My colleague helped me."],["responsible","مسؤول","I am responsible for the stock."],["promote","يرقّي","They promoted him last year."]],
+s:"Omar has ten years of experience and works for a large company. His manager is happy with him because he always meets the deadline. His colleagues respect him, and last year they promoted him. Now he is responsible for twelve employees, and his salary is much better. He says a good career needs patience.",sa:"عمر عنده عشر سنين خبرة ويشتغل في شركة كبيرة. مديره راضي عنه لأنه دايمًا بيلتزم بالموعد. زمايله بيحترموه وفي السنة اللي فاتت رقّوه. دلوقتي مسؤول عن اتناشر موظف ومرتبه أحسن. بيقول إن المسار المهني الناجح محتاج صبر."},
+{lv:"B1",t:"Technology",ta:"التكنولوجيا",w:[
+["device","جهاز","This device is very useful."],["download","يحمّل","I will download the app."],["password","كلمة سر","Never share your password."],["battery","بطارية","My battery is almost empty."],["screen","شاشة","The screen is too bright."],["website","موقع إلكتروني","Visit our website."],["software","برنامج","We use new software at work."],["connect","يتصل","I cannot connect to the internet."],["update","تحديث","Please update your phone."],["online","عبر الإنترنت","She studies online."]],
+s:"Last night my laptop would not connect to the internet. I checked the battery, restarted the device and tried to update the software. Finally I downloaded a new version from the official website. I also changed my password, because I do not want anyone to use my account.",sa:"إمبارح بالليل اللابتوب ما رضيش يتصل بالإنترنت. فحصت البطارية وعملت ريستارت للجهاز وحاولت أحدّث البرنامج. في الآخر نزلت نسخة جديدة من الموقع الرسمي. وغيرت كلمة السر كمان لأني مش عايز حد يستخدم حسابي."},
+{lv:"B1",t:"Education",ta:"التعليم",w:[
+["subject","مادة","Maths is my favourite subject."],["exam","امتحان","The exam starts at nine."],["degree","شهادة جامعية","She has a degree in engineering."],["scholarship","منحة","He won a scholarship to study abroad."],["lecture","محاضرة","The lecture was interesting."],["assignment","واجب / تكليف","I must finish my assignment tonight."],["improve","يحسّن","I want to improve my English."],["knowledge","معرفة","Reading increases your knowledge."],["graduate","يتخرج","He will graduate next year."],["achieve","يحقق","You can achieve your goals."]],
+s:"Sara studies engineering and her favourite subject is physics. Before the exam, she attended every lecture and finished each assignment. She wants to improve her knowledge, so she applied for a scholarship abroad. If she achieves her goal, she will graduate with a strong degree.",sa:"سارة بتدرس هندسة ومادتها المفضلة الفيزياء. قبل الامتحان حضرت كل المحاضرات وخلصت كل الواجبات. عايزة تحسّن معرفتها فقدمت على منحة بره. لو حققت هدفها هتتخرج بشهادة قوية."},
+{lv:"B1",t:"Opinions and feelings",ta:"الآراء والمشاعر",w:[
+["opinion","رأي","In my opinion, it is a good idea."],["agree","يوافق","I agree with you."],["disagree","يختلف","I disagree with that."],["worried","قلقان","She is worried about the test."],["proud","فخور","He is proud of his son."],["disappointed","محبط","We were disappointed with the result."],["excited","متحمس","I am excited about the trip."],["confident","واثق","Be confident when you speak."],["nervous","متوتر","I feel nervous before interviews."],["support","يدعم","My family supports me."]],
+s:"Before the interview, Hana felt nervous and worried. Her family supported her, and her father said he was proud of her. In her opinion, the best way to feel confident is to practise. After the interview she was excited, because the manager agreed that her answers were excellent.",sa:"قبل المقابلة هناء كانت متوترة وقلقانة. أسرتها دعمتها وأبوها قال إنه فخور بيها. في رأيها أحسن طريقة للثقة هي التدريب. بعد المقابلة كانت متحمسة لأن المدير وافق إن إجاباتها ممتازة."}
+];
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const $=s=>document.querySelector(s);
 let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
@@ -262,7 +301,7 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['','c6','آيلتس','قريبًا'],['','c1','تعلّم الكتابة','قريبًا'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['','c2','تعلّم الكتابة','قريبًا'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
  $('#view').innerHTML=`<div class="hero"><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -354,7 +393,41 @@ function coach(){const C=COACH[lvl];if(chI>=C.length)chI=0;const q=C[chI];
   const sents=txt.split(/[.!?]+/).filter(s=>s.trim()).length,uniq=new Set(w).size;
   const row=(ok,t)=>`<div class="${ok?'ok':'no'}" style="text-decoration:none">${ok?'✔':'✖'} ${t}</div>`;
   $('#fb').innerHTML=`<div class="res">${row(n>=target,`الطول: ${n} كلمة (المطلوب ${target}+)`)}${row(sents>=3,`عدد الجمل: ${sents} (حاول 3 على الأقل)`)}${row(kw.length>=2,`كلمات مفتاحية استخدمتها: ${kw.length}/${q[1].length}${kw.length?' ('+kw.join(', ')+')':''}`)}${row(ln.length>=1,`روابط: ${ln.length?ln.join(', '):'جرب because / but / however'}`)}${row(uniq/n>.6,`تنوع الكلمات: ${Math.round(100*uniq/n)}% كلمات غير مكررة`)}<div class="mute">قارن إجابتك بالنموذجية واسمعها وقلدها.</div></div>`};}
-function show(){({cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
+
+let wU=0,wM='learn',qs=null;
+function wdState(){P.wd=P.wd||{};return P.wd}
+function words(){const st=wdState();const doneCount=UN.filter((u,i)=>st['u'+i]&&st['u'+i].q>=80).length,total=UN.reduce((a,u)=>a+u.w.length,0);
+ $('#view').innerHTML=`<div class="mute">${total} كلمة في ${UN.length} وحدات. وحدات خلصتها بنسبة ٨٠٪ أو أكثر: ${doneCount}</div><div class="bar"><i style="width:${100*doneCount/UN.length}%"></i></div>
+ <div class="grid">${UN.map((u,i)=>`<button class="sc c${(i%6)+1}" data-u="${i}"><b>${i+1}. ${u.t}</b><span>${u.ta} · ${u.lv}${st['u'+i]&&st['u'+i].q!=null?' · أفضل اختبار '+st['u'+i].q+'%':''}</span></button>`).join('')}</div>
+ ${hardList()}`;
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{wU=+b.dataset.u;wM='learn';unit()});
+ const hb=$('#hard');if(hb)hb.onclick=()=>{unit(true)}}
+function hardList(){const h=(P.wd&&P.wd.hard)||[];return h.length?`<div class="card"><b>كلمات صعبة عليك (${h.length})</b><div class="row">${h.slice(0,30).map(x=>`<span class="tip" style="padding:4px 10px">${esc(x)}</span>`).join('')}</div></div>`:''}
+function unit(){const u=UN[wU];
+ $('#view').innerHTML=`<div class="row"><button class="b" id="bk">← كل الوحدات</button></div>
+ <div class="card"><div class="mute">وحدة ${wU+1} · ${u.lv}</div><h2 style="margin:0">${u.t} <span class="mute">${u.ta}</span></h2>
+ <div class="row"><button class="b ${wM=='learn'?'p':''}" data-m="learn">الكلمات</button><button class="b ${wM=='story'?'p':''}" data-m="story">القصة</button><button class="b ${wM=='quiz'?'p':''}" data-m="quiz">اختبار</button></div></div><div id="uv"></div>`;
+ $('#bk').onclick=words;document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{wM=b.dataset.m;unit()});
+ if(wM=='learn')learnW(u);else if(wM=='story')storyW(u);else quizW(u)}
+function learnW(u){const st=wdState();const hard=st.hard||[];
+ $('#uv').innerHTML=u.w.map((w,i)=>`<div class="card" style="padding:12px"><div class="row" style="justify-content:space-between"><div class="en" style="font-size:1.2rem">${esc(w[0])}</div><div class="ar"><b>${w[1]}</b></div></div>
+ <div class="en" style="font-size:1rem;font-weight:400">${esc(w[2])}</div><div class="row"><button class="b" data-l="${i}">🔊 كلمة</button><button class="b" data-e="${i}">🔊 مثال</button><button class="b" data-h="${i}">${hard.includes(w[0])?'★ صعبة':'☆ علّمها صعبة'}</button></div></div>`).join('');
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>speak(u.w[b.dataset.l][0],.8));
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>speak(u.w[b.dataset.e][2],+(P.spd||.9)));
+ document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const s=wdState();s.hard=s.hard||[];const w=u.w[b.dataset.h][0];const k=s.hard.indexOf(w);if(k>=0)s.hard.splice(k,1);else s.hard.push(w);save();learnW(u)})}
+function storyW(u){
+ $('#uv').innerHTML=`<div class="card"><div class="para">${esc(u.s).split(/(?<=[.!?]) /).map(x=>x).join(' ')}</div><details><summary class="mute">الترجمة بالعربي</summary><div class="ar">${u.sa}</div></details><div id="c">${ctl()}</div>
+ <div class="mute">الكلمات المستخدمة: ${u.w.map(w=>w[0]).join(' · ')}</div></div>`;
+ wire($('#uv #c'),u.s)}
+function quizW(u){const all=UN.flatMap(x=>x.w);let i=0,ok=0;const items=u.w.map(w=>w).sort(()=>Math.random()-.5);const miss=[];
+ const q=()=>{if(i>=items.length){const pct=Math.round(100*ok/items.length);const st=wdState();const k='u'+wU;st[k]=st[k]||{};st[k].q=Math.max(st[k].q||0,pct);st.hard=(st.hard||[]).concat(miss.filter(m=>!(st.hard||[]).includes(m)));save();
+  $('#uv').innerHTML=`<div class="card"><h2 style="margin:0">${pct}%</h2><div>${ok} من ${items.length}. ${pct>=80?'ممتاز!':'راجع الكلمات وحاول تاني.'}</div>${miss.length?`<div class="tip">أُضيفت للكلمات الصعبة: ${miss.join(', ')}</div>`:''}<div class="row"><button class="b p" id="rt">أعد الاختبار</button></div></div>`;$('#rt').onclick=()=>quizW(u);return}
+  const it=items[i];const opts=[it[1]];const pool=all.filter(a=>a[1]!==it[1]).sort(()=>Math.random()-.5);for(const p of pool){if(opts.length>=4)break;if(!opts.includes(p[1]))opts.push(p[1])}opts.sort(()=>Math.random()-.5);
+  $('#uv').innerHTML=`<div class="card"><div class="mute">سؤال ${i+1} / ${items.length}</div><div class="bar"><i style="width:${100*i/items.length}%"></i></div><div class="en">${esc(it[0])}</div><div class="row"><button class="b" id="pw">🔊</button></div><div class="row">${opts.map(o=>`<button class="b" data-o="${esc(o)}">${o}</button>`).join('')}</div><div id="fbk"></div></div>`;
+  $('#pw').onclick=()=>speak(it[0],.8);
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const good=b.dataset.o===it[1];if(good)ok++;else miss.push(it[0]);document.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===it[1])x.style.background='#d9f0e0'});if(!good)b.style.background='#f8d9d6';setTimeout(()=>{i++;q()},900)})};
+ q()}
+function show(){({wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
 if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
 if(window.speechSynthesis)speechSynthesis.getVoices();
