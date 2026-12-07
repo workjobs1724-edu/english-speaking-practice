@@ -34,7 +34,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 <div id="warn"></div>
 <div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
-<footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك.<div class="by">محمد مصباح</div></footer>
+<footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
 <script>
 const SENT=[
@@ -180,7 +180,7 @@ function record(target,out,btn,onDone){
  r.onend=()=>{rec=null;btn.textContent='🎙 سجّل صوتك';btn.classList.remove('rec');if(got){out.innerHTML=resHTML(target,got);onDone&&onDone(score(target,got).pct)}};
  try{r.start()}catch(e){rec=null}
 }
-function ctl(text){return `<div class="row"><button class="b" data-a="l">🔊 استمع</button><button class="b" data-a="s">ببطء</button><button class="b p" data-a="r">🎙 سجّل صوتك</button></div><div class="out"></div>`}
+function ctl(text){return `<div class="row"><button class="b" data-a="l">🔊 استمع</button><button class="b" data-a="s">ببطء</button><button class="b p" data-a="r">🎙 سجّل صوتك</button></div><div class="out"></div><div class="mute" style="line-height:1.5">ملحوظة عن الميكروفون: المتصفح ممكن يبعت صوتك لخدمة التعرف على الكلام التابعة له عشان يحوّله لنص. الميكروفون اختياري، والاستماع والتكرار شغالين من غيره. النسبة مجرد مطابقة تقريبية للكلمات، مش تشخيص للنطق.</div>`}
 function wire(box,text,onDone){const out=box.querySelector('.out');
  box.querySelector('[data-a=l]').onclick=()=>speak(text,+(P.spd||.9));box.querySelector('[data-a=s]').onclick=()=>speak(text,.55);
  const b=box.querySelector('[data-a=r]');b.onclick=()=>record(text,out,b,onDone)}
