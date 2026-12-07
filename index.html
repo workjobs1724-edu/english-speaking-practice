@@ -32,7 +32,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 <h1>تدريب المحادثة بالإنجليزي</h1>
 <p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="wr">كتابة</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
@@ -252,6 +252,99 @@ s:"Sara studies engineering and her favourite subject is physics. Before the exa
 s:"Before the interview, Hana felt nervous and worried. Her family supported her, and her father said he was proud of her. In her opinion, the best way to feel confident is to practise. After the interview she was excited, because the manager agreed that her answers were excellent.",sa:"قبل المقابلة هناء كانت متوترة وقلقانة. أسرتها دعمتها وأبوها قال إنه فخور بيها. في رأيها أحسن طريقة للثقة هي التدريب. بعد المقابلة كانت متحمسة لأن المدير وافق إن إجاباتها ممتازة."}
 ];
 
+const WR=[
+{lv:"A1",t:"About me",ta:"جملة عن نفسي",goal:"تكتب 5 جمل بسيطة عن نفسك.",
+ex:"My name is Sara. I am twelve years old. I live in Cairo. I like football and reading. I have a brother.",
+ph:["My name is ...","I am ... years old.","I live in ...","I like ...","I have ..."],
+tpl:"My name is ____. I am ____ years old. I live in ____. I like ____. I have ____.",
+task:"اكتب 5 جمل عن نفسك.",min:20,must:["my name","i am","i live","i like"],
+fix:[["She like apples.",["She likes apples.","She liking apples.","She like apple."],0],["I am from egypt.",["I am from egypt","I am from Egypt.","i am from Egypt."],1]]},
+{lv:"A1",t:"My day",ta:"يومي",goal:"تصف روتينك اليومي بالترتيب.",
+ex:"I wake up at six. First, I eat breakfast. Then I go to school. After school, I do my homework. At night, I sleep.",
+ph:["I wake up at ...","First, ...","Then, ...","After that, ...","At night, ..."],
+tpl:"I wake up at ____. First, I ____. Then I ____. After school, I ____. At night, I ____.",
+task:"اكتب عن يومك بـ 5 جمل باستخدام first / then / after.",min:25,must:["first","then","after"],
+fix:[["I goes to school at seven.",["I go to school at seven.","I going to school at seven.","I gone to school at seven."],0],["He eat breakfast at six.",["He eat breakfast at six.","He eats breakfast at six.","He eating breakfast at six."],1]]},
+{lv:"A1",t:"My family",ta:"أسرتي",goal:"تعرّف بأفراد أسرتك.",
+ex:"I have a small family. My father is a doctor. My mother is a teacher. I have one sister. She is ten.",
+ph:["I have a ... family.","My father is a ...","My mother is a ...","I have one brother / sister.","He / She is ..."],
+tpl:"I have a ____ family. My father is a ____. My mother is a ____. I have ____. He/She is ____.",
+task:"اكتب عن أسرتك.",min:25,must:["my father","my mother","i have"],
+fix:[["My mother are a teacher.",["My mother is a teacher.","My mother am a teacher.","My mother be a teacher."],0],["I have two brother.",["I have two brother.","I have two brothers.","I has two brothers."],1]]},
+{lv:"A2",t:"Email to a friend",ta:"رسالة لصديق",goal:"تكتب رسالة قصيرة غير رسمية.",
+ex:"Hi Omar,\nHow are you? I am writing to tell you about my weekend. I went to the beach with my family, and we had a great time. Would you like to come next time?\nBest wishes,\nAli",
+ph:["Hi ...,","How are you?","I am writing to tell you about ...","We had a great time.","Would you like to ...?","Best wishes,"],
+tpl:"Hi ____,\nHow are you? I am writing to tell you about ____. ____. Would you like to ____?\nBest wishes,\n____",
+task:"اكتب رسالة لصديق عن آخر إجازة لك.",min:40,must:["hi","how are you","best wishes"],
+fix:[["Yesterday I go to the cinema.",["Yesterday I went to the cinema.","Yesterday I going to the cinema.","Yesterday I goed to the cinema."],0],["She is taller then me.",["She is taller then me.","She is taller than me.","She is more tall than me."],1]]},
+{lv:"A2",t:"Describing a place",ta:"وصف مكان",goal:"تصف مكانك المفضل بـ 6 جمل.",
+ex:"My favourite place is the park near my house. It is big and green. There are many trees and a small lake. I go there every Friday with my friends. We play football and talk. I love it because it is quiet.",
+ph:["My favourite place is ...","It is ... and ...","There is / There are ...","I go there ...","I love it because ..."],
+tpl:"My favourite place is ____. It is ____ and ____. There are ____. I go there ____. I love it because ____.",
+task:"اكتب عن مكان تحبه.",min:40,must:["my favourite","there is","because"],
+fix:[["There is many books on the table.",["There is many books on the table.","There are many books on the table.","There be many books on the table."],1],["I like it because it is quiet",["I like it because it is quiet.","I like it because is quiet.","I like it because it quiet."],0]]},
+{lv:"A2",t:"A short story",ta:"قصة قصيرة",goal:"تحكي حدثًا في الماضي بترتيب.",
+ex:"Last Friday, I went to the market with my father. First, we bought vegetables. Then we saw an old friend. We talked for an hour. Finally, we went home and ate lunch together.",
+ph:["Last ..., I went to ...","First, ...","Then, ...","Suddenly, ...","Finally, ..."],
+tpl:"Last ____, I went to ____. First, ____. Then ____. Finally, ____.",
+task:"احكِ ما حدث في آخر يوم جمعة أو أجازة.",min:45,must:["first","then","finally"],
+fix:[["We eated lunch at two.",["We eated lunch at two.","We ate lunch at two.","We eat lunch at two."],1],["She don't like fish.",["She doesn't like fish.","She don't likes fish.","She not like fish."],0]]},
+{lv:"B1",t:"Opinion paragraph",ta:"فقرة رأي",goal:"تعرض رأيًا بسببين ومثال.",
+ex:"In my opinion, students should wear school uniforms. Firstly, uniforms make everyone equal, so nobody feels poor. Secondly, they save time in the morning. For example, I do not need to choose clothes every day. Therefore, I believe uniforms are a good idea.",
+ph:["In my opinion, ...","Firstly, ... Secondly, ...","For example, ...","However, ...","Therefore, ..."],
+tpl:"In my opinion, ____. Firstly, ____. Secondly, ____. For example, ____. Therefore, ____.",
+task:"اكتب رأيك: هل يجب أن يكون الواجب المدرسي أقل؟",min:60,must:["in my opinion","firstly","for example","therefore"],
+fix:[["If I will have time, I will help you.",["If I will have time, I will help you.","If I have time, I will help you.","If I had time, I will help you."],1],["He has lived here since five years.",["He has lived here for five years.","He has lived here since five years.","He lives here since five years."],0]]},
+{lv:"B1",t:"Formal email",ta:"إيميل رسمي",goal:"تكتب إيميلًا مهذبًا لطلب معلومة.",
+ex:"Dear Mr Hassan,\nI am writing to ask about the English course that starts in January. Could you please tell me the price and the time of the classes? I would also like to know if there is a placement test.\nThank you for your help.\nYours sincerely,\nMona Ahmed",
+ph:["Dear Mr / Ms ...,","I am writing to ask about ...","Could you please tell me ...?","I would also like to know ...","Thank you for your help.","Yours sincerely,"],
+tpl:"Dear ____,\nI am writing to ask about ____. Could you please tell me ____? I would also like to know ____.\nThank you for your help.\nYours sincerely,\n____",
+task:"اكتب إيميلًا لمعهد تسأل عن دورة.",min:55,must:["dear","i am writing to","could you please","yours"],
+fix:[["Can you give me the information?",["Could you please give me the information?","Give me the information.","You must give me information."],0],["I look forward to hear from you.",["I look forward to hear from you.","I look forward to hearing from you.","I look forward to heard from you."],1]]},
+{lv:"B1",t:"Describing a person",ta:"وصف شخص",goal:"تصف شخصية ومظهرًا وسبب الإعجاب.",
+ex:"My uncle Khaled is a tall man with short grey hair. He is very generous and funny. He always helps people who have problems. When I was a child, he taught me to swim. I admire him because he never gives up.",
+ph:["... is a tall / short man / woman with ...","He / She is very ...","He / She always ...","When I was a child, ...","I admire him / her because ..."],
+tpl:"____ is a ____ person with ____. He/She is very ____ and ____. He/She always ____. I admire him/her because ____.",
+task:"اكتب عن شخص تعتبره قدوة.",min:55,must:["because","always","very"],
+fix:[["She is the more intelligent in the class.",["She is the most intelligent in the class.","She is the more intelligent in the class.","She is most intelligent in class."],0],["He told me that he is tired.",["He told me that he was tired.","He told me that he is tired.","He said me that he was tired."],0]]},
+{lv:"B2",t:"Advantages and disadvantages",ta:"إيجابيات وسلبيات",goal:"توازن بين الإيجابيات والسلبيات في مقال قصير.",
+ex:"Working from home has both advantages and disadvantages. On the one hand, it saves commuting time and gives people flexibility. On the other hand, it can be isolating, and some employees find it hard to switch off. Overall, the benefits outweigh the drawbacks, provided that companies support their staff.",
+ph:["... has both advantages and disadvantages.","On the one hand, ... On the other hand, ...","Moreover, ...","Overall, ...","provided that ..."],
+tpl:"____ has both advantages and disadvantages. On the one hand, ____. On the other hand, ____. Overall, ____.",
+task:"اكتب عن إيجابيات وسلبيات الدراسة أونلاين.",min:80,must:["on the one hand","on the other hand","overall"],
+fix:[["Despite of the rain, we went out.",["Despite of the rain, we went out.","Despite the rain, we went out.","Despite it rained, we went out."],1],["The number of students have increased.",["The number of students have increased.","The number of students has increased.","The numbers of student has increased."],1]]},
+{lv:"B2",t:"Report a problem",ta:"تقرير / شكوى",goal:"تكتب شكوى منظمة وتطلب حلًا.",
+ex:"Dear Sir or Madam,\nI am writing to complain about the laptop I bought from your store on 3 March. The screen stopped working after two days. I contacted your customer service, but nobody replied. I would appreciate it if you could replace the laptop or give me a refund as soon as possible.\nYours faithfully,\nKarim Samir",
+ph:["I am writing to complain about ...","I contacted ..., but ...","I would appreciate it if you could ...","as soon as possible","Yours faithfully,"],
+tpl:"Dear Sir or Madam,\nI am writing to complain about ____. ____. I would appreciate it if you could ____.\nYours faithfully,\n____",
+task:"اكتب شكوى عن طلب متأخر.",min:70,must:["i am writing to complain","i would appreciate","yours faithfully"],
+fix:[["I wish I have more time.",["I wish I have more time.","I wish I had more time.","I wish I would have more time."],1],["Neither of the answers are correct.",["Neither of the answers is correct.","Neither of the answers are correct.","Neither answers is correct."],0]]},
+{lv:"B2",t:"Cause and effect",ta:"سبب ونتيجة",goal:"تشرح أسباب ظاهرة ونتائجها.",
+ex:"Traffic jams in big cities are caused by several factors. Firstly, the number of cars has increased dramatically. In addition, public transport is often unreliable. As a result, people spend hours on the road, which leads to stress and pollution.",
+ph:["... is caused by ...","as a result","which leads to ...","In addition, ...","owing to ..."],
+tpl:"____ is caused by several factors. Firstly, ____. In addition, ____. As a result, ____, which leads to ____.",
+task:"اكتب أسباب ونتائج ارتفاع الأسعار.",min:70,must:["caused by","as a result","leads to"],
+fix:[["The rise of prices lead to protests.",["The rise in prices leads to protests.","The rise of prices lead to protests.","The rising prices leading to protests."],0],["Due to he was ill, he stayed home.",["Due to he was ill, he stayed home.","Because he was ill, he stayed home.","Because of he was ill, he stayed home."],1]]},
+{lv:"C1",t:"Argumentative essay",ta:"مقال جدلي",goal:"تبني حجة بمقدمة وحجج وتفنيد وخاتمة.",
+ex:"It is often argued that universities should focus on employability. While this view has merit, it overlooks the broader purpose of higher education. Critical thinking, for instance, cannot be measured by job placement alone. Admittedly, graduates need practical skills; nevertheless, a curriculum driven solely by the labour market risks producing narrow specialists. In conclusion, institutions should strike a balance between the two.",
+ph:["It is often argued that ...","While this view has merit, ...","Admittedly, ...; nevertheless, ...","for instance","In conclusion, ..."],
+tpl:"It is often argued that ____. While this view has merit, ____. Admittedly, ____; nevertheless, ____. In conclusion, ____.",
+task:"اكتب مقالًا قصيرًا عن دور التقنية في التعليم.",min:110,must:["while","admittedly","nevertheless","in conclusion"],
+fix:[["Not only he apologised, but he also paid.",["Not only he apologised, but he also paid.","Not only did he apologise, but he also paid.","Not only he did apologise, but also paid."],1],["Had I known, I would have told you.",["Had I known, I would have told you.","If I had known, I would told you.","Had I knew, I would tell you."],0]]},
+{lv:"C1",t:"Summarising",ta:"التلخيص",goal:"تلخص نصًا بأسلوبك دون نسخ.",
+ex:"The article argues that remote work boosts productivity but weakens team bonds. It cites a survey in which 70% of employees preferred flexible schedules, yet many reported feeling isolated. The author concludes that hybrid models offer the best compromise.",
+ph:["The article argues that ...","It cites ...","According to the author, ...","yet / although","The author concludes that ..."],
+tpl:"The text argues that ____. It points out that ____. According to the author, ____. The author concludes that ____.",
+task:"لخّص في 3 جمل فكرة نص قرأته مؤخرًا.",min:50,must:["argues","concludes"],
+fix:[["The author say that prices will rise.",["The author says that prices will rise.","The author say that prices will rises.","The author saying prices will rise."],0],["It was suggested to reduce taxes.",["It was suggested that taxes be reduced.","It was suggested reduce taxes.","It suggested that reduce taxes."],0]]},
+{lv:"C1",t:"Report with recommendations",ta:"تقرير بتوصيات",goal:"تكتب تقريرًا بنتائج وتوصيات.",
+ex:"Purpose: This report evaluates the current staff training programme.\nFindings: Most participants found the sessions useful; however, scheduling was a recurring problem.\nRecommendations: It is recommended that sessions be held during working hours and that follow-up support be provided.",
+ph:["Purpose: This report evaluates ...","Findings: ...","It is recommended that ...","be provided / be held","In view of ..."],
+tpl:"Purpose: This report evaluates ____.\nFindings: ____; however, ____.\nRecommendations: It is recommended that ____.",
+task:"اكتب تقريرًا قصيرًا عن مشكلة في مدرستك أو شركتك.",min:70,must:["purpose","findings","recommend"],
+fix:[["It is recommended that he attends the course.",["It is recommended that he attends the course.","It is recommended that he attend the course.","It is recommended he to attend the course."],1],["The findings indicates a problem.",["The findings indicates a problem.","The findings indicate a problem.","The finding indicate problem."],1]]}
+];
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const $=s=>document.querySelector(s);
 let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
@@ -281,7 +374,7 @@ function wire(box,text,onDone){const out=box.querySelector('.out');
  const b=box.querySelector('[data-a=r]');b.onclick=()=>record(text,out,b,onDone)}
 let tab="hm",si=0,ri=0,lvl=P.lvl||"A1";
 function lvsel(){return `<div class="row"><label>المستوى: <select id="lv">${Object.keys(LV).map(k=>`<option ${k==lvl?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
-function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0;ri=0;cvS=0;cvT=0;cvRes=[];chI=0;show()}}
+function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0;ri=0;cvS=0;cvT=0;cvRes=[];chI=0;wrI=0;show()}}
 function shadow(){const SENT=LV[lvl],key=lvl+'_sh',d=(P.sh&&P.sh[key])||{},done=Object.values(d).filter(x=>x.reps>=3).length,cur=d[si]||{reps:0,best:0},s=SENT[si];
  $('#view').innerHTML=lvsel()+`<div class="mute">أتممت ${done} من ${SENT.length} جمل</div><div class="bar"><i style="width:${100*done/SENT.length}%"></i></div>
  <div class="card"><div class="mute">جملة ${si+1} / ${SENT.length}${cur.best?' · أفضل نتيجة '+cur.best+'%':''}</div><div class="en">${esc(s[0])}</div><div class="ar">${s[1]}</div><div id="c">${ctl()}</div>
@@ -301,7 +394,7 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['','c2','تعلّم الكتابة','قريبًا'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
  $('#view').innerHTML=`<div class="hero"><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -427,7 +520,39 @@ function quizW(u){const all=UN.flatMap(x=>x.w);let i=0,ok=0;const items=u.w.map(
   $('#pw').onclick=()=>speak(it[0],.8);
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const good=b.dataset.o===it[1];if(good)ok++;else miss.push(it[0]);document.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===it[1])x.style.background='#d9f0e0'});if(!good)b.style.background='#f8d9d6';setTimeout(()=>{i++;q()},900)})};
  q()}
-function show(){({wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
+
+let wrI=0;
+function wrState(){P.wr=P.wr||{};return P.wr}
+function writing(){const st=wrState();const L=WR.filter(x=>x.lv==lvl);
+ const done=WR.filter((x,i)=>st[i]&&st[i].done).length;
+ $('#view').innerHTML=lvsel()+`<div class="mute">دروس أتممتها: ${done} من ${WR.length}</div><div class="bar"><i style="width:${100*done/WR.length}%"></i></div>
+ <div class="grid">${WR.map((x,i)=>({x,i})).filter(o=>o.x.lv==lvl).map(({x,i})=>`<button class="sc c${(i%6)+1}" data-w="${i}"><b>${x.t}</b><span>${x.ta}${st[i]&&st[i].done?' · ✔ تم':''}</span></button>`).join('')}</div>`;
+ lvwire();document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wrI=+b.dataset.w;lesson()})}
+function lesson(){const x=WR[wrI],st=wrState(),s=st[wrI]||{};
+ $('#view').innerHTML=`<div class="row"><button class="b" id="bk">← الدروس</button></div>
+ <div class="card"><div class="mute">${x.lv}</div><h2 style="margin:0">${x.t} <span class="mute">${x.ta}</span></h2><div class="ar">الهدف: ${x.goal}</div></div>
+ <div class="card"><b>مثال</b><div class="para" style="white-space:pre-line">${esc(x.ex)}</div><div class="row"><button class="b" id="lx">🔊 اسمعه</button></div></div>
+ <div class="card"><b>عبارات مفيدة</b><div class="row" dir="ltr">${x.ph.map(p=>`<span class="tip" dir="ltr" style="padding:4px 10px;direction:ltr;text-align:left">${esc(p)}</span>`).join('')}</div><b>قالب جاهز</b><div class="para" style="white-space:pre-line;background:#f1efe8;padding:10px;border-radius:12px">${esc(x.tpl)}</div></div>
+ <div class="card"><b>تمرين: اختار الجملة الصحيحة</b>${x.fix.map((f,k)=>`<div><div class="en" style="font-size:1.05rem;color:#b3261e">${esc(f[0])}</div><div class="row" dir="ltr">${f[1].map((o,j)=>`<button class="b" data-f="${k}-${j}">${esc(o)}</button>`).join('')}</div><div id="fx${k}"></div></div>`).join('')}</div>
+ <div class="card"><b>اكتب أنت</b><div class="ar">${x.task} (حد أدنى ${x.min} كلمة)</div><textarea id="ta" dir="ltr" rows="7" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)"></textarea>
+ <div class="row"><button class="b p" id="chk">راجع كتابتي</button><button class="b" id="mic">🎙 أملِ بصوتك</button></div><div id="fb"></div>
+ <div class="mute">المراجعة قواعد بسيطة (طول، كابيتال، نقطة، عبارات مطلوبة) مش تصحيح كامل للنحو. قارن مع المثال وراجع بنفسك.</div></div>`;
+ $('#ta').value=s.text||'';
+ $('#bk').onclick=writing;$('#lx').onclick=()=>speak(x.ex,+(P.spd||.9));
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const[k,j]=b.dataset.f.split('-').map(Number);const ok=j===x.fix[k][2];$('#fx'+k).innerHTML=`<div class="${ok?'ok':'no'}" style="text-decoration:none">${ok?'✔ صح':'✖ جرب تاني'}</div>`});
+ $('#ta').oninput=()=>{const s=wrState();s[wrI]=Object.assign(s[wrI]||{},{text:$('#ta').value});save()};
+ $('#mic').onclick=()=>{if(!SR){$('#fb').innerHTML='<div class="warn">التسجيل غير مدعوم هنا. اكتب بنفسك.</div>';return}
+  if(rec){rec.stop();return}const r=new SR();rec=r;r.lang='en-US';r.continuous=true;let g='';const mb=$('#mic');mb.textContent='⏹ وقف';
+  r.onresult=e=>{g=[...e.results].map(z=>z[0].transcript).join(' ');$('#ta').value=g;$('#ta').oninput()};
+  r.onerror=e=>{$('#fb').innerHTML='<div class="warn">'+(e.error==='not-allowed'?'المايك مش مسموح. اكتب بنفسك.':'تعذر التسجيل: '+e.error)+'</div>'};
+  r.onend=()=>{rec=null;mb.textContent='🎙 أملِ بصوتك'};try{r.start()}catch(e){rec=null}};
+ $('#chk').onclick=()=>{const t=$('#ta').value.trim();if(!t){$('#fb').innerHTML='<div class="warn">اكتب الأول.</div>';return}
+  const w=norm(t),low=t.toLowerCase(),n=w.length;const row=(ok,m)=>`<div class="${ok?'ok':'no'}" style="text-decoration:none">${ok?'✔':'✖'} ${m}</div>`;
+  const sents=t.split(/(?<=[.!?])\s+|\n+/).filter(z=>z.trim());const caps=sents.every(z=>/^[A-Z]/.test(z.trim())||/^[^A-Za-z]/.test(z.trim()));const dots=/[.!?]$/.test(t);
+  const miss=x.must.filter(m=>!low.includes(m));const lowI=/(^|[^A-Za-z])i([^A-Za-z']|$)/.test(t);
+  $('#fb').innerHTML=`<div class="res">${row(n>=x.min,`الطول: ${n} كلمة (المطلوب ${x.min}+)`)}${row(caps,'بداية كل جملة بحرف كبير')}${row(dots,'الكتابة منتهية بعلامة ترقيم')}${row(!lowI,'حرف I كبير دايمًا')}${row(miss.length==0,miss.length?'ناقص عبارات مطلوبة: '+miss.join(', '):'استخدمت كل العبارات المطلوبة')}</div>`;
+  if(n>=x.min&&miss.length==0&&caps&&dots){const s=wrState();s[wrI]=Object.assign(s[wrI]||{},{done:1,text:t});save();$('#fb').innerHTML+='<div class="tip">ممتاز، الدرس اتحسب ✔</div>'}}}
+function show(){({wr:writing,wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
 if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
 if(window.speechSynthesis)speechSynthesis.getVoices();
