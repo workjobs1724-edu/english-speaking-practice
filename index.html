@@ -32,7 +32,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 <h1>تدريب المحادثة بالإنجليزي</h1>
 <p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
@@ -157,6 +157,62 @@ const PT=[
 ["C1","Not until the results came out ___ how serious it was.",["I realised","did I realise","I did realise","realised I"],1],
 ["C1","I'd rather you ___ smoke in here.",["don't","didn't","won't","not"],1]];
 
+const CV={
+A1:[
+["At a cafe","في الكافيه",[
+ ["Hello! What would you like to drink?",["I would like a tea, please.","Tea, please.","Can I have a tea, please?"],"اطلب مشروب"],
+ ["Sure. Would you like sugar?",["Yes, one sugar, please.","No, thank you.","Yes, please."],"قل نعم أو لا"],
+ ["Here you are. That is five pounds.",["Here you are. Thank you.","Thank you very much."],"ادفع واشكره"]]],
+["Meeting someone","التعارف",[
+ ["Hi! What is your name?",["My name is Ali.","I am Ali.","Hello, my name is Ali."],"قل اسمك"],
+ ["Nice to meet you. Where are you from?",["I am from Egypt.","I'm from Egypt.","Nice to meet you too. I am from Egypt."],"قل بلدك"],
+ ["Great! Do you like English?",["Yes, I like English.","Yes, I do.","Yes, I like it very much."],"قل رأيك"]]]],
+A2:[
+["Asking for directions","السؤال عن الطريق",[
+ ["Excuse me, can I help you?",["Yes, please. Where is the bus station?","Yes, I am looking for the bus station.","Could you tell me where the bus station is?"],"اسأل عن محطة الباص"],
+ ["It is straight ahead, then turn left at the bank.",["Straight ahead and turn left. Is it far?","Thank you. Is it far from here?"],"اسأل إن كانت بعيدة"],
+ ["No, it is about five minutes on foot.",["Thank you very much for your help.","Great, thanks a lot."],"اشكره"]]],
+["At the doctor","عند الدكتور",[
+ ["Good morning. What seems to be the problem?",["I have a headache and a sore throat.","I don't feel well. I have a headache."],"اشرح الأعراض"],
+ ["How long have you had it?",["Since Monday.","I have had it for three days."],"قل من متى"],
+ ["You should rest and drink warm water. Take this medicine twice a day.",["Thank you, doctor. I will do that.","Okay, twice a day. Thank you."],"وافق واشكره"]]]],
+B1:[
+["Job interview","مقابلة عمل",[
+ ["Thank you for coming. Can you tell me a little about yourself?",["I graduated in 2018 and I have worked as a sales assistant since then.","I am a hard-working person and I have three years of experience in sales."],"عرّف بنفسك"],
+ ["Why do you want to work for our company?",["I would like to learn new skills and take more responsibility.","Your company has a great reputation and I want to grow with it."],"قل لماذا تريد الوظيفة"],
+ ["What is your biggest strength?",["I work well in a team and I always meet deadlines.","I am organised and I learn quickly."],"قل نقطة قوتك"]]],
+["Hotel problem","مشكلة في الفندق",[
+ ["Reception, how can I help you?",["Hello, there is a problem with the air conditioning in my room.","Hi, the air conditioning in my room is not working."],"اشرح المشكلة"],
+ ["I am sorry about that. Which room are you in?",["I am in room 305.","Room 305, on the third floor."],"قل رقم الغرفة"],
+ ["We will send someone in ten minutes. Is that all right?",["Yes, that is fine. Thank you for your help.","Could you make it a bit faster, please? Thank you."],"رد بأدب"]]]],
+B2:[
+["Disagreeing politely","الاختلاف بأدب",[
+ ["I think students should not have any homework at all.",["I see your point, but I think some homework helps students practise.","I don't entirely agree. A little homework is useful."],"اختلف بأدب"],
+ ["But they are tired after school. Isn't rest more important?",["Rest is important, however homework builds good study habits.","That is true, but it depends on how much homework they get."],"قدّم حجتك"],
+ ["So what do you suggest?",["I suggest a short, useful task, no more than thirty minutes a day.","In my opinion, teachers should give less homework but of better quality."],"اقترح حلًا"]]],
+["Negotiating a price","التفاوض على السعر",[
+ ["This laptop costs twelve thousand pounds.",["That is a bit more than I expected. Is there any room for a discount?","Is that your best price?"],"اطلب خصم"],
+ ["I can offer you ten percent off if you pay in cash.",["That sounds fair, but could you include a case as well?","Could you do fifteen percent?"],"فاوض"],
+ ["Alright, ten percent and a free case. Do we have a deal?",["Yes, we have a deal. Thank you.","Deal. I will pay in cash."],"اقبل الصفقة"]]]],
+C1:[
+["Presenting an argument","عرض رأي",[
+ ["Do you believe remote work is better for productivity?",["On balance, yes, provided that employees have clear goals and the right tools.","It largely depends on the nature of the work and the discipline of the individual."],"قدّم رأيًا متوازنًا"],
+ ["But doesn't it weaken collaboration?",["That is a valid concern, although regular meetings can mitigate it.","To some extent, yet digital tools have narrowed the gap considerably."],"رد على الاعتراض"],
+ ["What would be your recommendation for a company?",["I would recommend a hybrid model that preserves flexibility without losing team cohesion.","Companies should trial a flexible approach and review the results regularly."],"قدّم توصية"]]],
+["Handling a complaint","معالجة شكوى",[
+ ["I am extremely disappointed with the service I received.",["I sincerely apologise for the inconvenience. Could you explain what happened?","I am sorry to hear that. May I ask what went wrong?"],"اعتذر واسأل"],
+ ["My order arrived two weeks late and nobody informed me.",["That is unacceptable, and I will look into it immediately.","I understand your frustration. I will investigate this right away."],"أظهر تفهمًا"],
+ ["What are you going to do about it?",["I will arrange a full refund and ensure it does not happen again.","We will refund you in full and offer a discount on your next order."],"اعرض حلًا"]]]]
+};
+const COACH={
+A1:[["Tell me about your family.",["family","mother","father","brother","sister"],"عرّف بأسرتك بـ 3 جمل على الأقل.","I have a small family. My father is a doctor and my mother is a teacher. I have one brother."],["What do you do every morning?",["wake","breakfast","school","work","morning"],"اوصف روتينك الصباحي.","I wake up at six. I eat breakfast and then I go to school."],["What food do you like?",["like","food","eat","because","favourite"],"قل أكلتك المفضلة ولماذا.","I like rice and chicken because they are delicious."]],
+A2:[["Describe your best friend.",["friend","tall","kind","funny","because"],"اوصف شكله وشخصيته وسبب حبك له.","My best friend is called Omar. He is tall and very funny. I like him because he is always kind."],["What did you do last weekend?",["went","visited","played","with","then"],"استخدم الماضي: went, visited...","Last weekend I went to my grandmother's house. Then we ate lunch together and played cards."],["What are your plans for next summer?",["going to","travel","visit","want","will"],"استخدم going to.","I am going to visit Alexandria with my family. We will swim and eat fish."]],
+B1:[["Do you prefer living in a city or in the countryside? Why?",["prefer","because","however","city","countryside"],"قدّم رأيك مع سببين.","I prefer living in a city because there are more jobs and activities. However, the countryside is quieter and healthier."],["Describe a challenge you have faced and how you dealt with it.",["challenge","difficult","decided","finally","learned"],"احكِ قصة قصيرة بترتيب زمني.","One challenge was learning English. It was difficult at first, so I decided to practise every day. Finally, I learned to speak with confidence."],["How has technology changed the way people study?",["technology","internet","easier","however","instead"],"قارن بين قبل وبعد.","Technology has made studying easier because we can find information on the internet instantly. However, some students are distracted by their phones."]],
+B2:[["Some people say money is the key to happiness. To what extent do you agree?",["agree","extent","however","depends","happiness"],"رأي + حجتان + اعتراض.","To some extent I agree, because money provides security. However, happiness also depends on relationships and health."],["What are the advantages and disadvantages of studying abroad?",["advantage","disadvantage","on the other hand","culture","expensive"],"وازن بين الإيجابيات والسلبيات.","One advantage is experiencing a new culture. On the other hand, it can be expensive and lonely."],["Should governments do more to protect the environment?",["government","should","environment","policy","industry"],"اقترح حلولًا محددة.","Governments should introduce stricter policies for industry and invest in public transport."]],
+C1:[["To what extent should individuals be held responsible for climate change?",["responsibility","consequently","arguably","systemic","individual"],"حجة متوازنة بروابط متقدمة.","Arguably, individuals share some responsibility, but the problem is largely systemic. Consequently, policy change matters more than personal choices."],["Is it better to specialise early or to keep a broad education?",["specialise","versatile","whereas","depth","breadth"],"قارن بدقة مع مثال.","Specialising early builds depth, whereas a broad education makes people more versatile. Ideally, one should combine both."],["How far do you think social media has changed public debate?",["public debate","polarised","misinformation","nevertheless","platform"],"قيّم الأثر بإيجابياته وسلبياته.","Social media has widened participation; nevertheless, it has also polarised opinion and spread misinformation."]]
+};
+const LINKS=["because","but","however","so","and","although","then","finally","also","on the other hand","for example","consequently","whereas","nevertheless","first","besides"];
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const $=s=>document.querySelector(s);
 let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
@@ -186,7 +242,7 @@ function wire(box,text,onDone){const out=box.querySelector('.out');
  const b=box.querySelector('[data-a=r]');b.onclick=()=>record(text,out,b,onDone)}
 let tab="hm",si=0,ri=0,lvl=P.lvl||"A1";
 function lvsel(){return `<div class="row"><label>المستوى: <select id="lv">${Object.keys(LV).map(k=>`<option ${k==lvl?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
-function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0;ri=0;show()}}
+function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0;ri=0;cvS=0;cvT=0;cvRes=[];chI=0;show()}}
 function shadow(){const SENT=LV[lvl],key=lvl+'_sh',d=(P.sh&&P.sh[key])||{},done=Object.values(d).filter(x=>x.reps>=3).length,cur=d[si]||{reps:0,best:0},s=SENT[si];
  $('#view').innerHTML=lvsel()+`<div class="mute">أتممت ${done} من ${SENT.length} جمل</div><div class="bar"><i style="width:${100*done/SENT.length}%"></i></div>
  <div class="card"><div class="mute">جملة ${si+1} / ${SENT.length}${cur.best?' · أفضل نتيجة '+cur.best+'%':''}</div><div class="en">${esc(s[0])}</div><div class="ar">${s[1]}</div><div id="c">${ctl()}</div>
@@ -206,7 +262,7 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['','c2','محادثة','قريبًا'],['','c5','الكلمات والقصص','قريبًا'],['','c6','آيلتس','قريبًا'],['','c1','تعلّم الكتابة','قريبًا'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['','c6','آيلتس','قريبًا'],['','c1','تعلّم الكتابة','قريبًا'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
  $('#view').innerHTML=`<div class="hero"><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -247,7 +303,58 @@ function guide(){$('#view').innerHTML=`<div class="card"><b>إزاي تستخد�
  <div><b>زر التسجيل:</b> بيحتاج Chrome وإذن الميكروفون. لو مش شغال، كمّل بالاستماع والتكرار وقيّم نفسك.</div>
  <div class="tip">قريبًا: محادثة، كلمات وقصص، آيلتس، كتابة، قسم الأطفال، واختبارات قصيرة.</div></div>`}
 function sync(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
-function show(){({hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
+
+function bestScore(models,heard){return Math.max(...models.map(m=>score(m,heard).pct))}
+let cvS=0,cvT=0,cvRes=[];
+function conv(){const S=CV[lvl];if(cvS>=S.length)cvS=0;const sc=S[cvS],turns=sc[2];
+ if(cvT>=turns.length){const avg=cvRes.length?Math.round(cvRes.reduce((a,b)=>a+b,0)/cvRes.length):0;
+  $('#view').innerHTML=lvsel()+`<div class="card"><h2 style="margin:0">خلصت المحادثة: ${esc(sc[0])}</h2><div>متوسط مطابقتك: <b>${avg}%</b></div><div class="tip">${avg>=80?'ممتاز! جرّب سيناريو تاني أو مستوى أعلى.':avg>=55?'كويس. أعد السيناريو وحاول تقول الردود بدون ما تقرأ.':'اسمع الردود النموذجية وكررها كذا مرة قبل ما تعيد.'}</div><div class="row"><button class="b p" id="again">أعد</button><button class="b" id="nxt">سيناريو تاني</button></div></div>`;
+  lvwire();$('#again').onclick=()=>{cvT=0;cvRes=[];conv()};$('#nxt').onclick=()=>{cvS=(cvS+1)%S.length;cvT=0;cvRes=[];conv()};return}
+ const t=turns[cvT];
+ $('#view').innerHTML=lvsel()+`<div class="card"><div class="row"><label>السيناريو: <select id="scn">${S.map((x,i)=>`<option value="${i}" ${i==cvS?'selected':''}>${x[0]} - ${x[1]}</option>`).join('')}</select></label></div>
+ <div class="mute">دور ${cvT+1} / ${turns.length}</div>
+ <div class="card" style="background:#eef3fb"><div class="mute">الشريك يقول:</div><div class="en">${esc(t[0])}</div><div class="row"><button class="b" id="pl">🔊 اسمعه</button></div></div>
+ <div class="ar"><b>دورك:</b> ${t[2]}</div><div id="c">${ctl()}</div>
+ <details><summary class="mute">اظهر ردود نموذجية</summary>${t[1].map(m=>`<div class="en" style="font-size:1.05rem;margin:6px 0">${esc(m)} <button class="b" data-m="${esc(m)}">🔊</button></div>`).join('')}</details>
+ <div class="row"><button class="b p" id="go">التالي</button></div></div>`;
+ lvwire();$('#pl').onclick=()=>speak(t[0],+(P.spd||.9));setTimeout(()=>speak(t[0],+(P.spd||.9)),300);
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>speak(b.dataset.m,+(P.spd||.9)));
+ $('#scn').onchange=e=>{cvS=+e.target.value;cvT=0;cvRes=[];conv()};
+ const out=$('#c .out');let got=null;
+ const recBtn=$('#c [data-a=r]');$('#c [data-a=l]').onclick=()=>speak(t[1][0],+(P.spd||.9));$('#c [data-a=s]').onclick=()=>speak(t[1][0],.55);
+ recBtn.onclick=()=>record(t[1][0],out,recBtn,null);
+ // custom scoring against all model replies
+ const oldRes=window.resHTML;
+ $('#go').onclick=()=>{if(rec){rec.stop()}cvT++;conv()};
+ window.__cvLast=null;
+ $('#c [data-a=r]').onclick=()=>{if(!SR){out.innerHTML='<div class="warn">التسجيل غير مدعوم. اقرأ الرد النموذجي بصوت عالي وكمّل.</div>';return}
+  if(rec){rec.stop();return}const r=new SR();rec=r;r.lang='en-US';r.interimResults=false;let g='';recBtn.textContent='⏹ وقف';recBtn.classList.add('rec');
+  r.onresult=e=>{g=[...e.results].map(x=>x[0].transcript).join(' ')};
+  r.onerror=e=>{out.innerHTML='<div class="warn">'+(e.error==='not-allowed'?'المايك مش مسموح. اسمح به من أيقونة القفل.':'تعذر التسجيل: '+e.error)+'</div>'};
+  r.onend=()=>{rec=null;recBtn.textContent='🎙 سجّل صوتك';recBtn.classList.remove('rec');if(g){let bi=0,bp=-1;t[1].forEach((m,i)=>{const p=score(m,g).pct;if(p>bp){bp=p;bi=i}});out.innerHTML=resHTML(t[1][bi],g)+'<div class="mute">قارنّا ردك بأقرب رد نموذجي.</div>';cvRes[cvT]=bp}};
+  try{r.start()}catch(e){rec=null}}}
+let chI=0;
+function coach(){const C=COACH[lvl];if(chI>=C.length)chI=0;const q=C[chI];
+ $('#view').innerHTML=lvsel()+`<div class="card"><div class="row"><label>السؤال: <select id="cq">${C.map((x,i)=>`<option value="${i}" ${i==chI?'selected':''}>${i+1}</option>`).join('')}</select></label></div>
+ <div class="en">${esc(q[0])}</div><div class="ar">${q[2]}</div><div class="row"><button class="b" id="qp">🔊 اسمع السؤال</button><button class="b p" id="cr">🎙 سجّل إجابتك</button></div>
+ <textarea id="ta" dir="ltr" rows="4" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)" placeholder="الإجابة تظهر هنا، أو اكتبها بنفسك"></textarea>
+ <div class="row"><button class="b p" id="ev">قيّم إجابتي</button></div><div id="fb"></div>
+ <details><summary class="mute">إجابة نموذجية للتقليد</summary><div class="en" style="font-size:1.05rem">${esc(q[3])}</div><div class="row"><button class="b" id="mp">🔊 اسمعها</button><button class="b" id="ms">ببطء</button></div></details>
+ <div class="mute">ملحوظة: المتصفح ممكن يبعت صوتك لخدمة التعرف على الكلام التابعة له. الميكروفون اختياري، تقدر تكتب إجابتك. التقييم مؤشرات بسيطة (طول، كلمات مفتاحية، روابط) مش تصحيح كامل للنحو.</div></div>`;
+ lvwire();$('#cq').onchange=e=>{chI=+e.target.value;coach()};
+ $('#qp').onclick=()=>speak(q[0],+(P.spd||.9));$('#mp').onclick=()=>speak(q[3],+(P.spd||.9));$('#ms').onclick=()=>speak(q[3],.55);
+ const cr=$('#cr');cr.onclick=()=>{if(!SR){$('#fb').innerHTML='<div class="warn">التسجيل غير مدعوم هنا. اكتب إجابتك.</div>';return}
+  if(rec){rec.stop();return}const r=new SR();rec=r;r.lang='en-US';r.continuous=true;r.interimResults=false;let g='';cr.textContent='⏹ وقف';cr.classList.add('rec');
+  r.onresult=e=>{g=[...e.results].map(x=>x[0].transcript).join(' ');$('#ta').value=g};
+  r.onerror=e=>{$('#fb').innerHTML='<div class="warn">'+(e.error==='not-allowed'?'المايك مش مسموح. اسمح به أو اكتب إجابتك.':'تعذر التسجيل: '+e.error)+'</div>'};
+  r.onend=()=>{rec=null;cr.textContent='🎙 سجّل إجابتك';cr.classList.remove('rec')};try{r.start()}catch(e){rec=null}};
+ $('#ev').onclick=()=>{const txt=$('#ta').value.trim();if(!txt){$('#fb').innerHTML='<div class="warn">قول أو اكتب إجابة الأول.</div>';return}
+  if(rec)rec.stop();const w=norm(txt),low=' '+w.join(' ')+' ',n=w.length,target={A1:20,A2:35,B1:50,B2:70,C1:90}[lvl];
+  const kw=q[1].filter(k=>low.includes(' '+k.toLowerCase()+' ')),ln=LINKS.filter(k=>low.includes(' '+k+' '));
+  const sents=txt.split(/[.!?]+/).filter(s=>s.trim()).length,uniq=new Set(w).size;
+  const row=(ok,t)=>`<div class="${ok?'ok':'no'}" style="text-decoration:none">${ok?'✔':'✖'} ${t}</div>`;
+  $('#fb').innerHTML=`<div class="res">${row(n>=target,`الطول: ${n} كلمة (المطلوب ${target}+)`)}${row(sents>=3,`عدد الجمل: ${sents} (حاول 3 على الأقل)`)}${row(kw.length>=2,`كلمات مفتاحية استخدمتها: ${kw.length}/${q[1].length}${kw.length?' ('+kw.join(', ')+')':''}`)}${row(ln.length>=1,`روابط: ${ln.length?ln.join(', '):'جرب because / but / however'}`)}${row(uniq/n>.6,`تنوع الكلمات: ${Math.round(100*uniq/n)}% كلمات غير مكررة`)}<div class="mute">قارن إجابتك بالنموذجية واسمعها وقلدها.</div></div>`};}
+function show(){({cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
 if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
 if(window.speechSynthesis)speechSynthesis.getVoices();
