@@ -6,8 +6,8 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
 main{max-width:760px;margin:0 auto;padding:16px}
 h1{font-size:1.5rem;margin:8px 0 2px}.sub{color:var(--mute);margin:0 0 12px}
-.tabs{display:flex;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
-.tabs button{flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.tabs button{flex:1 1 auto;padding:9px 6px;font-size:.88rem;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer}
 .tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
 .en{direction:ltr;text-align:left;font-size:1.45rem;font-weight:650;line-height:1.35}
@@ -24,13 +24,14 @@ button.b:disabled{opacity:.4;cursor:default}
 .warn{background:#fdf0e6;border:1px solid #f0c9a4;border-radius:12px;padding:10px;font-size:.92rem}
 .pair{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.pair{grid-template-columns:1fr 1fr}}
 .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc{border:0;border-radius:16px;padding:14px;text-align:right;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:92px}.sc b{font-size:1.02rem}.sc span{font-size:.8rem;opacity:.75}.sc.soon{opacity:.55;cursor:default}.c1{background:#e3f0fb}.c2{background:#fdeadf}.c3{background:#e9e4f6}.c4{background:#e1f2e6}.c5{background:#fdf1d4}.c6{background:#fbe3ec}.c7{background:#e6e9ee}.hero{background:linear-gradient(135deg,#1f2a44,#2f4a9a);color:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}.hero button{align-self:flex-start}
 footer{color:var(--mute);font-size:.82rem;padding:16px 0}
 select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 </style></head><body><main>
 <h1>تدريب المحادثة بالإنجليزي</h1>
 <p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="sh" class="on">شادوينج</button><button data-t="rd">قراءة بصوت عالي</button><button data-t="so">أصوات صعبة</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك.</footer>
 </main>
@@ -127,6 +128,34 @@ C1:[
 ["Leadership","Effective leadership is less about authority than about earning trust. Leaders who listen attentively, acknowledge their mistakes, and empower their teams tend to build more resilient organisations. In times of uncertainty, clarity and honesty matter far more than charisma.","القيادة: القيادة الفعالة تتعلق بكسب الثقة أكثر من السلطة. القادة الذين يصغون ويعترفون بأخطائهم ويمكّنون فرقهم يبنون مؤسسات أكثر صلابة. في أوقات الغموض الوضوح والصدق أهم من الكاريزما."]]
 };
 
+const PT=[
+// [level, question, options, answerIndex]
+["A1","She ___ a teacher.",["am","is","are","be"],1],
+["A1","I ___ breakfast at seven every day.",["has","have","having","haves"],1],
+["A1","Where ___ you from?",["is","am","are","do"],2],
+["A1","This is my brother. ___ name is Omar.",["Her","His","He","Him"],1],
+["A1","There ___ two books on the table.",["is","are","be","am"],1],
+["A2","I ___ to the cinema yesterday.",["go","going","went","gone"],2],
+["A2","She is ___ than her sister.",["tall","taller","tallest","more tall"],1],
+["A2","We ___ watching TV when he arrived.",["was","were","are","did"],1],
+["A2","How ___ water do you drink a day?",["many","much","long","often"],1],
+["A2","I'm going to ___ my grandmother tomorrow.",["visiting","visited","visit","visits"],2],
+["B1","If it rains tomorrow, we ___ at home.",["stay","will stay","stayed","would stay"],1],
+["B1","I have lived here ___ 2015.",["for","since","from","during"],1],
+["B1","The book ___ by a famous author.",["wrote","was written","is writing","has wrote"],1],
+["B1","He asked me where I ___.",["live","lived","am living","have lived"],1],
+["B1","You ___ wear a seat belt. It's the law.",["can","might","must","may"],2],
+["B2","If I ___ you, I would accept the offer.",["am","was","were","will be"],2],
+["B2","By next June, she ___ here for ten years.",["will work","will have worked","works","has worked"],1],
+["B2","I wish I ___ more time to study last week.",["have","had","had had","would have"],2],
+["B2","The manager, ___ office is upstairs, is away today.",["who","which","whose","whom"],2],
+["B2","He denied ___ the window.",["to break","breaking","break","to have break"],1],
+["C1","Hardly ___ the station when the train left.",["we reached","had we reached","we had reached","did we reach"],1],
+["C1","The proposal was rejected on the ___ that it was too costly.",["reasons","grounds","causes","basis of"],1],
+["C1","She is said ___ the best surgeon in the country.",["to be","being","she is","to being"],0],
+["C1","Not until the results came out ___ how serious it was.",["I realised","did I realise","I did realise","realised I"],1],
+["C1","I'd rather you ___ smoke in here.",["don't","didn't","won't","not"],1]];
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const $=s=>document.querySelector(s);
 let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
@@ -152,9 +181,9 @@ function record(target,out,btn,onDone){
 }
 function ctl(text){return `<div class="row"><button class="b" data-a="l">🔊 استمع</button><button class="b" data-a="s">ببطء</button><button class="b p" data-a="r">🎙 سجّل صوتك</button></div><div class="out"></div>`}
 function wire(box,text,onDone){const out=box.querySelector('.out');
- box.querySelector('[data-a=l]').onclick=()=>speak(text,.9);box.querySelector('[data-a=s]').onclick=()=>speak(text,.55);
+ box.querySelector('[data-a=l]').onclick=()=>speak(text,+(P.spd||.9));box.querySelector('[data-a=s]').onclick=()=>speak(text,.55);
  const b=box.querySelector('[data-a=r]');b.onclick=()=>record(text,out,b,onDone)}
-let tab="sh",si=0,ri=0,lvl=P.lvl||"A1";
+let tab="hm",si=0,ri=0,lvl=P.lvl||"A1";
 function lvsel(){return `<div class="row"><label>المستوى: <select id="lv">${Object.keys(LV).map(k=>`<option ${k==lvl?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
 function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0;ri=0;show()}}
 function shadow(){const SENT=LV[lvl],key=lvl+'_sh',d=(P.sh&&P.sh[key])||{},done=Object.values(d).filter(x=>x.reps>=3).length,cur=d[si]||{reps:0,best:0},s=SENT[si];
@@ -173,7 +202,51 @@ function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri];
  lvwire();wire($('#c'),r[1]);$('#sel').onchange=e=>{ri=+e.target.value;reading()}}
 function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div class="mute">${p[2]}</div><div class="pair">${[p[0],p[1]].map((w,k)=>`<div id="w${i}${k}"><div class="en">${w}</div>${ctl()}</div>`).join('')}</div><div class="tip">💡 ${p[3]}</div></div>`).join('');
  PAIRS.forEach((p,i)=>[p[0],p[1]].forEach((w,k)=>wire($('#w'+i+k),w)))}
-function show(){({sh:shadow,rd:reading,so:sounds})[tab]()}
+
+function home(){const prof=P.prof||{},d=P.test;
+ const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['','c2','محادثة','قريبًا'],['','c5','الكلمات والقصص','قريبًا'],['','c6','آيلتس','قريبًا'],['','c1','تعلّم الكتابة','قريبًا'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
+ $('#view').innerHTML=`<div class="hero"><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
+ <button class="b" id="tst">${d?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
+ <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
+ <div class="grid">${cards.map(c=>`<button class="sc ${c[1]} ${c[0]?'':'soon'}" data-go="${c[0]}"><b>${c[2]}</b><span>${c[3]}</span></button>`).join('')}</div>
+ <div class="card"><b>هدفك</b><div class="row">${[['school','المدرسة والدراسة'],['work','الشغل'],['ielts','آيلتس'],['travel','السفر'],['talk','المحادثة اليومية']].map(g=>`<button class="b ${prof.goal==g[0]?'p':''}" data-g="${g[0]}">${g[1]}</button>`).join('')}</div>
+ <b>أكتر حاجة صعبة عليك</b><div class="row">${[['pron','النطق'],['listen','الاستماع'],['vocab','المفردات'],['gram','القواعد'],['conf','الثقة في الكلام']].map(g=>`<button class="b ${prof.weak==g[0]?'p':''}" data-w="${g[0]}">${g[1]}</button>`).join('')}</div>
+ <div class="tip">${tipFor(prof)}</div></div>
+ <div class="card"><b>الإعدادات</b><div class="row"><label>سرعة الصوت: <select id="spd">${[['0.7','بطيء'],['0.9','عادي'],['1.05','سريع']].map(s=>`<option value="${s[0]}" ${(P.spd||'0.9')==s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></label>
+ <button class="b" id="rst">مسح تقدمي</button></div></div>`;
+ $('#tst').onclick=ptest;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!b.dataset.go)return;tab=b.dataset.go;sync();show()});
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{P.prof=Object.assign(P.prof||{},{goal:b.dataset.g});save();home()});
+ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{P.prof=Object.assign(P.prof||{},{weak:b.dataset.w});save();home()});
+ $('#spd').onchange=e=>{P.spd=e.target.value;save()};
+ $('#rst').onclick=()=>{if(confirm('تمسح كل تقدمك؟')){P={};save();lvl='A1';home()}}}
+function tipFor(p){const g={school:'ابدأ بالشادوينج ثم القراءة بصوت عالي كل يوم ١٥ دقيقة.',work:'ركز على جمل B1 وB2 وسيناريوهات المحادثة (قريبًا).',ielts:'ابدأ بمستوى B1 على الأقل. وحدات آيلتس قريبًا.',travel:'ركز على جمل A2 وB1 اليومية.',talk:'كرر كل جملة ٣ مرات بصوت عالي وقلّد النغمة.'};
+ const w={pron:'خصص ٥ دقائق يوميًا لتبويب أصوات صعبة.',listen:'اسمع الجملة بالبطيء ثم العادي قبل ما تكررها.',vocab:'اقرأ النصوص وراجع الكلمات الحمراء.',gram:'لاحظ شكل الجملة في كل مستوى وقلدها بكلمات جديدة.',conf:'سجّل نفسك كل يوم، الثقة بتيجي من التكرار.'};
+ return (g[p.goal]||'اختار هدفك عشان أنصحك.')+' '+(w[p.weak]||'')}
+function ptest(){let i=0;const ans=[];
+ const q=()=>{if(i>=PT.length)return fin();const t=PT[i];
+  $('#view').innerHTML=`<div class="card"><div class="mute">سؤال ${i+1} / ${PT.length}</div><div class="bar"><i style="width:${100*i/PT.length}%"></i></div>
+  <div class="en">${esc(t[1])}</div><div class="row" style="direction:ltr">${t[2].map((o,k)=>`<button class="b" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+  <div class="row"><button class="b" data-k="-1">مش عارف</button></div></div>`;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ans.push(+b.dataset.k===t[3]);i++;q()})};
+ const fin=()=>{const L=['A1','A2','B1','B2','C1'];const sc=L.map(l=>PT.reduce((a,t,k)=>a+(t[0]==l&&ans[k]?1:0),0));
+  let res='A1';for(let k=0;k<5;k++){if(sc[k]>=3)res=L[k];else break}
+  const total=sc.reduce((a,b)=>a+b,0);P.test={total,date:new Date().toLocaleDateString('ar-EG'),sc};lvl=res;P.lvl=res;save();
+  $('#view').innerHTML=`<div class="card"><h2 style="margin:0">مستواك: ${res}</h2><div>درجتك ${total} من 25</div>${L.map((l,k)=>`<div class="mute">${l}: ${sc[k]}/5</div>`).join('')}
+  <div class="tip">اختبار قصير، النتيجة تقريبية. تقدر تغير المستوى بنفسك من القائمة في أي تبويب. ابدأ بالشادوينج على مستوى ${res}.</div>
+  <div class="row"><button class="b p" id="go">ابدأ التدريب</button></div></div>`;
+  $('#go').onclick=()=>{tab='sh';si=0;sync();show()}};
+ q()}
+function guide(){$('#view').innerHTML=`<div class="card"><b>إزاي تستخدم التطبيق</b>
+ <div><b>الرئيسية:</b> مستواك وهدفك واختبار تحديد المستوى والإعدادات.</div>
+ <div><b>شادوينج:</b> اسمع الجملة، كررها ٣ مرات بصوت عالي، وسجّل نفسك لو المايك شغال. 🔊 استمع للسرعة العادية و"ببطء" للبطيء.</div>
+ <div><b>قراءة بصوت عالي:</b> نص كامل. اسمعه ثم اقرأه واعرف الكلمات اللي محتاجة تركيز (الحمراء).</div>
+ <div><b>أصوات صعبة:</b> أزواج كلمات بتتلغبط على المتحدث العربي (P/B وV/F وth وغيرها).</div>
+ <div><b>زر التسجيل:</b> بيحتاج Chrome وإذن الميكروفون. لو مش شغال، كمّل بالاستماع والتكرار وقيّم نفسك.</div>
+ <div class="tip">قريبًا: محادثة، كلمات وقصص، آيلتس، كتابة، قسم الأطفال، واختبارات قصيرة.</div></div>`}
+function sync(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
+function show(){({hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
 if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
 if(window.speechSynthesis)speechSynthesis.getVoices();
