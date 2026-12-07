@@ -24,6 +24,7 @@ button.b:disabled{opacity:.4;cursor:default}
 .warn{background:#fdf0e6;border:1px solid #f0c9a4;border-radius:12px;padding:10px;font-size:.92rem}
 .pair{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.pair{grid-template-columns:1fr 1fr}}
 .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.kb{border:0;border-radius:20px;padding:12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px}.kb .e{font-size:2.4rem;line-height:1.1}.kb b{font-size:1.2rem;direction:ltr}.kb span{font-size:.8rem}.kid .tabs2 button{font-size:1.05rem}.stars{font-size:1.2rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc{border:0;border-radius:16px;padding:14px;text-align:right;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:92px}.sc b{font-size:1.02rem}.sc span{font-size:.8rem;opacity:.75}.sc.soon{opacity:.55;cursor:default}.c1{background:#e3f0fb}.c2{background:#fdeadf}.c3{background:#e9e4f6}.c4{background:#e1f2e6}.c5{background:#fdf1d4}.c6{background:#fbe3ec}.c7{background:#e6e9ee}.hero{background:linear-gradient(135deg,#1f2a44,#2f4a9a);color:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}.hero button{align-self:flex-start}
 .by{text-align:center;font-size:.75rem;margin-top:10px;color:var(--mute)}
 footer{color:var(--mute);font-size:.82rem;padding:16px 0}
@@ -32,7 +33,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
 <h1>تدريب المحادثة بالإنجليزي</h1>
 <p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="wr">كتابة</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on">الرئيسية</button><button data-t="sh">شادوينج</button><button data-t="rd">قراءة</button><button data-t="cv">محادثة</button><button data-t="ch">مدرب</button><button data-t="wd">كلمات</button><button data-t="wr">كتابة</button><button data-t="kd">أطفال</button><button data-t="so">أصوات</button><button data-t="gd">الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
@@ -345,6 +346,15 @@ task:"اكتب تقريرًا قصيرًا عن مشكلة في مدرستك أ�
 fix:[["It is recommended that he attends the course.",["It is recommended that he attends the course.","It is recommended that he attend the course.","It is recommended he to attend the course."],1],["The findings indicates a problem.",["The findings indicates a problem.","The findings indicate a problem.","The finding indicate problem."],1]]}
 ];
 
+const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🥚","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🧃","عصير"],["K","kite","🪁","طيارة ورق"],["L","lion","🦁","أسد"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🦊","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🦓","حمار وحشي"]];
+const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
+const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
+const KA=[["cat","🐱","قطة"],["dog","🐶","كلب"],["cow","🐮","بقرة"],["horse","🐴","حصان"],["duck","🦆","بطة"],["bird","🐦","عصفور"],["fish","🐟","سمكة"],["rabbit","🐰","أرنب"],["lion","🦁","أسد"],["elephant","🐘","فيل"],["monkey","🐵","قرد"],["sheep","🐑","خروف"]];
+const KCH=[["Counting","One, two, one two, I can count with you. Three, four, three four, I can count some more. Five, six, five six, count with me and clap and kick. Seven, eight, nine, ten, let us count them all again."],
+["Colours","Red, red, red apple. Yellow, yellow, bright sun. Blue, blue, big blue sky. Green, green, green grass. Colours, colours, everyone!"],
+["Good morning","Good morning, good morning, how are you today? I am fine, I am fine, let us sing and play. Good morning, good morning, wave your hand hello. Good morning, good morning, off to school we go."],
+["Animals","The cat says meow, the dog says woof. The duck says quack, the cow says moo. Little bird, little bird, sing with me. One, two, three, what do you see?"]];
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const $=s=>document.querySelector(s);
 let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
@@ -394,7 +404,7 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['','c4','قسم الأطفال','قريبًا'],['','c3','اختبارات قصيرة','قريبًا']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','مدرب الكلام','أسئلة وتقييم'],['wd','c6','الكلمات والقصص','١٢ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['','c3','اختبارات قصيرة','قريبًا']];
  $('#view').innerHTML=`<div class="hero"><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'أعد اختبار تحديد المستوى':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -552,7 +562,40 @@ function lesson(){const x=WR[wrI],st=wrState(),s=st[wrI]||{};
   const miss=x.must.filter(m=>!low.includes(m));const lowI=/(^|[^A-Za-z])i([^A-Za-z']|$)/.test(t);
   $('#fb').innerHTML=`<div class="res">${row(n>=x.min,`الطول: ${n} كلمة (المطلوب ${x.min}+)`)}${row(caps,'بداية كل جملة بحرف كبير')}${row(dots,'الكتابة منتهية بعلامة ترقيم')}${row(!lowI,'حرف I كبير دايمًا')}${row(miss.length==0,miss.length?'ناقص عبارات مطلوبة: '+miss.join(', '):'استخدمت كل العبارات المطلوبة')}</div>`;
   if(n>=x.min&&miss.length==0&&caps&&dots){const s=wrState();s[wrI]=Object.assign(s[wrI]||{},{done:1,text:t});save();$('#fb').innerHTML+='<div class="tip">ممتاز، الدرس اتحسب ✔</div>'}}}
-function show(){({wr:writing,wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
+
+let kdM='menu',kdQ=null;
+function kst(){P.kd=P.kd||{stars:0};return P.kd}
+function kdHead(t){const s=kst();return `<div class="hero" style="background:linear-gradient(135deg,#ff8a3d,#f5576c)"><div class="row" style="justify-content:space-between"><b style="font-size:1.3rem">${t}</b><span class="stars">⭐ ${s.stars}</span></div></div><div class="row" style="margin:8px 0"><button class="b" id="kb">← قسم الأطفال</button></div>`}
+function kids(){
+ if(kdM=='menu'){const s=kst();
+  $('#view').innerHTML=`<div class="hero" style="background:linear-gradient(135deg,#ff8a3d,#f5576c)"><b style="font-size:1.3rem">قسم الأطفال</b><div>اسمع، كرر، والعب واجمع النجوم <span class="stars">⭐ ${s.stars}</span></div></div>
+  <div class="card"><label>اسم الطفل: <input id="kn" value="${esc(s.name||'')}" style="font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)"></label><div class="mute">النجوم والاسم بتتحفظ على الجهاز ده. الصوت من المتصفح. يُفضّل يكون بالغ جنب الطفل.</div></div>
+  <div class="grid">${[['letters','c1','🔤','الحروف والأصوات'],['colors','c2','🎨','الألوان'],['numbers','c4','🔢','الأرقام'],['animals','c5','🐘','الحيوانات'],['game','c6','🎮','لعبة: اسمع واختار'],['chants','c3','🎵','أناشيد']].map(m=>`<button class="kb c${m[1].slice(1)}" data-km="${m[0]}"><span class="e">${m[2]}</span><b style="direction:rtl">${m[3]}</b></button>`).join('')}</div>`;
+  $('#kn').oninput=e=>{kst().name=e.target.value;save()};
+  document.querySelectorAll('[data-km]').forEach(b=>b.onclick=()=>{kdM=b.dataset.km;kids()});return}
+ const back=()=>{kdM='menu';kids()};
+ if(kdM=='letters'||kdM=='colors'||kdM=='numbers'||kdM=='animals'){
+  const D={letters:KL.map(x=>[x[0]+' '+x[1],x[2],x[3],x[0],x[1]]),colors:KC.map(x=>[x[0],x[1],x[2],x[0],x[0]]),numbers:KN.map(x=>[x[0],x[1],x[2],x[0],x[0]]),animals:KA.map(x=>[x[0],x[1],x[2],x[0],x[0]])}[kdM];
+  const T={letters:'الحروف والأصوات',colors:'الألوان',numbers:'الأرقام',animals:'الحيوانات'}[kdM];
+  $('#view').innerHTML=kdHead(T)+`<div class="grid" style="grid-template-columns:1fr 1fr 1fr">${D.map((d,i)=>`<button class="kb c${(i%6)+1}" data-k="${i}"><span class="e">${d[1]}</span><b>${kdM=='letters'?d[3]:d[0]}</b><span>${kdM=='letters'?d[4]:d[2]}</span></button>`).join('')}</div>
+  <div class="card" id="kbox"><div class="mute">اضغط على أي كارت واسمعه، ثم قوله بصوتك.</div></div>`;
+  $('#kb').onclick=back;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const d=D[b.dataset.k];const say=kdM=='letters'?d[3]+'. '+d[4]:d[0];speak(say,.6);
+   $('#kbox').innerHTML=`<div style="text-align:center"><div style="font-size:3rem">${d[1]}</div><div class="en" style="text-align:center">${esc(kdM=='letters'?d[3]+' - '+d[4]:d[0])}</div><div class="ar" style="text-align:center">${d[2]}</div></div><div class="row" style="justify-content:center"><button class="b" id="kl">🔊 اسمع</button><button class="b p" id="kr">🎙 قولها</button></div><div id="ko"></div>`;
+   $('#kl').onclick=()=>speak(say,.6);const kr=$('#kr');kr.onclick=()=>{const target=kdM=='letters'?d[4]:d[0];if(!SR){$('#ko').innerHTML='<div class="warn">التسجيل غير مدعوم هنا، كرر بصوت عالي.</div>';return}
+    if(rec){rec.stop();return}const r=new SR();rec=r;r.lang='en-US';let g='';kr.textContent='⏹';r.onresult=e=>{g=[...e.results].map(z=>z[0].transcript).join(' ')};
+    r.onerror=e=>{$('#ko').innerHTML='<div class="warn">'+(e.error==='not-allowed'?'المايك مش مسموح.':'تعذر التسجيل')+'</div>'};
+    r.onend=()=>{rec=null;kr.textContent='🎙 قولها';if(g){const s=score(target,g);const ok=s.pct>=100||norm(g).includes(norm(target)[0]);if(ok){kst().stars++;save()}$('#ko').innerHTML=`<div class="${ok?'ok':'no'}" style="text-align:center;text-decoration:none;font-size:1.2rem">${ok?'أحسنت! ⭐':'قريب! جرب تاني'}</div><div class="mute" style="text-align:center" dir="ltr">سمعتك: ${esc(g)}</div>`}};try{r.start()}catch(e){rec=null}}});return}
+ if(kdM=='game'){const pool=KA.concat(KC.map(x=>[x[0],x[1],x[2]]),KN.map(x=>[x[0],x[1],x[2]]));
+  const nq=()=>{const c=pool[Math.floor(Math.random()*pool.length)];const o=[c];while(o.length<4){const p=pool[Math.floor(Math.random()*pool.length)];if(!o.includes(p))o.push(p)}o.sort(()=>Math.random()-.5);kdQ={c,o}};
+  const draw=()=>{if(!kdQ)nq();$('#view').innerHTML=kdHead('لعبة: اسمع واختار')+`<div class="card" style="text-align:center"><div class="ar">اسمع الكلمة واختار الصورة الصح</div><div class="row" style="justify-content:center"><button class="b p" id="kp">🔊 اسمع</button></div>
+   <div class="grid">${kdQ.o.map((x,i)=>`<button class="kb c${i+1}" data-q="${i}"><span class="e">${x[1]}</span></button>`).join('')}</div><div id="kr2" style="font-size:1.3rem"></div></div>`;
+   $('#kb').onclick=()=>{kdQ=null;back()};$('#kp').onclick=()=>speak(kdQ.c[0],.6);setTimeout(()=>speak(kdQ.c[0],.6),300);
+   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const ok=kdQ.o[b.dataset.q]===kdQ.c;if(ok){kst().stars++;save();$('#kr2').innerHTML='<span class="ok" style="text-decoration:none">أحسنت! ⭐</span> '+kdQ.c[0];kdQ=null;setTimeout(draw,1200)}else{$('#kr2').innerHTML='<span class="no" style="text-decoration:none">جرب تاني</span>'}})};
+  draw();return}
+ if(kdM=='chants'){$('#view').innerHTML=kdHead('أناشيد')+KCH.map((c,i)=>`<div class="card"><b>${c[0]}</b><div class="para">${esc(c[1])}</div><div class="row"><button class="b" data-c="${i}">🔊 اسمع</button><button class="b" data-cs="${i}">ببطء</button></div></div>`).join('');
+  $('#kb').onclick=back;document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>speak(KCH[b.dataset.c][1],.8));document.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>speak(KCH[b.dataset.cs][1],.55))}}
+function show(){({kd:kids,wr:writing,wd:words,cv:conv,ch:coach,hm:home,sh:shadow,rd:reading,so:sounds,gd:guide})[tab]()}
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
 if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
 if(window.speechSynthesis)speechSynthesis.getVoices();
