@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب المحادثة بالإنجليزي</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mute:#6b7280;--pri:#1f2a44;--ok:#1c7a3d;--bad:#b3261e;--line:#e3dfd6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 2px}.sub{color:var(--mute);margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.en{direction:ltr;text-align:left;font-size:1.45rem;font-weight:650;line-height:1.35}
+.para{direction:ltr;text-align:left;font-size:1.15rem;line-height:1.8}
+.ar{font-size:1.05rem}.mute{color:var(--mute);font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.b{padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+button.b.p{background:var(--pri);color:#fff;border-color:var(--pri)}button.b.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+button.b:disabled{opacity:.4;cursor:default}
+.tip{direction:rtl;text-align:right;background:#f1efe8;border-radius:12px;padding:10px 12px;font-size:.95rem}
+.res{background:#f4f6f4;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.w{direction:ltr;display:flex;flex-wrap:wrap;gap:4px 8px;font-weight:600;font-size:1.05rem}
+.ok{color:var(--ok)}.no{color:var(--bad);text-decoration:underline}
+.warn{background:#fdf0e6;border:1px solid #f0c9a4;border-radius:12px;padding:10px;font-size:.92rem}
+.pair{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.pair{grid-template-columns:1fr 1fr}}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+footer{color:var(--mute);font-size:.82rem;padding:16px 0}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line)}
+</style></head><body><main>
+<h1>تدريب المحادثة بالإنجليزي</h1>
+<p class="sub">للمتحدث العربي · من A1 إلى C1 · نموذج أولي</p>
+<div id="warn"></div>
+<div class="tabs" id="tabs"><button data-t="sh" class="on">شادوينج</button><button data-t="rd">قراءة بصوت عالي</button><button data-t="so">أصوات صعبة</button></div>
+<div id="view"></div>
+<footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك.</footer>
+</main>
+<script>
+const SENT=[
+["Hello, my name is Ahmed.","مرحبًا، اسمي أحمد.","Hello: الهاء تُنطق بوضوح. name: صوت ey مش e."],
+["I am from Egypt.","أنا من مصر.","Egypt: الستريس على أول مقطع: EE-jipt."],
+["How are you today?","كيف حالك اليوم؟","How are you: الكلمات تتوصل: haw-ar-yoo."],
+["I would like a cup of tea, please.","أريد كوب شاي من فضلك.","would: حرف L صامت. like: الكاف مع نفَس خفيف."],
+["Where is the bus station?","أين محطة الباص؟","bus: حرف B مش P. station: stey-shn."],
+["My brother works in a big hospital.","أخي يعمل في مستشفى كبير.","brother: الـ th لسانك بين الأسنان. works: s في الآخر."],
+["We are learning English every day.","نحن نتعلم الإنجليزية كل يوم.","learning: صوت R إنجليزي، اللسان لا يرتعش."],
+["Can you speak more slowly, please?","هل يمكنك التحدث ببطء أكثر؟","Can you: can-yoo سريعة. slowly: اللام واضحة."],
+["I usually drink coffee in the morning.","عادةً أشرب القهوة في الصباح.","usually: yoo-zhoo-uh-lee. morning: R خفيفة بعد o."],
+["Thank you very much for your help.","شكرًا جزيلًا على مساعدتك.","Thank: th بدون صوت. very: V أسنان على الشفة، مش F ولا B."]];
+const LV={
+A1:SENT,
+A2:[
+["I have been living in Cairo for five years.","أعيش في القاهرة منذ خمس سنوات.","been: تُنطق bin أو been. living: g في الآخر خفيفة."],
+["Could you tell me how to get to the airport?","هل تخبرني كيف أصل إلى المطار؟","Could you: coud-yoo سريعة. airport: AIR-port الستريس على air."],
+["I'm going to visit my grandparents this weekend.","سأزور جدي وجدتي في عطلة هذا الأسبوع.","going to تُنطق gonna في الكلام السريع. weekend: الستريس على week."],
+["She doesn't like spicy food, so I made soup.","هي لا تحب الأكل الحار، فعملت شوربة.","doesn't: DUH-zent. spicy: s-p معًا بدون حرف متحرك قبلها."],
+["The train leaves at a quarter past eight.","القطار يتحرك الساعة الثامنة والربع.","quarter: KWOR-ter. past: a قصيرة، t في الآخر خفيفة."],
+["I usually walk to work, but today I took a taxi.","عادةً أمشي إلى العمل لكن اليوم ركبت تاكسي.","walk: حرف l صامت. took: oo قصيرة."],
+["We should buy some vegetables and a loaf of bread.","يجب أن نشتري بعض الخضار ورغيف خبز.","vegetables: VEJ-tuh-bulz ثلاث مقاطع فقط. loaf: الـ f في الآخر."],
+["He was watching television when the phone rang.","كان يشاهد التلفزيون عندما رن الهاتف.","television: TEL-uh-vizh-un. rang: ng صوت أنفي بدون g."],
+["Do you know a good restaurant near here?","هل تعرف مطعمًا جيدًا قريبًا من هنا؟","restaurant: RES-trahnt مقطعين تقريبًا. near here: ear معًا."],
+["I'm sorry I'm late, the traffic was terrible.","آسف على التأخير، كان الزحام فظيعًا.","traffic: TRAF-ik. terrible: R الأولى إنجليزية بدون ترديد."]],
+B1:[
+["If I had more time, I would learn another language.","لو كان عندي وقت أكثر لتعلمت لغة أخرى.","I would: I'd. language: LANG-gwij، ng ثم gw."],
+["I've never been to London, but I'd love to go one day.","لم أذهب إلى لندن أبدًا لكني أتمنى ذلك يومًا ما.","I've never: v مع اهتزاز. been: تُنطق bin عند الأمريكان."],
+["The meeting has been postponed until next Thursday.","تم تأجيل الاجتماع إلى يوم الخميس القادم.","postponed: pohst-POHND، الـ t تختفي تقريبًا. Thursday: th ثم ur."],
+["She asked me whether I could help her with the project.","سألتني إن كان بإمكاني مساعدتها في المشروع.","whether: th مهتزة مثل weather. project: PRAH-jekt اسم."],
+["Although it was raining, we decided to go for a walk.","رغم أن المطر كان ينزل قررنا أن نتمشى.","Although: all-THOH، th مهتزة. raining: R إنجليزية ثم ey."],
+["You should have told me about the problem earlier.","كان يجب أن تخبرني بالمشكلة مبكرًا.","should have: SHOUD-uv، have تضعف. earlier: UR-lee-er."],
+["The company is looking for someone with experience in marketing.","الشركة تبحث عن شخص لديه خبرة في التسويق.","experience: ik-SPEER-ee-ens. marketing: MAR-ki-ting."],
+["I'm not used to getting up so early in the morning.","لست معتادًا على الاستيقاظ مبكرًا جدًا.","used to: yoost-tu. getting: الـ tt تُنطق كـ d خفيفة عند الأمريكان."],
+["He suggested that we take a different route to avoid traffic.","اقترح أن نسلك طريقًا مختلفًا لتجنب الزحام.","route: root أو rowt. avoid: uh-VOID."],
+["It's one of the most beautiful places I've ever visited.","إنها من أجمل الأماكن التي زرتها.","beautiful: BYOO-tuh-ful. visited: VIZ-i-ted."]],
+B2:[
+["Had I known about the delay, I would have booked another flight.","لو علمت بالتأخير لحجزت رحلة أخرى.","Had I known: الستريس على known. would have: would've."],
+["The government is expected to announce new measures next month.","يُتوقع أن تعلن الحكومة إجراءات جديدة الشهر القادم.","government: GUV-ern-ment، n الوسطى تضعف. announce: uh-NOWNS."],
+["Despite being exhausted, she managed to finish the report on time.","رغم إرهاقها نجحت في إنهاء التقرير في موعده.","exhausted: ig-ZAW-sted. managed: MAN-ijd."],
+["I'd rather you didn't mention this to anyone at the moment.","أفضّل ألا تذكر هذا لأحد الآن.","I'd rather: ID-RA-ther، th مهتزة. mention: MEN-shun."],
+["The more I practise, the more confident I become.","كلما تدربت أكثر صرت أكثر ثقة.","practise: PRAK-tis. confident: KAHN-fi-dent."],
+["Nobody could have predicted how quickly the situation would change.","لم يكن أحد يتوقع سرعة تغير الوضع.","predicted: pri-DIK-tid. situation: sich-oo-AY-shun."],
+["She suggested reviewing the proposal before submitting it.","اقترحت مراجعة المقترح قبل تقديمه.","proposal: pruh-POH-zul. submitting: sub-MIT-ing."],
+["It's high time we addressed the issue of rising prices.","حان الوقت لنتناول مشكلة ارتفاع الأسعار.","addressed: uh-DREST. issue: ISH-oo."],
+["Not only did he apologise, but he also offered to pay for the damage.","لم يعتذر فقط بل عرض أن يدفع ثمن الضرر.","apologise: uh-PAH-luh-jize. damage: DAM-ij."],
+["As far as I'm concerned, the results are perfectly acceptable.","بالنسبة لي النتائج مقبولة تمامًا.","concerned: kun-SURND. acceptable: ik-SEP-tuh-bul."]],
+C1:[
+["The negotiations collapsed owing to irreconcilable differences between the parties.","انهارت المفاوضات بسبب خلافات لا يمكن التوفيق بينها.","irreconcilable: ir-ek-un-SY-luh-bul. negotiations: nuh-GOH-shee-AY-shunz."],
+["Were it not for her perseverance, the project would have been abandoned.","لولا مثابرتها لتم التخلي عن المشروع.","perseverance: pur-suh-VEER-uns. abandoned: uh-BAN-dund."],
+["He is widely regarded as one of the foremost authorities on the subject.","يُعتبر على نطاق واسع من أبرز المتخصصين في الموضوع.","foremost: FOR-mohst. authorities: uh-THOR-i-teez."],
+["The findings, however, should be interpreted with considerable caution.","لكن يجب تفسير النتائج بحذر شديد.","interpreted: in-TUR-prit-ed. considerable: kun-SID-er-uh-bul."],
+["Rarely have I encountered such a meticulous attention to detail.","نادرًا ما صادفت اهتمامًا دقيقًا بالتفاصيل كهذا.","meticulous: muh-TIK-yuh-lus. encountered: in-KOWN-terd."],
+["It goes without saying that the deadline is non-negotiable.","من البديهي أن الموعد النهائي غير قابل للتفاوض.","deadline: DED-line. non-negotiable: non-nuh-GOH-shuh-buh-bul."],
+["The policy has had far-reaching consequences for small businesses.","كان للسياسة عواقب بعيدة المدى على الأعمال الصغيرة.","consequences: KAHN-suh-kwen-sez. businesses: BIZ-nuh-siz."],
+["Having weighed up all the options, we opted for the least risky approach.","بعد وزن كل الخيارات اخترنا النهج الأقل خطورة.","approach: uh-PROHCH. opted: AHP-ted."],
+["She articulated her concerns with remarkable clarity and conviction.","عبّرت عن مخاوفها بوضوح وقناعة لافتين.","articulated: ar-TIK-yuh-lay-ted. conviction: kun-VIK-shun."],
+["What distinguishes this approach is its ability to adapt to changing circumstances.","ما يميز هذا النهج قدرته على التكيف مع الظروف المتغيرة.","distinguishes: dis-TING-gwi-shiz. circumstances: SUR-kum-stan-siz."]]
+};
+
+const PAIRS=[
+["park","bark","P / B","مفيش حرف P في العربي. P هواء بدون صوت، حط إيدك قدام فمك وحس بالهواء. B فيها اهتزاز."],
+["very","ferry","V / F","V: الأسنان العليا على الشفة السفلى مع اهتزاز. F نفس الوضع بدون اهتزاز."],
+["ship","sheep","i / ee","ship قصيرة وسريعة. sheep طويلة ومشدودة."],
+["full","fool","u / oo","full قصيرة مرتخية. fool طويلة والشفاه مستديرة."],
+["think","sink","th / s","th: اللسان بين الأسنان والهواء ناعم. s: اللسان خلف الأسنان."],
+["bed","bad","e / a","bed: الفم نصف مفتوح. bad: الفم أوسع والفك ينزل أكتر."],
+["light","right","l / r","L: طرف اللسان يلمس اللثة. R: اللسان يرجع للخلف ولا يلمس شيئًا ولا يرتعش."],
+["cap","cup","a / u","cap: الفم واسع. cup: صوت قصير من وسط الفم مفيش مثله في العربي."]];
+const READ=[
+["My Day","I wake up at six o'clock. I wash my face and eat breakfast with my family. Then I go to school by bus. I like my teacher and my friends. After school, I do my homework and read a book.","يومي: أصحى الساعة ستة، أغسل وجهي وأفطر مع أسرتي. بعدين أروح المدرسة بالباص. بحب مدرستي وأصحابي. بعد المدرسة أحل الواجب وأقرأ كتاب."],
+["At the Shop","Good morning. I would like two apples and a bottle of water, please. How much is it? It is five pounds. Here you are. Thank you very much. Have a nice day.","في المحل: صباح الخير. عايز تفاحتين وزجاجة مياه من فضلك. بكام؟ خمسة جنيه. اتفضل. شكرًا جزيلًا. يوم سعيد."],
+["My Family","I have a small family. My father is a doctor and my mother is a teacher. I have one brother and one sister. We live in a big house near the park. We are very happy.","أسرتي: أسرتي صغيرة. أبي طبيب وأمي مدرسة. عندي أخ وأخت. بنسكن في بيت كبير جنب الحديقة. إحنا سعداء جدًا."]];
+const RD={
+A1:READ,
+A2:[
+["A Weekend in Alexandria","Last weekend, my family and I went to Alexandria by train. The trip took about three hours. We walked along the sea and ate fresh fish for lunch. In the evening, my brother and I visited the library. It was a tiring day, but we had a lot of fun.","نهاية أسبوع في الإسكندرية: سافرت أنا وأسرتي بالقطار، الرحلة حوالي ثلاث ساعات. مشينا على البحر وأكلنا سمك طازج. بالليل زرت أنا وأخي المكتبة. كان يومًا متعبًا لكن استمتعنا."],
+["At the Doctor","Doctor: Good morning. What seems to be the problem? Patient: I have had a headache and a sore throat since Monday. Doctor: Let me check you. You have a small cold. Drink warm water, rest, and take this medicine twice a day.","عند الدكتور: عندي صداع والتهاب حلق من يوم الاثنين. عندك برد بسيط. اشرب مياه دافية وارتاح وخد الدواء مرتين في اليوم."],
+["Learning English","I started learning English two years ago. At first, it was difficult because I was shy. Now I practise every day: I listen to songs, watch short videos, and speak with my friends. My pronunciation is getting better, and I feel more confident.","تعلم الإنجليزي: بدأت من سنتين. في الأول كان صعب لأني كنت خجول. دلوقتي بتدرب كل يوم: أسمع أغاني وأشوف فيديوهات وأتكلم مع أصحابي. نطقي بيتحسن وثقتي زادت."]],
+B1:[
+["Working from Home","More and more people are working from home these days. It saves time and money because there is no need to travel to the office. However, some people feel lonely and find it hard to separate work from family life. In my opinion, the best solution is a mix of both.","العمل من البيت: ناس كتير بتشتغل من البيت. بيوفر وقت وفلوس. لكن البعض بيحس بالوحدة ويصعب الفصل بين الشغل والأسرة. رأيي إن الحل الأفضل مزيج من الاثنين."],
+["A Job Interview","Thank you for inviting me. I graduated from university in 2018, and since then I have worked as a sales assistant. I am responsible for helping customers and managing the stock. I am looking for a role where I can learn new skills and take on more responsibility.","مقابلة عمل: تخرجت 2018 واشتغلت مساعد مبيعات. مسؤول عن مساعدة العملاء وإدارة المخزون. أبحث عن وظيفة أتعلم فيها مهارات جديدة وأتحمل مسؤولية أكبر."],
+["The Weather and Travel","Last summer, we planned a trip to the mountains, but the weather changed suddenly. It started to rain heavily, so we stayed in a small hotel. Although we were disappointed at first, we spent a wonderful evening playing games and talking.","الطقس والسفر: خططنا لرحلة للجبال لكن الطقس اتغير فجأة وبدأ مطر شديد فقعدنا في فندق صغير. رغم خيبة الأمل قضينا مساء جميل نلعب ونتكلم."]],
+B2:[
+["The Pros and Cons of Social Media","Social media has changed the way we communicate. On the one hand, it allows us to stay in touch with friends and access news instantly. On the other hand, it can be addictive and spread misleading information. Whether it is beneficial or harmful depends largely on how responsibly we use it.","إيجابيات وسلبيات السوشيال ميديا: غيّرت طريقة تواصلنا. تتيح التواصل مع الأصدقاء ومعرفة الأخبار فورًا، لكنها قد تسبب إدمانًا وتنشر معلومات مضللة. الفائدة أو الضرر يعتمد على مسؤولية استخدامنا."],
+["Studying Abroad","Studying abroad is a challenging but rewarding experience. Students have to adapt to a new culture, manage their finances, and sometimes overcome a language barrier. Nevertheless, most graduates say it broadened their horizons and improved their career prospects significantly.","الدراسة بالخارج: تجربة صعبة لكنها مجزية. يتكيف الطالب مع ثقافة جديدة ويدير ماله وقد يتغلب على حاجز اللغة. ومع ذلك يقول معظم الخريجين إنها وسعت آفاقهم وحسّنت فرصهم الوظيفية."],
+["Healthy Habits","Experts agree that small, consistent changes are more effective than drastic ones. Sleeping seven to eight hours, walking for thirty minutes a day, and drinking enough water can dramatically improve both physical and mental health. The key is to make these habits part of your daily routine.","عادات صحية: يتفق الخبراء أن التغييرات الصغيرة المستمرة أفضل من الجذرية. النوم سبع إلى ثماني ساعات والمشي نصف ساعة وشرب مياه كافية تحسن الصحة الجسدية والنفسية. المفتاح جعلها روتينًا يوميًا."]],
+C1:[
+["Education in the Digital Age","Technology has fundamentally reshaped education, yet its impact is far from uniform. While digital tools can personalise learning and widen access, they may also deepen existing inequalities if students lack reliable connectivity. Consequently, policymakers must weigh innovation against equity when designing reforms.","التعليم في العصر الرقمي: أعادت التقنية تشكيل التعليم لكن أثرها غير متساوٍ. قد تخصص التعلم وتوسع الوصول لكنها قد تعمّق الفوارق إذا غابت الاتصال الموثوق. لذا يجب على صناع القرار الموازنة بين الابتكار والعدالة."],
+["Climate and Responsibility","Few issues provoke as much debate as climate change. Although scientists broadly agree on its causes, opinions diverge sharply on who should bear the cost of mitigation. Wealthier nations have historically produced most emissions, which strengthens the argument that they should lead the transition.","المناخ والمسؤولية: قلّما تثير قضية جدلًا مثل التغير المناخي. رغم اتفاق العلماء على أسبابه تتباين الآراء حول من يتحمل كلفة التخفيف. الدول الغنية أنتجت معظم الانبعاثات تاريخيًا مما يعزز أنها يجب أن تقود التحول."],
+["Leadership","Effective leadership is less about authority than about earning trust. Leaders who listen attentively, acknowledge their mistakes, and empower their teams tend to build more resilient organisations. In times of uncertainty, clarity and honesty matter far more than charisma.","القيادة: القيادة الفعالة تتعلق بكسب الثقة أكثر من السلطة. القادة الذين يصغون ويعترفون بأخطائهم ويمكّنون فرقهم يبنون مؤسسات أكثر صلابة. في أوقات الغموض الوضوح والصدق أهم من الكاريزما."]]
+};
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const $=s=>document.querySelector(s);
+let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ep',JSON.stringify(P))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function speak(t,r){const y=window.speechSynthesis;if(!y){alert('المتصفح لا يدعم الصوت');return}y.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const v=y.getVoices();const f=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(f)u.voice=f;y.speak(u)}
+function score(target,heard){const t=norm(target),h=norm(heard),u=h.map(()=>0);
+ const m=t.map(w=>{const i=h.findIndex((x,k)=>!u[k]&&x===w);if(i>=0){u[i]=1;return 1}return 0});
+ return{t,m,pct:t.length?Math.round(100*m.filter(Boolean).length/t.length):0}}
+function resHTML(target,heard){const s=score(target,heard);
+ return `<div class="res"><div class="w">${s.t.map((w,i)=>`<span class="${s.m[i]?'ok':'no'}">${esc(w)}</span>`).join('')}</div><div class="mute" dir="ltr">سمعتك تقول: "${esc(heard)}"</div><b>${s.pct}% — ${s.pct>=85?'ممتاز، كمّل':s.pct>=60?'قريب، ركّز على الكلمات الحمراء':'اسمع تاني ببطء وكرر'}</b></div>`;}
+let rec=null;
+function record(target,out,btn,onDone){
+ if(!SR){out.innerHTML='<div class="warn">التسجيل غير مدعوم في المتصفح ده. استخدم Chrome.</div>';return}
+ if(rec){rec.stop();return}
+ const r=new SR();rec=r;r.lang='en-US';r.interimResults=false;r.continuous=target.length>60;
+ let got='';btn.textContent='⏹ وقف';btn.classList.add('rec');
+ r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join(' ')};
+ r.onerror=e=>{out.innerHTML='<div class="warn">'+(e.error==='not-allowed'?'المايك مش مسموح. اضغط على أيقونة القفل جنب الرابط واسمح بالميكروفون.':e.error==='no-speech'?'ما سمعتش صوت. جرب تاني.':'تعذر التسجيل: '+e.error)+'</div>'};
+ r.onend=()=>{rec=null;btn.textContent='🎙 سجّل صوتك';btn.classList.remove('rec');if(got){out.innerHTML=resHTML(target,got);onDone&&onDone(score(target,got).pct)}};
+ try{r.start()}catch(e){rec=null}
+}
+function ctl(text){return `<div class="row"><button class="b" data-a="l">🔊 استمع</button><button class="b" data-a="s">ببطء</button><button class="b p" data-a="r">🎙 سجّل صوتك</button></div><div class="out"></div>`}
+function wire(box,text,onDone){const out=box.querySelector('.out');
+ box.querySelector('[data-a=l]').onclick=()=>speak(text,.9);box.querySelector('[data-a=s]').onclick=()=>speak(text,.55);
+ const b=box.querySelector('[data-a=r]');b.onclick=()=>record(text,out,b,onDone)}
+let tab="sh",si=0,ri=0,lvl=P.lvl||"A1";
+function lvsel(){return `<div class="row"><label>المستوى: <select id="lv">${Object.keys(LV).map(k=>`<option ${k==lvl?'selected':''}>${k}</option>`).join('')}</select></label></div>`}
+function lvwire(){$('#lv').onchange=e=>{lvl=e.target.value;P.lvl=lvl;save();si=0;ri=0;show()}}
+function shadow(){const SENT=LV[lvl],key=lvl+'_sh',d=(P.sh&&P.sh[key])||{},done=Object.values(d).filter(x=>x.reps>=3).length,cur=d[si]||{reps:0,best:0},s=SENT[si];
+ $('#view').innerHTML=lvsel()+`<div class="mute">أتممت ${done} من ${SENT.length} جمل</div><div class="bar"><i style="width:${100*done/SENT.length}%"></i></div>
+ <div class="card"><div class="mute">جملة ${si+1} / ${SENT.length}${cur.best?' · أفضل نتيجة '+cur.best+'%':''}</div><div class="en">${esc(s[0])}</div><div class="ar">${s[1]}</div><div id="c">${ctl()}</div>
+ <div class="row"><button class="b" id="rep">كررتها ✔ (${cur.reps}/3)</button></div><div class="tip">💡 ${s[2]}</div></div>
+ <div class="row"><button class="b" id="pv" ${si==0?'disabled':''}>السابقة</button><button class="b" id="nx" ${si==SENT.length-1?'disabled':''}>التالية</button></div>`;
+ lvwire();const upd=f=>{P.sh=P.sh||{};P.sh[key]=P.sh[key]||{};const c=P.sh[key][si]||{reps:0,best:0};f(c);P.sh[key][si]=c;save()};
+ wire($('#c'),s[0],p=>{upd(c=>c.best=Math.max(c.best,p))});
+ $('#rep').onclick=()=>{upd(c=>c.reps++);shadow()};
+ $('#pv').onclick=()=>{si--;shadow()};$('#nx').onclick=()=>{si++;shadow()}}
+function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri];
+ $('#view').innerHTML=lvsel()+`<div class="card"><div class="row"><label>النص: <select id="sel">${R.map((x,i)=>`<option value="${i}" ${i==ri?'selected':''}>${x[0]}</option>`).join('')}</select></label></div>
+ <div class="para">${esc(r[1])}</div><details><summary class="mute">الترجمة بالعربي</summary><div class="ar">${r[2]}</div></details><div id="c">${ctl()}</div>
+ <div class="tip">💡 اسمع النص الأول، بعدين اقرأه بصوت عالي بسرعة عادية وبدون توقف. الكلمات الحمراء هي اللي محتاجة تركيز.</div></div>`;
+ lvwire();wire($('#c'),r[1]);$('#sel').onchange=e=>{ri=+e.target.value;reading()}}
+function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div class="mute">${p[2]}</div><div class="pair">${[p[0],p[1]].map((w,k)=>`<div id="w${i}${k}"><div class="en">${w}</div>${ctl()}</div>`).join('')}</div><div class="tip">💡 ${p[3]}</div></div>`).join('');
+ PAIRS.forEach((p,i)=>[p[0],p[1]].forEach((w,k)=>wire($('#w'+i+k),w)))}
+function show(){({sh:shadow,rd:reading,so:sounds})[tab]()}
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(rec){rec.stop()}tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));show()};
+if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصوت مش مدعوم في المتصفح ده. افتح الصفحة في Chrome. الاستماع شغال.</div>';
+if(window.speechSynthesis)speechSynthesis.getVoices();
+show();
+</script></body></html>
