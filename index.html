@@ -249,6 +249,38 @@ C1:[
 ["The Ethics of Innovation","Technological progress frequently outpaces the regulations designed to govern it. Whether it concerns data privacy or genetic engineering, society must decide not only what is possible but what is acceptable. This requires a dialogue between scientists, policymakers and the public, rather than decisions made behind closed doors.","أخلاقيات الابتكار: التقدم التقني بيسبق التشريعات. سواء خصوصية البيانات أو الهندسة الوراثية على المجتمع يقرر مش بس إيه الممكن لكن إيه المقبول. ده محتاج حوار بين العلماء وصناع القرار والجمهور مش قرارات ورا أبواب مقفولة."],
 ["Reading Between the Lines","Effective readers do more than decode words. They infer the author's intent, notice what is left unsaid, and question the evidence offered. This habit of critical reading is invaluable in an age of abundant but unreliable information, where the ability to evaluate sources matters as much as the ability to find them.","القراءة بين السطور: القارئ الفعّال بيعمل أكتر من فك الكلمات. بيستنتج قصد الكاتب وبيلاحظ المسكوت عنه وبيسأل عن الدليل. العادة دي ثمينة في عصر المعلومات الكتير وغير الموثوقة، حيث تقييم المصادر مهم زي إيجادها."]]
 };for(const k in X)RD[k]=RD[k].concat(X[k])})();
+const RQ={
+A1:[
+[["When does the writer wake up?","at six|at seven|at ten",0],["How does the writer go to school?","by bus|by car|on foot",0]],
+[["How old is Omar?","ten|twelve|fifteen",1],["Why does the writer like Omar?","He is kind and funny.|He is rich.|He is tall.",0]],
+[["How much are tomatoes?","ten pounds a kilo|fifteen pounds a kilo|five pounds a kilo",0],["What does the man give the writer?","an apple|an orange|bread",0]],
+[["How many bedrooms are there?","one|two|three",1],["What can the writer see from the window?","a big tree|a river|a car",0]],
+[["What is the weather today?","sunny|rainy|cold",0],["What about tomorrow?","cloudy, maybe rain|sunny|snow",0]]],
+A2:[
+[["Who went to the zoo?","The writer and his cousins.|Only the writer.|His teacher.",0],["Where did they have a picnic?","near the lake|in the car|at home",0]],
+[["Why did he buy a new phone?","The old one was slow.|It was lost.|It was a gift.",0],["How did he pay for it?","He saved money for three months.|He borrowed money.|His dad paid.",0]],
+[["Why did the writer take an umbrella?","It was raining.|It was sunny.|It was windy.",0],["How late was he for work?","twenty minutes|two hours|ten minutes",0]],
+[["What food does the restaurant serve?","grilled chicken and salad|pizza|fish only",0],["When does the family eat there?","on Fridays|on Mondays|every day",0]],
+[["What was the writer afraid of?","deep water|the coach|the pool",0],["How often does he swim now?","twice a week|every day|once a month",0]]],
+B1:[
+[["How many hours of sleep do adults need?","seven to eight|four to five|ten to twelve",0],["What can help you sleep better?","a regular bedtime and a quiet room|coffee at night|studying late",0]],
+[["What is a disadvantage of big cities?","heavy traffic and high costs|few shops|no jobs",0],["What do many people dream of?","a quiet house in the countryside|a bigger flat|a new car",0]],
+[["What did the volunteers collect?","plastic bottles and bags|food|clothes",0],["How does the writer feel about it?","It felt good to help.|It was boring.|It was useless.",0]],
+[["What is one benefit of online shopping?","comparing prices|always lower prices|no delivery needed",0],["What is the writer's advice?","buy from trusted websites|never buy online|buy the cheapest item",0]],
+[["How did the writer travel to Aswan?","by train|by plane|by bus",0],["What will the writer never forget?","the sunset over the river|the train food|the hotel",0]]],
+B2:[
+[["What do critics say about online learning?","It weakens motivation and social interaction.|It is too expensive.|It is not flexible.",0],["Which programmes are most successful?","those combining online content with face-to-face support|fully online ones|fully classroom ones",0]],
+[["Why do people procrastinate, according to psychologists?","They feel anxious or overwhelmed.|They are lazy.|They dislike their teachers.",0],["What can make starting easier?","breaking a task into small steps|waiting for motivation|working longer hours",0]],
+[["What is a cost of fast fashion?","large water use and waste|higher prices|fewer clothes",0],["What do experts advise shoppers to do?","buy fewer, better items|buy more cheaply|stop wearing clothes",0]],
+[["How do successful people see failure?","as an essential part of the journey|as a disaster|as bad luck",0],["Which companies tend to be more innovative?","those that encourage risk-taking|those that avoid mistakes|small companies only",0]],
+[["What is rising in demand?","creative and interpersonal skills|routine jobs|manual typing",0],["Who is likely to thrive?","workers willing to retrain|workers who resist change|managers only",0]]],
+C1:[
+[["What can happen when people have too many options?","anxiety, regret and abandoning the decision|greater satisfaction|faster decisions",0],["What does the text suggest?","curating choices improves wellbeing|maximising options is best|avoid all choices",0]],
+[["Which extreme view has been largely discredited?","Language determines thought.|Language has no effect on thought.|Colours have no names.",0],["What is widely accepted?","a more modest influence of language|no influence at all|total control",0]],
+[["What has access to parks been linked to?","lower stress and better mental health|higher rents|more traffic",0],["Where are some cities adding nature?","on rooftops and along streets|only in suburbs|inside buildings only",0]],
+[["What often outpaces regulation?","technological progress|public opinion|education",0],["Who should take part in the dialogue?","scientists, policymakers and the public|only scientists|only companies",0]],
+[["What do effective readers do besides decoding words?","infer intent and question evidence|read faster|memorise the text",0],["Why is critical reading valuable today?","information is abundant but unreliable|there are few books|reading is easy",0]]]
+};
 const CV={
 A1:[
 ["At a cafe","في الكافيه",[
@@ -815,6 +847,9 @@ function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri];
  $('#view').innerHTML=lvsel()+`<div class="card"><div class="row"><label>النص: <select id="sel">${R.map((x,i)=>`<option value="${i}" ${i==ri?'selected':''}>${x[0]}</option>`).join('')}</select></label></div>
  <div class="para">${esc(r[1])}</div><details><summary class="mute">الترجمة بالعربي</summary><div class="ar">${r[2]}</div></details><div id="c">${ctl()}</div>
  <div class="tip">💡 اسمع النص الأول، بعدين اقرأه بصوت عالي بسرعة عادية وبدون توقف. الكلمات الحمراء هي اللي محتاجة تركيز.</div></div>`;
+ const off=R.length-5,qq=(RQ[lvl]||[])[ri-off];
+ if(qq){$('#view').insertAdjacentHTML('beforeend',`<div class="card"><b>أسئلة فهم</b>${qq.map((q,n)=>`<div><div class="en" style="font-size:1.05rem">${esc(q[0])}</div><div class="row" dir="ltr" data-rq="${n}">${q[1].split('|').map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(p=>`<button class="b" data-k="${p[1]}">${esc(p[0])}</button>`).join('')}</div></div>`).join('')}</div>`);
+  document.querySelectorAll('[data-rq]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.style.background='#d9f0e0'});if(+b.dataset.k!==0)b.style.background='#f8d9d6'}))}
  lvwire();wire($('#c'),r[1]);$('#sel').onchange=e=>{ri=+e.target.value;reading()}}
 function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div class="mute">${p[2]}</div><div class="pair">${[p[0],p[1]].map((w,k)=>`<div id="w${i}${k}"><div class="en">${w}</div>${ctl()}</div>`).join('')}</div><div class="tip">💡 ${p[3]}</div></div>`).join('');
  PAIRS.forEach((p,i)=>[p[0],p[1]].forEach((w,k)=>wire($('#w'+i+k),w)))}
