@@ -78,6 +78,7 @@ table.t{width:100%;border-collapse:collapse;font-size:.85rem;direction:ltr}
 table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .tw{overflow:auto;max-height:60vh}
 .stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat div{background:#eef0ff;border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font-size:1.6rem;color:var(--pri)}
+label{max-width:100%;min-width:0;display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}select{max-width:100%;text-overflow:ellipsis}.row>label,.card .row{min-width:0}.card{min-width:0}body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -263,6 +264,274 @@ C1:[
  ["My order arrived two weeks late and nobody informed me.",["That is unacceptable, and I will look into it immediately.","I understand your frustration. I will investigate this right away."],"أظهر تفهمًا"],
  ["What are you going to do about it?",["I will arrange a full refund and ensure it does not happen again.","We will refund you in full and offer a discount on your next order."],"اعرض حلًا"]]]]
 };
+(function(){
+const S=(t,a,x)=>[t,a,x.map(y=>[y[0],y[1].split('|'),y[2]])];
+const CV2={
+A1:[
+S("At a restaurant","في المطعم",[
+["Welcome! Table for how many?","Table for two, please.|Two people, please.|For two, please.","قل عدد الأشخاص"],
+["Here is the menu. What would you like to eat?","I would like chicken and rice, please.|Chicken and rice, please.|Can I have the chicken, please?","اطلب أكل"],
+["And to drink?","Water, please.|A glass of water, please.|Orange juice, please.","اطلب مشروب"],
+["Anything else?","No, thank you. That is all.|No, that is all. Thank you.|That's all, thanks.","قل إن كده كفاية"]]),
+S("Buying a bus ticket","شراء تذكرة باص",[
+["Hello. Where do you want to go?","I want to go to Cairo.|To Cairo, please.|One ticket to Cairo, please.","قل وجهتك"],
+["One way or return?","One way, please.|Return, please.|A return ticket, please.","اختار ذهاب أو ذهاب وعودة"],
+["That is twenty pounds.","Here you are.|Here is the money.|Twenty pounds. Here you are.","ادفع"],
+["The bus leaves at ten o'clock.","Thank you. Which platform?|Okay. Where is the bus?|Thank you very much.","اسأل عن الرصيف"]]),
+S("At the supermarket","في السوبر ماركت",[
+["Can I help you?","Yes, please. Where is the milk?|Where is the bread, please?|Yes. I want some milk.","اسأل عن اللبن"],
+["The milk is over there, next to the eggs.","Thank you. How much is it?|Thanks. How much is the milk?","اسأل عن السعر"],
+["It is ten pounds.","Okay. I will take it.|Okay. I want two, please.|That is fine, thank you.","قرر تشتري"],
+["Do you want a bag?","Yes, please.|No, thank you.|Yes, one bag, please.","رد على الشنطة"]]),
+S("A phone call to a friend","مكالمة مع صديق",[
+["Hello?","Hi, Sara. It is me, Omar.|Hello, this is Omar.|Hi! This is Omar. How are you?","عرّف نفسك"],
+["Hi, Omar! I am fine, thank you. And you?","I am fine, thanks.|I am good. Thank you.|I am very well, thank you.","رد على السؤال"],
+["What are you doing today?","I am at home. Do you want to come?|I am at home today.|I am studying English.","قل بتعمل إيه"],
+["Yes, I want to come. See you at five!","Great! See you at five.|Okay, see you soon. Bye!|See you at five. Goodbye!","ودّعه"]]),
+S("What time is it?","كام الساعة؟",[
+["Excuse me, what time is it?","It is three o'clock.|It is half past three.|It is a quarter past four.","قل الساعة"],
+["Thank you. What time is the class?","The class is at four o'clock.|It is at five.|The class starts at six.","قل ميعاد الحصة"],
+["Is the class every day?","No, it is on Monday and Wednesday.|No, only on Sunday.|Yes, it is every day.","قل أيام الحصة"],
+["Great. Thank you for your help.","You are welcome.|No problem.|My pleasure.","رد على الشكر"]]),
+S("Hotel check-in","تسجيل الدخول في الفندق",[
+["Good evening. Do you have a reservation?","Yes, my name is Ahmed Ali.|Yes, I have a reservation.|Yes. It is under Ahmed Ali.","قل اسمك"],
+["Yes, I see it. A room for two nights. Is that correct?","Yes, that is correct.|Yes, two nights.|Yes, thank you.","أكد الحجز"],
+["Here is your key. Your room is number 205.","Thank you. Where is the lift?|Thank you. Where is the room?","اسأل عن الأسانسير"],
+["The lift is on the left. Breakfast is from seven to ten.","Thank you very much.|Great. Thank you!|Okay, thanks. Good night.","اشكره"]]),
+S("Talking about family","الكلام عن العيلة",[
+["Do you have a big family?","Yes, I have a big family.|Yes. I have two brothers and a sister.|No, I have a small family.","قل عيلتك كبيرة ولا صغيرة"],
+["How old is your sister?","She is ten years old.|My sister is twelve.|She is eight.","قل عمرها"],
+["What does your father do?","He is a doctor.|He is a teacher.|My father is an engineer.","قل شغل أبوك"],
+["That is nice. Do you live with your family?","Yes, I live with my family.|Yes, we live in Cairo.|No, I live alone.","قل بتعيش مع مين"]]),
+S("At the pharmacy","في الصيدلية",[
+["Hello. How can I help you?","I have a headache.|I need medicine for a cold.|Do you have medicine for a headache?","اطلب دوا"],
+["Take this tablet. One tablet, two times a day.","Okay. How much is it?|Thank you. How much is it?","اسأل عن السعر"],
+["It is fifteen pounds.","Here you are.|Fifteen pounds. Here is the money.|Okay. Here you are.","ادفع"],
+["Drink a lot of water and rest.","Thank you. Goodbye.|Okay. Thank you very much.|I will. Thank you.","اشكره"]]),
+S("Taking a taxi","ركوب تاكسي",[
+["Hello. Where to?","To the airport, please.|To Cairo Airport, please.|Please take me to the station.","قل وجهتك"],
+["Okay. Is this your bag?","Yes, it is my bag.|Yes, that is my bag.|Yes, thank you.","رد"],
+["It is about thirty minutes.","Okay, thank you.|Is it far?|Okay. How much is it?","اسأل عن السعر"],
+["We are here. That is eighty pounds.","Here you are. Keep the change.|Here is a hundred pounds.|Thank you. Here you are.","ادفع"]]),
+S("Talking about hobbies","الكلام عن الهوايات",[
+["What do you like to do on the weekend?","I like to play football.|I like reading books.|I like to watch movies.","قل هوايتك"],
+["That is great! Do you play every week?","Yes, I play every Friday.|Yes, with my friends.|Yes, I do.","قل كل قد إيه"],
+["Do you like music?","Yes, I like music a lot.|Yes, I do.|No, I do not like music.","رد"],
+["Me too! Maybe we can play football together.","Yes, that is a good idea.|Great! When?|Okay, let's play on Friday.","وافق على الاقتراح"]])
+],
+A2:[
+S("Shopping for clothes","شراء ملابس",[
+["Hi there. Are you looking for something special?","Yes, I am looking for a jacket.|Yes, I need a blue shirt.|I am looking for a pair of jeans.","قل بتدور على إيه"],
+["What size are you?","I am a medium.|I think I am a large.|I am not sure. Can I try it on?","قل المقاس"],
+["The fitting rooms are over there. How does it fit?","It is a bit small. Do you have a bigger size?|It fits well. I like it.|It is too long for me.","قل رأيك في المقاس"],
+["We have a larger size. It is 400 pounds.","That is a little expensive. Is there a discount?|Okay, I will take it.|Can I pay by card?","اتفاوض على السعر"]]),
+S("Booking a table by phone","حجز طاولة بالتليفون",[
+["Good afternoon, Blue Garden restaurant. How can I help?","I would like to book a table for tonight.|Hello. I want to reserve a table, please.","اطلب الحجز"],
+["For how many people, and what time?","For four people at eight o'clock.|Four people, at half past seven.","قل العدد والوقت"],
+["I am sorry, we are full at eight. Is nine o'clock okay?","Yes, nine o'clock is fine.|Hmm, do you have a table at half past eight?","اتصرف مع الميعاد"],
+["Perfect. Can I have your name and phone number?","My name is Karim, and my number is zero one zero five.|It is Karim. I will spell it: K-A-R-I-M.","اديله اسمك"]]),
+S("Asking about a flat to rent","السؤال عن شقة للإيجار",[
+["Hello. Can I help you?","Yes, I saw your advert. Is the flat still available?|Hello. I am interested in the flat for rent.","اسأل عن الشقة"],
+["Yes, it is. It has two bedrooms and a small balcony.","How much is the rent per month?|Is the flat furnished?","اسأل عن الإيجار"],
+["It is five thousand pounds a month. Water is included.","Is there a lift in the building?|Can I see the flat tomorrow?","اطلب تشوفها"],
+["Of course. Does ten o'clock suit you?","Yes, ten o'clock is fine. Thank you.|Could we make it eleven, please?","أكد الميعاد"]]),
+S("At the gym","في الجيم",[
+["Welcome to FitLife. Are you a new member?","Yes, I want to join the gym.|Yes. How much is a membership?","اسأل عن الاشتراك"],
+["It is 300 pounds a month. You can use all the machines.","Are there any classes?|Can I try it for one day first?","اسأل عن الحصص"],
+["Yes, we have yoga and swimming on Mondays and Thursdays.","I would like to join yoga. What time is it?|That sounds great. I love swimming.","اختار حصة"],
+["Please fill in this form and bring your ID next time.","Okay. Do I need to pay today?|Thank you. I will bring it tomorrow.","اسأل عن الدفع"]]),
+S("Ordering delivery food","طلب أكل دليفري",[
+["Hello, Pizza House. What would you like?","I would like a large pepperoni pizza, please.|Can I order two burgers and fries?","اطلب أكلك"],
+["Anything to drink?","Yes, two cold drinks, please.|No, thanks. Just the pizza.","رد على المشروب"],
+["Okay. What is your address?","It is 25 Nile Street, flat number 4.|I live at 12 Garden Road.","قل عنوانك"],
+["It will take about forty minutes. Is that all right?","Yes, that is fine. Thank you.|That is a bit long. Can you be faster?","رد على الوقت"]]),
+S("A job interview for a part-time job","مقابلة شغل بدوام جزئي",[
+["Good morning. Please sit down. Tell me about yourself.","My name is Mona. I am a student at university.|I am twenty and I study business.","عرّف بنفسك"],
+["Do you have any work experience?","Yes, I worked in a shop last summer.|No, but I learn fast.","قل خبرتك"],
+["Why do you want this job?","I want to improve my English and meet people.|I like working with customers.","قل ليه عايز الشغل"],
+["Can you start next Monday?","Yes, I can start on Monday.|Yes. I am free after two o'clock.","قل ميعادك"]]),
+S("Lost property","شيء ضايع",[
+["Hello. Can I help you?","Yes, I lost my bag on the train.|I think I left my phone in the cafe.","قل إيه اللي ضاع"],
+["What does it look like?","It is a small black bag with a red key ring.|It is a white phone with a blue case.","وصف الحاجة"],
+["When did you lose it?","About two hours ago, on the ten o'clock train.|This morning, around nine.","قل إمتى"],
+["Please write your phone number here. We will call you if we find it.","Okay. Thank you very much for your help.|Sure. Please call me as soon as possible.","اشكره"]]),
+S("Planning a weekend trip","التخطيط لرحلة آخر الأسبوع",[
+["What are you doing this weekend?","I am going to Alexandria with my family.|I have no plans. Do you?","قل خطتك"],
+["That sounds great! How are you going there?","We are going by train.|We are driving. It takes three hours.","قل بتروح إزاي"],
+["Where are you going to stay?","We are going to stay in a small hotel near the beach.|We are staying with my uncle.","قل هتقعد فين"],
+["What is the weather going to be like?","I think it is going to be sunny.|It is going to be cool, but nice.","قل الطقس"]]),
+S("At the post office","في مكتب البريد",[
+["Next, please. How can I help?","I want to send this package to London.|I need to post a letter to Canada.","قل عايز تبعت إيه"],
+["Let me weigh it. It is two kilos. Do you want express or normal?","How long does express take?|Normal is fine. How much is it?","اسأل عن المدة"],
+["Express takes four days and costs 600 pounds.","That is expensive. How much is normal post?|Okay, express, please.","قرر"],
+["Please fill in the address on this form.","Okay. Do you have a pen, please?|Sure. Here you are.","اطلب قلم"]]),
+S("Complaining politely at a cafe","شكوى مهذبة في كافيه",[
+["Hi, is everything okay with your order?","Excuse me, my coffee is cold.|Sorry, but this is not what I ordered.","اشتكي بأدب"],
+["Oh, I am very sorry. What did you order?","I ordered a cappuccino, not a latte.|I ordered tea with milk.","وضّح طلبك"],
+["I will bring you a new one right away.","Thank you. I am in a hurry.|That is very kind. Thank you.","رد"],
+["Here you are. Sorry again. This one is free.","Thank you. That is very nice of you.|Oh, thanks! That is not necessary.","اشكره"]])
+]
+};
+Object.assign(CV2,{
+B1:[
+S("Returning an item to a shop","إرجاع منتج للمحل",[
+["Hello, how can I help you today?","I bought this jacket last week, but it does not fit. I would like to return it.|I would like to exchange this shirt for a different size.","اشرح إنك عايز ترجع المنتج"],
+["Do you have the receipt with you?","Yes, here it is. I paid by card.|I am afraid I lost it. Is there any other way?","رد على موضوع الإيصال"],
+["Okay. I can give you a refund or a store credit. Which do you prefer?","I would prefer a refund, if possible.|A store credit is fine. I will choose something else.","اختار الاسترداد أو الرصيد"],
+["No problem. The money will be back on your card in three to five days.","Great. Thank you for your help.|Thank you. Could you give me a confirmation, please?","اشكره واطلب تأكيد"]]),
+S("Making a doctor's appointment","حجز ميعاد عند دكتور",[
+["Good morning, City Clinic. How can I help?","I would like to make an appointment with Dr. Hassan, please.|Hello. I need to see a doctor as soon as possible.","اطلب ميعاد"],
+["What seems to be the problem?","I have had a fever and a cough for three days.|I have been feeling dizzy since yesterday.","اشرح المشكلة"],
+["The doctor is free tomorrow at 11 or on Thursday at 4. Which do you prefer?","Tomorrow at 11 would be perfect.|Could I come in the afternoon tomorrow instead?","اختار ميعاد"],
+["All right. Please arrive ten minutes early and bring your ID.","Of course. Thank you very much.|Will I need to bring anything else?","اسأل عن المطلوب"]]),
+S("Talking about a recent holiday","الكلام عن إجازة قريبة",[
+["Hi! You look relaxed. How was your holiday?","It was fantastic. We went to Sharm El Sheikh for a week.|It was great, but it went by too quickly.","احكي عن الإجازة"],
+["Sounds amazing. What did you do there?","We went snorkelling every day and tried local food.|Mostly we relaxed on the beach and visited a few markets.","قل عملت إيه"],
+["Did you have any problems?","Not really, except our flight was delayed for two hours.|The hotel was a bit noisy, but everything else was perfect.","قل لو في مشاكل"],
+["Would you go back again?","Definitely. I would love to go back next summer.|Maybe, but I would like to try somewhere new.","قل رأيك"]]),
+S("Asking a colleague for help","طلب مساعدة من زميل",[
+["Hi Nora, you look busy. Is everything okay?","To be honest, I am struggling with this report. Could you help me?|Yes, but I have a question about the new system.","اطلب مساعدة"],
+["Sure. What exactly is the problem?","I cannot understand how to combine these two tables.|I need to finish it by five, but I have not started the summary.","اشرح المشكلة"],
+["Let me have a look. Oh, I see. You just need to use this function.","That is much easier than I thought. Thanks a lot!|Could you show me how to do it, please?","رد"],
+["Anytime. Let me know if you need anything else.","I really appreciate it. I owe you a coffee.|Thanks, I will. You have been very helpful.","اشكره"]]),
+S("At the airport check-in","في مكتب الطيران",[
+["Good morning. May I see your passport and ticket, please?","Here you are. I booked a window seat, if possible.|Sure. I have only one suitcase to check in.","سلّم الأوراق"],
+["Thank you. Your suitcase is two kilos over the limit. There is an extra charge.","Oh, I see. How much is the extra charge?|Could I take some things out and put them in my hand luggage?","اتصرف في الوزن الزيادة"],
+["That is fine. Here is your boarding pass. Boarding starts at 6:15 at gate 12.","Thank you. Is the flight on time?|Which terminal is gate 12 in?","اسأل عن الرحلة"],
+["Yes, it is on time. Have a nice flight!","Thank you. Have a nice day.|Thanks very much. Goodbye.","ودّعه"]]),
+S("Giving opinions about a film","رأي في فيلم",[
+["Have you seen the new action film everyone is talking about?","Yes, I saw it last weekend. I thought it was quite exciting.|No, not yet. Is it worth watching?","قل شفته ولا لأ"],
+["What did you like most about it?","The story was interesting and the actors were very good.|The special effects were amazing, but the ending was disappointing.","قل رأيك"],
+["I heard the ending was a bit confusing.","I agree. I did not understand it at first.|Not for me. I thought it was clever.","وافق أو اختلف"],
+["Would you recommend it?","Yes, I would. Especially if you like action films.|I would, but only if you have time for a long film.","انصحه أو لأ"]]),
+S("Describing a problem with an internet service","مشكلة في الإنترنت",[
+["Customer service, how can I help you?","Hello. My internet has not been working since this morning.|My connection is very slow and keeps dropping.","اشرح المشكلة"],
+["I am sorry to hear that. Have you tried restarting the router?","Yes, I have turned it off and on twice, but it did not help.|Not yet. Should I unplug it for a minute?","رد على اقتراحه"],
+["Let me check your line. It seems there is a fault in your area.","How long will it take to fix?|Will I get a discount for the days without internet?","اسأل عن الحل"],
+["Our engineers should fix it by tomorrow evening.","Okay. Could you please send me a message when it is working?|That is a long time, but I understand. Thank you.","اطلب تأكيد"]]),
+S("Meeting a neighbour","تقابل مع جار جديد",[
+["Hi, I am your new neighbour. I just moved in upstairs.","Welcome to the building! My name is Samir. Nice to meet you.|Oh, hello! It is nice to meet you. I live in flat 3.","رحب بيه"],
+["Thank you. Is it a quiet area to live in?","Yes, it is very quiet, especially at night.|It is quite friendly, but the traffic can be noisy.","احكي عن المنطقة"],
+["Good to know. Where is the nearest supermarket?","There is one just around the corner, next to the pharmacy.|It is about five minutes on foot. I can show you.","وجّهه"],
+["That is very kind. Maybe we can have coffee sometime.","I would love that. How about this weekend?|Sure. Just knock on my door whenever you like.","اقترح ميعاد"]]),
+S("Asking for a refund on a late train","استرداد فلوس قطر متأخر",[
+["Next, please. How can I help?","My train was delayed by an hour and I missed my meeting.|I would like to ask for a refund, because the train was cancelled.","اشرح المشكلة"],
+["I am sorry about that. Do you have your ticket?","Yes, I have the e-ticket on my phone.|Yes, here it is. I bought it online yesterday.","رد على التذكرة"],
+["You can fill in this form. We usually refund half the price for long delays.","Half the price? I think the delay was longer than an hour.|That is fair. How long does it take?","ناقش المبلغ"],
+["The refund should reach you within two weeks.","Thank you. I appreciate your help.|Okay. Could I get a reference number, please?","اشكره"]]),
+S("Joining a new class","الاشتراك في كورس",[
+["Hello. Are you interested in our evening courses?","Yes, I would like to learn Spanish. Are there any beginner classes?|Yes, I am looking for a computer course.","قل الكورس اللي عايزه"],
+["There is a beginner group on Tuesdays and Thursdays from 6 to 8.","That suits me well. How much does the course cost?|Is it possible to join a trial lesson first?","اسأل عن السعر"],
+["It is 2,000 pounds for two months, and the books are included.","Is there any discount for students?|That sounds reasonable. How can I register?","اسأل عن خصم"],
+["You can register at the desk. We need your name and a copy of your ID.","Great. Here are my details.|I will come tomorrow with my ID. Thank you.","كمّل التسجيل"]])
+],
+B2:[
+S("Negotiating a deadline","التفاوض على موعد تسليم",[
+["Thanks for joining. I wanted to talk about the project deadline.","Sure. To be honest, I am a little worried we will not make it by Friday.|Of course. I was hoping we could discuss it, actually.","ابدأ النقاش"],
+["The client is expecting it by Friday. What is holding things up?","We underestimated the testing phase, which is taking longer than planned.|Two team members were out sick, so we fell behind.","اشرح السبب"],
+["I see. Is there anything we can do to speed it up?","If we bring in one more person, we could finish by Monday.|We could deliver the main features on Friday and the rest next week.","اقترح حل"],
+["That might work. I will talk to the client and let you know.","Thank you. I really appreciate your flexibility.|Great. I will keep you updated on our progress.","اشكره وخد التزام"]]),
+S("Handling a complaint from a customer","التعامل مع شكوى عميل",[
+["I am very unhappy. I ordered this laptop two weeks ago and it still has not arrived.","I am terribly sorry for the inconvenience. Let me check your order right away.|I completely understand your frustration. Could I have your order number?","اعتذر واطلب بيانات"],
+["It is 48213. Nobody has contacted me about the delay.","Thank you. I can see that it was held up at customs.|It looks like there was a mistake with the delivery address.","اشرح السبب"],
+["That is not acceptable. What are you going to do about it?","I can arrange express delivery at no extra cost.|If you prefer, I can cancel the order and give you a full refund.","اعرض حل"],
+["Express delivery is fine, but I want it by Thursday.","I will do my best to make sure it arrives by then.|I will confirm it with the warehouse and email you today.","التزم بحل"]]),
+S("Discussing city versus countryside","المدينة ضد الريف",[
+["Would you rather live in a big city or in the countryside?","I think I would prefer the city, since there are more job opportunities.|I would choose the countryside because it is much calmer.","قل تفضيلك"],
+["Why do you say that?","Cities offer better public transport, hospitals and entertainment.|Life in the countryside is healthier, and living costs are lower.","اشرح السبب"],
+["But isn't city life stressful and expensive?","That is true to some extent, but I think the advantages outweigh the disadvantages.|You have a point. The noise and pollution are definitely a problem.","رد على الاعتراض"],
+["So there is no perfect answer?","Exactly. It depends on your priorities and stage of life.|I suppose not. Maybe a small town is a good compromise.","اختم برأي متوازن"]]),
+S("Asking for a pay rise","طلب زيادة في الراتب",[
+["Come in. You wanted to speak with me?","Yes, thank you for making time. I would like to discuss my salary.|Yes. I would like to talk about my role and compensation.","افتح الموضوع"],
+["Go ahead. What did you have in mind?","Over the past year I have taken on more responsibilities, including managing two projects.|I have exceeded my targets for three quarters in a row.","اعرض إنجازاتك"],
+["That is true, and we value your work. But the budget is tight this year.","I understand. Would it be possible to review it again in six months?|I see. In that case, could we consider extra training or more flexible hours?","ناقش بديل"],
+["Let me look into it and get back to you next week.","That sounds fair. Thank you for considering it.|Thank you. I look forward to hearing from you.","اشكره"]]),
+S("Reporting a noisy neighbour","شكوى جار مزعج",[
+["Hello. I am afraid I have come about the noise from your flat last night.","Oh, I am so sorry. I did not realise it was disturbing you.|I apologise. We had a small family party, but it ended late.","اعتذر"],
+["It went on until 2 a.m., and I have to get up early for work.","You are absolutely right. It will not happen again.|I will make sure we keep the volume down after ten.","اوعد بحل"],
+["Thank you. I do not want to complain to the landlord, but I may have to.","There is no need for that. If it is ever a problem, please knock on my door.|I completely understand. Please let me know if it happens again.","طمّنه"],
+["I appreciate that. Have a good evening.","You too. And once again, my apologies.|Thanks for being so understanding. Good night.","اختم بلطف"]]),
+S("Booking a conference room and equipment","حجز قاعة اجتماعات",[
+["Facilities office, how can I help?","Hi. I would like to book the large conference room for next Wednesday.|I need a room for a presentation with about twenty people.","اطلب الحجز"],
+["What time do you need it, and for how long?","From nine to noon. We will need to set up half an hour earlier.|From two until five, including a short break.","قل الوقت"],
+["That is available. Do you need any equipment?","Yes, a projector, a microphone and a flip chart, please.|Just a projector and good internet access, please.","اطلب الأجهزة"],
+["No problem. I will send you a confirmation email shortly.","Perfect. Could you also arrange coffee for the attendees?|Thank you. Please copy my manager on that email.","أضف طلب"]]),
+S("Giving directions to a tourist","شرح طريق لسائح",[
+["Excuse me, could you tell me how to get to the museum?","Of course. Go straight down this street for about ten minutes.|Sure. It is a bit far, so you might want to take the metro.","ابدأ الشرح"],
+["Is there a metro station nearby?","Yes, there is one right behind that building, on the left.|Yes, just turn right at the traffic lights and you will see it.","وجّهه للمحطة"],
+["And which line should I take?","Take the blue line and get off after four stops.|You need to change at Central Station for the red line.","قل الخط"],
+["That is very helpful. Is it easy to find from the station?","Yes, you cannot miss it. It is the big building opposite the park.|It is a five-minute walk. Just follow the signs.","اختم الشرح"]]),
+S("Choosing a gift with a shop assistant","اختيار هدية في محل",[
+["Good afternoon. Are you looking for anything in particular?","Yes, I am looking for a birthday gift for my sister.|I need a present for a colleague who is leaving.","قل الهدية لمين"],
+["What kind of things does she like?","She is into photography and travelling.|She loves reading, especially crime novels.","وصف الذوق"],
+["What is your budget?","I would like to spend around a thousand pounds, but I am flexible.|Not more than 500 pounds, if possible.","قل ميزانيتك"],
+["How about this leather camera strap? It is very popular.","That is a lovely idea. Could you gift wrap it for me?|It looks nice, but is there anything a little more unusual?","رد على الاقتراح"]]),
+S("Discussing healthy habits","كلام عن عادات صحية",[
+["You seem to have a lot more energy lately. What is your secret?","I have been trying to sleep earlier and eat less sugar.|I started going for a run every morning before work.","قل سرك"],
+["That sounds hard. How did you manage to stick to it?","I started small and increased it step by step.|Having a friend to exercise with really helps me stay motivated.","اشرح"],
+["I would love to do the same, but I never have time.","Honestly, even twenty minutes a day makes a difference.|You could start by walking to work instead of taking the bus.","نصيحة"],
+["Maybe I will give it a try next week.","Good for you. Let me know how it goes.|Great! Why not start tomorrow?","شجّعه"]]),
+S("Reviewing a restaurant experience","تقييم تجربة مطعم",[
+["How was the restaurant you went to last night?","It was a mixed experience, to be honest. The food was excellent, but the service was slow.|It was wonderful. I would definitely recommend it.","قيّم المطعم"],
+["Oh really? What did you order?","I had grilled fish, which was cooked to perfection.|I tried the lamb, but it was a little too salty for me.","قل طلبت إيه"],
+["Was it expensive?","It was reasonable considering the quality.|It was pricey, but the atmosphere made up for it.","قل رأيك في السعر"],
+["Would you go there again?","Yes, but I would book a table in advance next time.|Probably not, unless they improve the service.","قل هتروح تاني ولا لأ"]])
+],
+C1:[
+S("Presenting a proposal to the board","عرض مقترح على مجلس الإدارة",[
+["Thank you for coming. We have about fifteen minutes. Please go ahead.","Thank you. I would like to propose that we expand into the regional market by the end of next year.|Thank you for having me. I will outline our strategy and the expected return on investment.","ابدأ العرض"],
+["What evidence do you have that there is demand?","Our market research suggests a growing demand, particularly among younger customers.|Our pilot last quarter exceeded projections by almost thirty per cent.","اعرض الدليل"],
+["What are the main risks involved?","The principal risks are currency fluctuations and regulatory uncertainty, both of which we have planned for.|There is some exposure to local competition, but our pricing gives us a clear advantage.","اعرض المخاطر"],
+["Thank you. We will deliberate and come back to you within the week.","I appreciate your consideration. I am happy to provide any further data you need.|Thank you. Please do not hesitate to contact me if any questions arise.","اختم باحتراف"]]),
+S("Resolving a disagreement in a team","حل خلاف داخل فريق",[
+["I think we should scrap the whole design and start over.","I understand your concern, but I am not convinced that starting over is the most efficient option.|I see where you are coming from. Could you tell me what specifically bothers you?","اعترض بأدب"],
+["The structure is fundamentally flawed. We will just keep patching it.","I take your point, although I would argue that most of the problems are fixable.|That is a fair criticism. Perhaps we can fix the core issues first and reassess.","ناقش الحجة"],
+["We have limited time, though. Surely a fresh start would be quicker in the long run.","Not necessarily. A rewrite would almost certainly take longer than we anticipate.|It may be, but it would be a considerable risk given the current deadline.","اعرض حجتك"],
+["Fine. Let us try your approach, but I want a review in two weeks.","That sounds entirely reasonable. Thank you for being open to it.|Agreed. I will prepare a progress report by then.","اقبل الحل الوسط"]]),
+S("A radio-style interview about technology","حوار عن التكنولوجيا",[
+["Our guest today is an expert on artificial intelligence. Is it true that AI will replace many jobs?","It is a complex issue. Some jobs will disappear, but new ones will emerge in their place.|There is certainly a risk, particularly for routine tasks, but history suggests adaptation is possible.","اجاوب بتوازن"],
+["Which sectors are most at risk?","Roles that involve repetitive data processing are the most vulnerable.|Customer service and basic administrative work are already changing rapidly.","حدد القطاعات"],
+["What can workers do to prepare?","They should focus on skills machines struggle with, such as creativity and critical thinking.|Continuous learning is essential. People need to be prepared to reskill throughout their careers.","انصح"],
+["Finally, are you optimistic about the future?","On balance, yes, provided that we manage the transition responsibly.|Cautiously so. Much depends on the policies we adopt in the coming years.","اختم برأيك"]]),
+S("Handling a difficult conversation with a manager","محادثة صعبة مع المدير",[
+["I wanted to give you some feedback on your recent performance.","Thank you. I would welcome any constructive feedback.|Of course. I am always keen to improve.","استقبل بهدوء"],
+["Frankly, your last two reports were submitted late, and that has affected the team.","You are right, and I apologise. There were some factors that I should have flagged earlier.|I accept that. I underestimated the workload and did not ask for help soon enough.","اعترف بأدب"],
+["What do you plan to do to prevent it from happening again?","I will set earlier internal deadlines and check in with you midway through each task.|I suggest we agree on a clearer prioritisation of my tasks at the start of each week.","اقترح خطة"],
+["That sounds sensible. Let us review how it goes at the end of the month.","I think that is a fair arrangement. Thank you for your support.|Absolutely. I am committed to making this work.","اختم بالتزام"]]),
+S("Debating remote work","نقاش عن الشغل عن بعد",[
+["Some argue that remote work reduces productivity. What is your view?","I would say it largely depends on the individual and the nature of the work.|Research is mixed, but many people actually report being more productive at home.","اطرح رأيك"],
+["But what about team spirit and collaboration?","That is a legitimate concern. Face-to-face interaction is hard to replace entirely.|It can be addressed with regular meetings and a hybrid arrangement.","رد على الاعتراض"],
+["Do you think companies will go back to the office full-time?","I doubt it. Many employees now regard flexibility as a basic expectation.|Some will, but I believe the hybrid model is here to stay.","توقع"],
+["So what would be the ideal arrangement?","Probably two or three days in the office, with flexibility on the rest.|One that gives people autonomy while preserving a sense of community.","اختم برأيك"]]),
+S("Making a formal complaint to a hotel","شكوى رسمية لفندق",[
+["Good morning. How may I assist you?","I would like to make a formal complaint about my stay.|I am afraid I have a number of issues I need to raise with the management.","ابدأ الشكوى"],
+["I am sorry to hear that. Could you tell me what went wrong?","The room was not as advertised. It overlooked a car park, and the air conditioning did not work.|We were kept awake by construction noise, which nobody warned us about.","اشرح المشاكل"],
+["I do apologise. What would you like us to do?","I would expect a partial refund, and an upgrade for the remainder of my stay.|At the very least, I would like to be moved to a quieter room immediately.","اطلب تعويض"],
+["I will speak to the manager and come back to you within the hour.","Thank you. I would appreciate a written confirmation of whatever is agreed.|Please do. I hope we can resolve this amicably.","اطلب تأكيد كتابي"]]),
+S("Discussing climate change","نقاش عن التغير المناخي",[
+["Do you think individuals can really make a difference with climate change?","Individual actions matter, but large-scale change needs government and industry commitment.|I think so, although the impact is limited without systemic reform.","اطرح رأيك"],
+["Isn't it unfair to expect ordinary people to bear the cost?","I agree. The burden should be shared according to who contributes the most to emissions.|It is a valid point, which is why policy should make green choices more affordable.","رد على سؤال العدالة"],
+["What is the most effective step governments could take?","Investing heavily in renewable energy and phasing out fossil fuel subsidies.|Putting a meaningful price on carbon would change incentives across the economy.","اقترح خطوة"],
+["Are you hopeful about the next decade?","Cautiously. The technology exists, but political will is the real obstacle.|Yes. Public pressure is growing and costs are falling.","اختم برأيك"]]),
+S("Negotiating a contract with a supplier","التفاوض مع مورّد",[
+["Thank you for meeting us. We would like to discuss the terms of the new contract.","Certainly. We are keen to build a long-term partnership with you.|Of course. Shall we start with pricing?","ابدأ التفاوض"],
+["We can offer a five per cent discount for orders above ten thousand units.","That is a good start, but we were hoping for closer to ten per cent given the volumes involved.|We would be interested, provided delivery times are guaranteed.","اتفاوض على الخصم"],
+["Ten per cent is difficult. Could we compromise at seven and a half?","I think we could agree to that if payment terms were extended to sixty days.|That seems reasonable, as long as quality standards are written into the contract.","اعرض حل وسط"],
+["That is acceptable. I will have our legal team draft the agreement.","Excellent. We look forward to reviewing it.|Thank you. I believe this will be mutually beneficial.","اختم الصفقة"]]),
+S("A seminar question and answer session","أسئلة وأجوبة بعد ندوة",[
+["Does anyone have any questions for the speaker?","Yes, thank you. I wonder whether you could elaborate on the second point you made.|Yes. I was struck by your findings. How reliable is the data?","اسأل سؤال"],
+["That is a very good question. The sample was small, so we must interpret it cautiously.","I see. Do you plan to replicate the study with a larger group?|That makes sense. Were there any limitations that might have skewed the results?","تابع بسؤال"],
+["We are hoping to, if funding allows. We also want to include different regions.","That would certainly strengthen the conclusions.|It would be interesting to see whether the pattern holds elsewhere.","علّق"],
+["Thank you. Any final questions?","No, that was very illuminating. Thank you.|Not at the moment. Thank you for a thought-provoking talk.","اشكر المتحدث"]]),
+S("Talking about cultural differences","فروق ثقافية",[
+["You have lived abroad. What surprised you most about the culture?","What struck me most was how direct people were in meetings.|I was surprised by how punctual everyone is, and how strictly time is respected.","احكي عن تجربتك"],
+["Did you find it difficult to adapt?","Initially, yes. I had to learn the unwritten rules of social interaction.|Not really, although I did experience a bit of culture shock at first.","قل لو كان صعب"],
+["What did you miss most about home?","The sense of hospitality and the long family gatherings.|Surprisingly, it was the spontaneity of everyday life.","قل وحشك إيه"],
+["Would you recommend living abroad to others?","Absolutely. It broadens your perspective and makes you more adaptable.|Yes, provided you go with an open mind and realistic expectations.","انصح"]])
+]
+});
+for(const k in CV2)CV[k]=CV[k].concat(CV2[k]);
+})();
 const COACH={
 A1:[["Tell me about your family.",["family","mother","father","brother","sister"],"عرّف بأسرتك بـ 3 جمل على الأقل.","I have a small family. My father is a doctor and my mother is a teacher. I have one brother."],["What do you do every morning?",["wake","breakfast","school","work","morning"],"اوصف روتينك الصباحي.","I wake up at six. I eat breakfast and then I go to school."],["What food do you like?",["like","food","eat","because","favourite"],"قل أكلتك المفضلة ولماذا.","I like rice and chicken because they are delicious."]],
 A2:[["Describe your best friend.",["friend","tall","kind","funny","because"],"اوصف شكله وشخصيته وسبب حبك له.","My best friend is called Omar. He is tall and very funny. I like him because he is always kind."],["What did you do last weekend?",["went","visited","played","with","then"],"استخدم الماضي: went, visited...","Last weekend I went to my grandmother's house. Then we ate lunch together and played cards."],["What are your plans for next summer?",["going to","travel","visit","want","will"],"استخدم going to.","I am going to visit Alexandria with my family. We will swim and eat fish."]],
@@ -521,7 +790,7 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 const ICON={sh:'🎧',rd:'📖',so:'👂',gd:'❓',cv:'💬',ch:'🎯',gl:'📘',wd:'🔤',wr:'✍️',ph:'🔊',kd:'🧒',qz:'📝'};
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','سيناريوهات بالأدوار'],['ch','c5','تدريب الكلام','أسئلة وتقييم'],['gl','c3','القواعد','شرح بالعربي وتدريب'],['wd','c6','الكلمات والقصص','٦٠ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['ph','c5','فونكس: إزاي تقرا','أصوات ودمج وجمل'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','٦٠ سيناريو بالأدوار'],['ch','c5','تدريب الكلام','أسئلة وتقييم'],['gl','c3','القواعد','شرح بالعربي وتدريب'],['wd','c6','الكلمات والقصص','٦٠ وحدة بقصص واختبارات'],['','c1','آيلتس','قريبًا'],['wr','c2','تعلّم الكتابة','١٥ درسًا بقوالب وتمارين'],['ph','c5','فونكس: إزاي تقرا','أصوات ودمج وجمل'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
  $('#view').innerHTML=`<div class="hero"><div style="font-size:1.15rem;font-weight:800">أهلًا${P.email?' 👋':''}</div><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'اختبار جديد لتحديد المستوى (نسخة '+nextV()+')':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -537,7 +806,7 @@ function home(){const prof=P.prof||{},d=P.test;
  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{P.prof=Object.assign(P.prof||{},{weak:b.dataset.w});save();home()});
  $('#spd').onchange=e=>{P.spd=e.target.value;save()};
  $('#rst').onclick=()=>{if(confirm('تمسح كل تقدمك؟')){P={};save();lvl='A1';home()}}}
-function tipFor(p){const g={school:'ابدأ بالشادوينج ثم القراءة بصوت عالي كل يوم ١٥ دقيقة.',work:'ركز على جمل B1 وB2 وسيناريوهات المحادثة (قريبًا).',ielts:'ابدأ بمستوى B1 على الأقل. وحدات آيلتس قريبًا.',travel:'ركز على جمل A2 وB1 اليومية.',talk:'كرر كل جملة ٣ مرات بصوت عالي وقلّد النغمة.'};
+function tipFor(p){const g={school:'ابدأ بالشادوينج ثم القراءة بصوت عالي كل يوم ١٥ دقيقة.',work:'ركز على جمل B1 وB2 وسيناريوهات المحادثة.',ielts:'ابدأ بمستوى B1 على الأقل. وحدات آيلتس قريبًا.',travel:'ركز على جمل A2 وB1 اليومية.',talk:'كرر كل جملة ٣ مرات بصوت عالي وقلّد النغمة.'};
  const w={pron:'خصص ٥ دقائق يوميًا لتبويب أصوات صعبة.',listen:'اسمع الجملة بالبطيء ثم العادي قبل ما تكررها.',vocab:'اقرأ النصوص وراجع الكلمات الحمراء.',gram:'لاحظ شكل الجملة في كل مستوى وقلدها بكلمات جديدة.',conf:'سجّل نفسك كل يوم، الثقة بتيجي من التكرار.'};
  return (g[p.goal]||'اختار هدفك عشان أنصحك.')+' '+(w[p.weak]||'')}
 function ptest(){let i=0;const ans=[];
