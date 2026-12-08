@@ -67,7 +67,7 @@ body.kidmode{background-color:#fff6e8;background-image:radial-gradient(700px 300
 body.kidmode .top{background:linear-gradient(120deg,#ff8a3d,#f5576c)}
 body.kidmode .card{border-radius:26px}
 /* login overlay */
-#privpage{position:fixed;inset:0;z-index:120;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;padding:18px;overflow:auto}#privpage.on{display:flex}#privpage p{margin:.5em 0}#plink{color:#4a55e8;font-weight:700}#login{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.b.bad{background:#fde0e0;border-color:#e57373}#privpage{position:fixed;inset:0;z-index:120;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;padding:18px;overflow:auto}#privpage.on{display:flex}#privpage p{margin:.5em 0}#plink{color:#4a55e8;font-weight:700}#login{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
 #login.on{display:flex}
 .lcard{background:#fff;border-radius:28px;padding:26px 22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .5s ease both}
 .lcard h2{margin:0;font-size:1.4rem;text-align:center}
@@ -85,7 +85,7 @@ label{max-width:100%;min-width:0;display:inline-flex;flex-wrap:wrap;gap:6px;alig
 <header class="top"><div class="logo">🎓</div><div class="tt"><h1>كورس اللغة الإنجليزية</h1><div class="sub2">English Language Course</div></div><button class="av" id="av" aria-label="حسابي">؟</button></header>
 <p class="sub">للمتحدث العربي · من A1 إلى C1</p>
 <div id="warn"></div>
-<div class="tabs" id="tabs"><button data-t="hm" class="on"><i>🏠</i>الرئيسية</button><button data-t="sh"><i>🎧</i>شادوينج</button><button data-t="rd"><i>📖</i>قراءة</button><button data-t="cv"><i>💬</i>محادثة</button><button data-t="ch"><i>🎯</i>تدريب</button><button data-t="wd"><i>🔤</i>كلمات</button><button data-t="gl"><i>📘</i>قواعد</button><button data-t="wr"><i>✍️</i>كتابة</button><button data-t="ph"><i>🔊</i>فونكس</button><button data-t="kd"><i>🧒</i>أطفال</button><button data-t="qz"><i>📝</i>اختبارات</button><button data-t="ie"><i>🎓</i>آيلتس</button><button data-t="so"><i>👂</i>أصوات</button><button data-t="gd"><i>❓</i>الدليل</button></div>
+<div class="tabs" id="tabs"><button data-t="hm" class="on"><i>🏠</i>الرئيسية</button><button data-t="sh"><i>🎧</i>شادوينج</button><button data-t="rd"><i>📖</i>قراءة</button><button data-t="cv"><i>💬</i>محادثة</button><button data-t="ch"><i>🎯</i>تدريب</button><button data-t="wd"><i>🔤</i>كلمات</button><button data-t="gl"><i>📘</i>قواعد</button><button data-t="wr"><i>✍️</i>كتابة</button><button data-t="ph"><i>🔊</i>فونكس</button><button data-t="kd"><i>🧒</i>أطفال</button><button data-t="gm"><i>🎮</i>ألعاب</button><button data-t="id"><i>💡</i>تعبيرات</button><button data-t="qz"><i>📝</i>اختبارات</button><button data-t="ie"><i>🎓</i>آيلتس</button><button data-t="so"><i>👂</i>أصوات</button><button data-t="gd"><i>❓</i>الدليل</button></div>
 <div id="view"></div>
 <footer>التقييم تقريبي: بيعتمد على تعرّف المتصفح على الكلام (الأفضل Chrome)، مش حكم نهائي على نطقك. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div></footer>
 </main>
@@ -1000,10 +1000,10 @@ function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri];
 function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div class="mute">${p[2]}</div><div class="pair">${[p[0],p[1]].map((w,k)=>`<div id="w${i}${k}"><div class="en">${w}</div>${ctl()}</div>`).join('')}</div><div class="tip">💡 ${p[3]}</div></div>`).join('');
  PAIRS.forEach((p,i)=>[p[0],p[1]].forEach((w,k)=>wire($('#w'+i+k),w)))}
 
-const ICON={ie:'🎓',sh:'🎧',rd:'📖',so:'👂',gd:'❓',cv:'💬',ch:'🎯',gl:'📘',wd:'🔤',wr:'✍️',ph:'🔊',kd:'🧒',qz:'📝'};
+const ICON={ie:'🎓',sh:'🎧',rd:'📖',so:'👂',gd:'❓',cv:'💬',ch:'🎯',gl:'📘',wd:'🔤',wr:'✍️',ph:'🔊',kd:'🧒',qz:'📝',gm:'🎮',id:'💡'};
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
- const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','٦٠ سيناريو بالأدوار'],['ch','c5','تدريب الكلام','أسئلة وتقييم'],['gl','c3','القواعد','شرح بالعربي وتدريب'],['wd','c6','الكلمات والقصص','٦٠ وحدة بقصص واختبارات'],['ie','c1','آيلتس','تدريب على المهارات الأربع'],['wr','c2','تعلّم الكتابة','٢٥ درسًا بقوالب وتمارين'],['ph','c5','فونكس: إزاي تقرا','أصوات ودمج وجمل'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
+ const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','٦٠ سيناريو بالأدوار'],['ch','c5','تدريب الكلام','أسئلة وتقييم'],['gl','c3','القواعد','شرح بالعربي وتدريب'],['wd','c6','الكلمات والقصص','٧٢ وحدة بقصص واختبارات'],['ie','c1','آيلتس','تدريب على المهارات الأربع'],['wr','c2','تعلّم الكتابة','٢٥ درسًا بقوالب وتمارين'],['ph','c5','فونكس: إزاي تقرا','أصوات ودمج وجمل'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['gm','c5','ألعاب','٦ ألعاب بكلمات الكورس'],['id','c6','تعبيرات وأفعال مركّبة','١٠٠ تعبير شائع'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
  $('#view').innerHTML=`<div class="hero"><div style="font-size:1.15rem;font-weight:800">أهلًا${P.email?' 👋':''}</div><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'اختبار جديد لتحديد المستوى (نسخة '+nextV()+')':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
  <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
@@ -1042,7 +1042,7 @@ function guide(){$('#view').innerHTML=`<div class="card"><b>إزاي تستخد�
  <div><b>قراءة:</b> نصوص بالمستوى مع ترجمة، وأسئلة فهم على النصوص الجديدة.</div>
  <div><b>محادثة:</b> ٦٠ سيناريو بالأدوار. اسمع الشريك وجاوب وقارن بالردود النموذجية.</div>
  <div><b>تدريب:</b> أسئلة وتقييم للكلام بحسب المستوى.</div>
- <div><b>كلمات:</b> ٦٠ وحدة بقصص واختبارات، وكلماتك الصعبة بتتراجع.</div>
+ <div><b>كلمات:</b> ٧٢ وحدة بقصص واختبارات، وكلماتك الصعبة بتتراجع.</div>
  <div><b>قواعد:</b> شرح بالعربي وأمثلة وتدريب لكل درس.</div>
  <div><b>كتابة:</b> ٢٥ درس بقوالب وتمارين وفحص بسيط لكتابتك.</div>
  <div><b>فونكس:</b> أصوات الحروف والدمج والجمل لمن يبدأ القراءة.</div>
@@ -1156,6 +1156,21 @@ const UN3=[
 {lv:"C1",t:"Collocations and formal verbs",ta:"تعبيرات رسمية",w:[["raise awareness","يرفع الوعي","The campaign raises awareness."],["reach a conclusion","يصل لاستنتاج","We reached a conclusion."],["take into account","يضع في الاعتبار","Take costs into account."],["draw attention to","يلفت الانتباه","He drew attention to the issue."],["bear in mind","يضع في باله","Bear in mind the deadline."],["pose a threat","يشكل تهديدًا","It poses a threat."],["come to terms with","يتأقلم مع","She came to terms with it."],["strike a balance","يحقق توازنًا","Strike a balance."],["make a case for","يقدّم حجة لـ","He made a case for change."],["shed light on","يوضح","This sheds light on the problem."],["in the long run","على المدى البعيد","It pays off in the long run."],["on the whole","بشكل عام","On the whole, it was good."]],s:"The report draws attention to a serious problem. It argues that we must take costs into account and strike a balance. The writers bear in mind that some solutions pose a threat to jobs. They make a case for change, and in the long run it will help everyone.",sa:"التقرير بيلفت الانتباه لمشكلة خطيرة. بيقول إننا لازم ناخد التكاليف في الاعتبار ونحقق توازن. الكتّاب واخدين في بالهم إن بعض الحلول بتشكل تهديد للوظايف. بيقدموا حجة للتغيير، وعلى المدى البعيد هيفيد الكل."},
 {lv:"C1",t:"Idioms",ta:"تعبيرات اصطلاحية",w:[["break the ice","يكسر الجليد","A joke can break the ice."],["a piece of cake","سهلة جدًا","The exam was a piece of cake."],["under the weather","تعبان شوية","I'm feeling under the weather."],["once in a blue moon","نادرًا جدًا","I see him once in a blue moon."],["hit the books","يذاكر بجد","I must hit the books."],["cost an arm and a leg","غالي جدًا","This car cost an arm and a leg."],["spill the beans","يفشي السر","Don't spill the beans."],["let the cat out of the bag","يكشف السر","He let the cat out of the bag."],["the last straw","القشة الأخيرة","That was the last straw."],["call it a day","ننهي الشغل","Let's call it a day."],["in hot water","في مأزق","He is in hot water."],["on the same page","متفقين","We are on the same page."]],s:"At the meeting nobody spoke, so I made a joke to break the ice. The project was a piece of cake, but the equipment cost an arm and a leg. Someone spilled the beans about the plan. After a long day, we called it a day. Now we are on the same page.",sa:"في الاجتماع محدش اتكلم فعملت نكتة أكسر الجليد. المشروع كان سهل جدًا لكن المعدات كانت غالية جدًا. حد فشى السر عن الخطة. بعد يوم طويل أنهينا الشغل. دلوقتي إحنا متفقين."}
 ];
+const UN4=[
+{lv:"A2",t:"In the kitchen: cooking verbs",ta:"في المطبخ: أفعال الطبخ",w:[["chop","يقطّع","Chop the onions finely."],["boil","يسلق / يغلي","Boil the eggs for ten minutes."],["fry","يقلي","Fry the fish in oil."],["bake","يخبز في الفرن","She bakes bread every Friday."],["stir","يقلّب","Stir the soup slowly."],["peel","يقشّر","Peel the potatoes first."],["slice","يقطّع شرائح","Slice the tomatoes."],["pour","يصبّ","Pour the milk into the cup."],["mix","يخلط","Mix the flour and sugar."],["roast","يشوي في الفرن","We roast chicken on Sundays."],["grill","يشوي على الجريل","He grills meat outside."],["recipe","وصفة","This recipe is easy."]],s:"On Friday my mother cooks a big lunch. First she peels the potatoes and chops the onions. She fries the onions, stirs them, and pours water into the pot. Then she boils the rice while my father grills the meat. For dessert she bakes a cake from her grandmother's recipe. Everyone says it is the best.",sa:"يوم الجمعة أمي بتطبخ غدا كبير. الأول بتقشّر البطاطس وتقطّع البصل. بتقلي البصل وتقلّبه وتصبّ ميّه في الحلة. بعدين بتسلق الرز وأبويا بيشوي اللحمة. للحلو بتخبز كيكة من وصفة جدتها. الكل بيقول إنها الأحسن."},
+{lv:"A2",t:"Cars and driving",ta:"العربيات والسواقة",w:[["steering wheel","عجلة القيادة","Hold the steering wheel with both hands."],["brake","فرامل / يفرمل","Press the brake slowly."],["fuel","وقود","The car needs fuel."],["traffic jam","زحمة مرور","We were stuck in a traffic jam."],["seat belt","حزام الأمان","Always wear a seat belt."],["parking","موقف / ركنة","There is no parking here."],["licence","رخصة","He has a driving licence."],["highway","طريق سريع","The highway is busy."],["tyre","كاوتش / إطار","The tyre is flat."],["engine","موتور","The engine is noisy."],["turn left","يلف شمال","Turn left at the corner."],["speed limit","الحد الأقصى للسرعة","The speed limit is eighty."]],s:"Last week I got my driving licence. Before I start the engine, I put on my seat belt. On the highway I watch the speed limit and keep my hands on the steering wheel. In the city there was a traffic jam, so I pressed the brake many times. Then we ran out of fuel and had a flat tyre. Finally I found parking near the shop.",sa:"الأسبوع اللي فات خدت رخصة السواقة. قبل ما أشغّل الموتور بلبس حزام الأمان. على الطريق السريع براقب الحد الأقصى للسرعة وإيديا على عجلة القيادة. في المدينة كانت زحمة فدست الفرامل كتير. بعدين خلص البنزين وبنشر الكاوتش. في الآخر لقيت ركنة قريبة من المحل."},
+{lv:"A2",t:"Sports and fitness",ta:"الرياضة واللياقة",w:[["exercise","يتمرّن / تمرين","Exercise is good for you."],["stretch","يعمل إطالة","Stretch before you run."],["jog","يجري ببطء","I jog in the park."],["swim","يسبح","Can you swim?"],["team","فريق","Our team won the game."],["coach","مدرّب","The coach is strict."],["score","يسجّل / نتيجة","He scored two goals."],["match","مباراة","The match starts at six."],["muscle","عضلة","He has strong muscles."],["lift","يرفع","He can lift heavy weights."],["warm up","يسخّن","We warm up for ten minutes."],["champion","بطل","She is the national champion."]],s:"I started to exercise three months ago. I warm up and stretch, then I jog in the park for twenty minutes. On Saturdays I play a match with my team. Our coach says we must build muscle and swim twice a week. Yesterday I scored two goals, and my friends called me a champion.",sa:"بدأت أتمرن من ٣ شهور. بسخّن وأعمل إطالة وبعدين بجري ببطء في الحديقة ٢٠ دقيقة. السبت بلعب مباراة مع فريقي. المدرب بيقول لازم نبني عضلات ونسبح مرتين في الأسبوع. امبارح سجلت هدفين وصحابي قالولي يا بطل."},
+{lv:"B1",t:"Health and the pharmacy",ta:"الصحة والصيدلية",w:[["prescription","روشتة","I need a prescription."],["symptom","عَرَض","A cough is a symptom of a cold."],["pharmacy","صيدلية","The pharmacy is open late."],["painkiller","مسكّن","Take a painkiller."],["injection","حقنة","The nurse gave me an injection."],["allergy","حساسية","I have an allergy to nuts."],["fever","حرارة / سخونية","He has a high fever."],["dose","جرعة","Take one dose daily."],["recover","يتعافى","She is recovering well."],["infection","عدوى","The wound has an infection."],["appointment","ميعاد","I have a doctor's appointment."],["side effect","أثر جانبي","This medicine has a side effect."]],s:"Last week I had a fever and a cough. I made an appointment and the doctor wrote me a prescription. At the pharmacy I bought an antibiotic and a painkiller. The pharmacist explained the dose and warned me about a side effect. After four days I started to recover.",sa:"الأسبوع اللي فات كنت سخن وبكح. حجزت ميعاد والدكتور كتب لي روشتة. في الصيدلية اشتريت مضاد حيوي ومسكن. الصيدلي شرح الجرعة وحذّرني من أثر جانبي. بعد ٤ أيام بدأت أتعافى."},
+{lv:"B1",t:"Banking and finance",ta:"البنوك والمال",w:[["account","حساب","I opened a bank account."],["deposit","يودع","I deposit money every month."],["withdraw","يسحب","You can withdraw cash here."],["balance","الرصيد","Check your balance online."],["loan","قرض","He took a loan to buy a house."],["interest","فوائد","The bank pays interest."],["transfer","يحوّل","Transfer the money today."],["saving","مدخرات","My savings are small."],["debt","دَين","She paid off her debt."],["invest","يستثمر","They invest in property."],["income","دخل","His income is high."],["mortgage","قرض عقاري","They have a mortgage."]],s:"Last year I opened a bank account. Every month I deposit part of my income and check my balance on the phone. I do not like debt, so I avoid a big loan. A friend advised me to invest a little and earn interest. Now my savings are growing slowly, and I feel safer.",sa:"السنة اللي فاتت فتحت حساب في البنك. كل شهر بودّع جزء من دخلي وبشوف رصيدي على الموبايل. مبحبش الدَّين فبتجنب القروض الكبيرة. صاحبي نصحني أستثمر شوية وآخد فوايد. دلوقتي مدخراتي بتكبر بالراحة وحاسس بأمان أكتر."},
+{lv:"B1",t:"Hotels and booking",ta:"الفنادق والحجز",w:[["reservation","حجز","I have a reservation."],["check in","تسجيل الوصول","Check in is at two."],["check out","تسجيل المغادرة","Check out is at noon."],["single room","غرفة فردية","A single room, please."],["double room","غرفة مزدوجة","We booked a double room."],["receptionist","موظف استقبال","The receptionist was helpful."],["breakfast included","شامل الفطار","Is breakfast included?"],["facilities","مرافق","The hotel has great facilities."],["view","منظر","The room has a sea view."],["complaint","شكوى","I would like to make a complaint."],["key card","كارت الغرفة","Here is your key card."],["per night","في الليلة","It costs eighty dollars per night."]],s:"We made a reservation for a double room by the sea. At check in, the receptionist gave us a key card and said breakfast was included. The room had a beautiful view, and the hotel facilities included a pool. It cost ninety dollars per night. At check out we thanked her and left a good comment.",sa:"حجزنا غرفة مزدوجة على البحر. عند الوصول موظفة الاستقبال سلّمتنا كارت الغرفة وقالت الفطار شامل. الغرفة منظرها حلو والفندق فيه حمام سباحة. الليلة بـ ٩٠ دولار. عند المغادرة شكرناها وكتبنا تقييم كويس."},
+{lv:"B1",t:"Personality and character",ta:"الشخصية والطباع",w:[["generous","كريم","He is generous with his time."],["honest","أمين / صادق","An honest person tells the truth."],["patient","صبور","The teacher is very patient."],["ambitious","طموح","She is an ambitious student."],["stubborn","عنيد","My brother is stubborn."],["polite","مؤدب","Be polite to everyone."],["lazy","كسول","I feel lazy today."],["reliable","يُعتمد عليه","Ali is a reliable friend."],["curious","فضولي","Children are curious."],["creative","مبدع","She is a creative designer."],["selfish","أناني","Do not be selfish."],["cheerful","بشوش","He is always cheerful."]],s:"My best friend Karim is generous and honest. He is patient with children and always polite. He can be stubborn sometimes, but he is reliable when you need help. His sister is ambitious and creative. She is curious about everything and never lazy. I am lucky to know such cheerful people.",sa:"صديقي كريم كريم وأمين. صبور مع الأطفال ومؤدب دايمًا. ساعات بيبقى عنيد لكن بتقدر تعتمد عليه وقت الحاجة. أخته طموحة ومبدعة. فضولية في كل حاجة ومش كسولة أبدًا. محظوظ إني أعرف ناس بشوشة كده."},
+{lv:"B2",t:"News and media",ta:"الأخبار والإعلام",w:[["headline","عنوان خبر","The headline caught my eye."],["journalist","صحفي","The journalist wrote an article."],["broadcast","يبثّ","The match was broadcast live."],["fake news","أخبار مضللة","Check sources to avoid fake news."],["article","مقال","I read an interesting article."],["source","مصدر","Always check the source."],["bias","انحياز","This report shows bias."],["rumour","إشاعة","It is only a rumour."],["interview","حوار صحفي","The minister gave an interview."],["publish","ينشر","They publish a daily paper."],["coverage","تغطية","The coverage was excellent."],["audience","جمهور","The show has a large audience."]],s:"Every morning I read the headlines. A good journalist always names the source, but some websites publish a rumour as a fact. That is why I check the coverage in more than one place. I try to notice bias and to avoid fake news. A well written article should respect its audience.",sa:"كل صباح بقرأ العناوين. الصحفي الكويس بيذكر المصدر، لكن مواقع بتنشر الإشاعة كأنها حقيقة. علشان كده بتأكد من التغطية في أكتر من مكان. بحاول ألاحظ الانحياز وأتجنب الأخبار المضللة. المقال المحترم لازم يحترم جمهوره."},
+{lv:"B2",t:"Business English",ta:"إنجليزي الأعمال",w:[["negotiate","يفاوض","They negotiate the price."],["profit","ربح","The company made a profit."],["customer","عميل","The customer is always right."],["invoice","فاتورة","Please send me the invoice."],["contract","عقد","We signed a contract."],["supplier","مورّد","Our supplier is late."],["launch","يُطلق","They launch a product next month."],["competitor","منافس","Our competitor lowered prices."],["market share","حصة السوق","We want a bigger market share."],["revenue","إيرادات","Revenue grew by ten percent."],["strategy","استراتيجية","We need a clear strategy."],["agenda","جدول أعمال","The agenda has four points."]],s:"Our company will launch a new product next month. We must negotiate with the supplier and sign a contract before Friday. The meeting agenda includes revenue, profit and our competitors. We want a bigger market share, so the team is preparing a clear strategy. After the launch we will send an invoice to every customer.",sa:"شركتنا هتطلق منتج جديد الشهر الجاي. لازم نفاوض المورّد ونوقّع العقد قبل الجمعة. جدول أعمال الاجتماع فيه الإيرادات والأرباح والمنافسين. عايزين حصة سوق أكبر فالفريق بيجهّز استراتيجية واضحة. بعد الإطلاق هنبعت فاتورة لكل عميل."},
+{lv:"B2",t:"Feelings and mixed emotions",ta:"مشاعر متداخلة",w:[["anxious","قلقان","I feel anxious before exams."],["relieved","مرتاح (زال الهم)","I am relieved it is over."],["frustrated","محبط","He is frustrated with the delay."],["grateful","ممتن","I am grateful for your help."],["embarrassed","محرج","She felt embarrassed."],["disappointed","خاب أمله","We were disappointed with the result."],["thrilled","مبسوط جدًا","They are thrilled about the news."],["envious","حاسد / غيران","He is envious of her success."],["overwhelmed","مضغوط ومرهق","I feel overwhelmed with work."],["jealous","غيور","She felt jealous."],["content","راضي / مبسوط","He is content with his life."],["homesick","مشتاق للبلد","I feel homesick abroad."]],s:"Before my exam I felt anxious, and afterwards I was relieved. When I saw the result I was thrilled, but my friend was disappointed and a little envious. I felt embarrassed because I could not hide my happiness. I am grateful to my teacher, who helped me when I was overwhelmed with study.",sa:"قبل الامتحان كنت قلقان وبعده كنت مرتاح. لما شفت النتيجة كنت مبسوط جدًا، لكن صاحبي خاب أمله وكان غيران شوية. حسيت بإحراج لأني مقدرتش أخفي فرحتي. أنا ممتن لمدرسي اللي ساعدني لما كنت مضغوط من المذاكرة."},
+{lv:"C1",t:"Society and law",ta:"المجتمع والقانون",w:[["legislation","تشريعات","New legislation was introduced."],["citizen","مواطن","Every citizen has rights."],["justice","عدالة","Justice must be fair."],["policy","سياسة","The government changed its policy."],["inequality","عدم مساواة","Inequality is growing."],["tolerance","تسامح","We need more tolerance."],["authority","سلطة","The local authority approved it."],["regulate","ينظّم","Laws regulate trade."],["violation","انتهاك","This is a violation of the rules."],["campaign","حملة","They started a campaign."],["welfare","رفاهية / رعاية","The welfare of children comes first."],["community","مجتمع محلي","The community supports the school."]],s:"A strong community depends on justice and tolerance. Every citizen should know the law, and authorities should regulate fairly and punish any violation. New legislation can reduce inequality, but a policy works only when people support it. Many groups run a campaign to protect the welfare of the poor.",sa:"المجتمع القوي بيعتمد على العدالة والتسامح. كل مواطن لازم يعرف القانون، والسلطات لازم تنظّم بعدل وتعاقب أي انتهاك. التشريعات الجديدة ممكن تقلل عدم المساواة، لكن السياسة بتنجح بس لما الناس تدعمها. مجموعات كتير بتعمل حملات لحماية رعاية الفقراء."},
+{lv:"C1",t:"Science and research",ta:"العلم والبحث",w:[["hypothesis","فرضية","The hypothesis was tested."],["experiment","تجربة","They did an experiment."],["data","بيانات","The data is clear."],["breakthrough","اختراق علمي","It was a medical breakthrough."],["theory","نظرية","This theory explains the facts."],["laboratory","معمل","She works in a laboratory."],["sample","عيّنة","We collected a sample."],["conclusion","استنتاج","The conclusion is surprising."],["innovation","ابتكار","Innovation drives growth."],["evaluate","يقيّم","Evaluate the results carefully."],["peer review","مراجعة الأقران","The paper passed peer review."],["discovery","اكتشاف","It was a great discovery."]],s:"Scientists begin with a hypothesis and design an experiment in the laboratory. They collect a sample, record the data and evaluate it carefully. A theory becomes stronger only after peer review. Sometimes a small discovery leads to a breakthrough, and innovation changes everyday life.",sa:"العلماء بيبدأوا بفرضية ويصمموا تجربة في المعمل. بيجمعوا عيّنة ويسجلوا البيانات ويقيّموها بدقة. النظرية بتقوى بس بعد مراجعة الأقران. أحيانًا اكتشاف صغير بيوصّل لاختراق علمي، والابتكار بيغيّر حياتنا اليومية."}
+];
+
 (function(){const seen=new Set(UN.flatMap(u=>u.w.map(w=>w[0].toLowerCase())));for(const L of [UN2,typeof UN3!=='undefined'?UN3:[],typeof UN4!=='undefined'?UN4:[]])for(const u of L){u.w=u.w.filter(w=>{const k=w[0].toLowerCase();if(seen.has(k))return false;seen.add(k);return true});UN.push(u)}})();
 let wLv='all';
 let wU=0,wM='learn',qs=null;
@@ -1416,6 +1431,171 @@ function goTab(t){if(t==='ie'){ieM='menu';ieI=0}if(rec){rec.stop()}tab=t;sheet(f
 $('#more').onclick=()=>sheet(!$('#tabs').classList.contains('open'));$('#scrim').onclick=()=>sheet(false);
 document.addEventListener('click',e=>{const b=e.target.closest('#tabs button[data-t],#bnav button[data-t]');if(b)goTab(b.dataset.t)});
 const _show=show;show=function(){document.body.classList.toggle('kidmode',tab==='kd');const v=$('#view');v.style.animation='none';void v.offsetWidth;v.style.animation='';_show()};
+
+const IDM=[
+["give up","يستسلم / يبطّل","Do not give up on your dreams.","A2","p"],
+["look for","يدوّر على","I am looking for my keys.","A1","p"],
+["turn on","يشغّل","Please turn on the light.","A1","p"],
+["turn off","يطفّي","Turn off your phone in class.","A1","p"],
+["get up","يصحى ويقوم","I get up at six every day.","A1","p"],
+["sit down","يقعد","Please sit down and relax.","A1","p"],
+["put on","يلبس","Put on your coat. It is cold.","A1","p"],
+["take off","يقلع (هدوم) / الطيارة تقلع","Take off your shoes at the door.","A2","p"],
+["pick up","يلتقط / يعدّي ياخد حد","I will pick you up at eight.","A2","p"],
+["find out","يعرف / يكتشف","I want to find out the truth.","A2","p"],
+["come back","يرجع","When will you come back?","A1","p"],
+["go on","يكمّل","Please go on with your story.","A2","p"],
+["wake up","يصحى من النوم","I wake up early on Sundays.","A1","p"],
+["fill in","يملا (استمارة)","Please fill in this form.","A2","p"],
+["try on","يجرّب (لبس)","Can I try on this jacket?","A2","p"],
+["run out of","يخلص منه الحاجة","We have run out of milk.","B1","p"],
+["look after","يعتني بـ","She looks after her little brother.","A2","p"],
+["get along with","يتفاهم مع","I get along with my coworkers.","B1","p"],
+["carry on","يستمر","Carry on, you are doing well.","B1","p"],
+["call off","يلغي","They called off the match because of rain.","B1","p"],
+["put off","يأجّل","Do not put off your homework.","B1","p"],
+["set up","يؤسّس / يجهّز","He set up his own company.","B1","p"],
+["break down","يعطل (عربية) / ينهار","Our car broke down on the highway.","B1","p"],
+["bring up","يربّي / يفتح موضوع","She brought up three children.","B2","p"],
+["come up with","يطلع بفكرة","We came up with a new plan.","B2","p"],
+["figure out","يفهم / يلاقي حل","I cannot figure out this problem.","B1","p"],
+["look forward to","متشوق لـ","I look forward to meeting you.","B1","p"],
+["make up","يألّف / يتصالح","He made up a funny story.","B2","p"],
+["point out","يشير إلى / يلفت النظر","She pointed out a mistake in my report.","B2","p"],
+["turn down","يرفض / يخفّض الصوت","He turned down the job offer.","B2","p"],
+["work out","يتمرّن / ينجح الحل","I work out at the gym three times a week.","B1","p"],
+["get over","يتخطى (مرض أو حزن)","It took me a week to get over the flu.","B2","p"],
+["cut down on","يقلّل من","I am trying to cut down on sugar.","B2","p"],
+["catch up with","يلحق بـ","I need to catch up with my work.","B2","p"],
+["end up","ينتهي بيه الحال","We ended up eating at home.","B2","p"],
+["fall behind","يتأخر عن الباقي","Do not fall behind in your studies.","B2","p"],
+["get through","ينجز / يعدّي من","It was hard, but we got through it.","B2","p"],
+["hold on","يستنى لحظة","Hold on, I will be right back.","B1","p"],
+["hand in","يسلّم (واجب)","Please hand in your essay on Monday.","B1","p"],
+["log in","يسجّل دخول","Log in with your email.","A2","p"],
+["sign up","يشترك / يسجّل","I signed up for an English course.","A2","p"],
+["show up","يظهر / يحضر","He did not show up for the meeting.","B1","p"],
+["throw away","يرمي","Do not throw away old books.","A2","p"],
+["slow down","يهدّي السرعة","Please slow down. I cannot follow you.","A2","p"],
+["speak up","يرفع صوته","Could you speak up a little?","B1","p"],
+["stand for","يرمز لـ / يتحمّل","What does UN stand for?","B2","p"],
+["take care of","يهتم بـ","Take care of yourself.","A2","p"],
+["take part in","يشارك في","Many students took part in the contest.","B1","p"],
+["used to","كان (زمان) بـ","I used to play football every day.","A2","p"],
+["a piece of cake","حاجة سهلة جدًا","The exam was a piece of cake.","B1","i"],
+["break the ice","يكسر الجمود","A joke can break the ice.","B1","i"],
+["hit the books","يذاكر بجد","I need to hit the books tonight.","B1","i"],
+["under the weather","تعبان شوية","I am feeling under the weather today.","B1","i"],
+["once in a blue moon","نادرًا جدًا","We go out once in a blue moon.","B2","i"],
+["the ball is in your court","الدور عليك تقرر","I made my offer. The ball is in your court.","B2","i"],
+["cost an arm and a leg","غالي جدًا","This phone costs an arm and a leg.","B2","i"],
+["let the cat out of the bag","يفشي السر","He let the cat out of the bag about the party.","B2","i"],
+["in the same boat","في نفس الموقف","We are all in the same boat.","B2","i"],
+["spill the beans","يفشي السر","Who spilled the beans?","B2","i"],
+["bite the bullet","يتحمّل الصعب ويعدّيه","I decided to bite the bullet and see the dentist.","C1","i"],
+["on the same page","متفقين / فاهمين بعض","Let us make sure we are on the same page.","B2","i"],
+["call it a day","يقفل اليوم ويكفي كده","We are tired. Let us call it a day.","B2","i"],
+["get out of hand","يخرج عن السيطرة","The situation got out of hand.","C1","i"],
+["hit the nail on the head","يصيب الحقيقة بالظبط","You hit the nail on the head.","C1","i"],
+["beat around the bush","يلف ويدور","Stop beating around the bush and tell me.","C1","i"],
+["cut corners","يختصر على حساب الجودة","Do not cut corners on safety.","C1","i"],
+["miss the boat","تفوته الفرصة","Apply now or you will miss the boat.","C1","i"],
+["back to square one","نرجع للصفر","The plan failed, so we are back to square one.","C1","i"],
+["the last straw","القشة اللي قسمت ضهر البعير","His rude comment was the last straw.","C1","i"],
+["better late than never","أن تأتي متأخرًا خير من ألا تأتي","You are here! Better late than never.","B1","i"],
+["actions speak louder than words","الأفعال أبلغ من الأقوال","Actions speak louder than words.","B2","i"],
+["practice makes perfect","التكرار يعلّم الشطار","Keep going. Practice makes perfect.","A2","i"],
+["make a decision","ياخد قرار","It is time to make a decision.","A2","c"],
+["make a mistake","يغلط","Everyone makes mistakes.","A2","c"],
+["make progress","يحقق تقدم","You are making good progress.","B1","c"],
+["make an effort","يبذل مجهود","Please make an effort to be on time.","B1","c"],
+["do homework","يعمل الواجب","I do my homework after dinner.","A1","c"],
+["do business","يتعامل تجاريًا","We do business with many countries.","B1","c"],
+["do your best","يبذل أقصى جهده","Just do your best.","A2","c"],
+["take a break","ياخد استراحة","Let us take a break.","A2","c"],
+["take a photo","يصوّر","Can you take a photo of us?","A1","c"],
+["take a chance","يجازف","Sometimes you must take a chance.","B1","c"],
+["have a look","يبصّ","Have a look at this picture.","A2","c"],
+["have a shower","ياخد دش","I have a shower every morning.","A1","c"],
+["have fun","يستمتع","Have fun at the party!","A1","c"],
+["pay attention","ينتبه","Please pay attention to the teacher.","A2","c"],
+["keep in touch","يفضل على تواصل","Let us keep in touch.","B1","c"],
+["save time","يوفّر وقت","This app helps me save time.","A2","c"],
+["waste time","يضيّع وقت","Do not waste your time.","A2","c"],
+["heavy rain","مطر غزير","There was heavy rain last night.","A2","c"],
+["strong coffee","قهوة تقيلة","I like strong coffee.","A2","c"],
+["fast food","أكل سريع","Fast food is not healthy.","A1","c"],
+["close friend","صديق مقرّب","He is a close friend of mine.","A2","c"],
+["bad habit","عادة وحشة","Biting nails is a bad habit.","B1","c"],
+["full-time job","وظيفة بدوام كامل","She has a full-time job.","B1","c"],
+["raise a question","يطرح سؤال","He raised an important question.","B2","c"],
+["reach an agreement","يتوصلوا لاتفاق","They reached an agreement.","B2","c"],
+["come to a conclusion","يصل لاستنتاج","We came to the same conclusion.","B2","c"],
+["catch a cold","ياخد برد","I caught a cold last week.","A2","c"],
+["lose weight","ينزل وزنه","He wants to lose weight.","A2","c"]
+];
+/* ===== games + idioms/phrasal verbs ===== */
+const gmSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let gmLv='all',gmTimer=null;
+function gmPool(){const out=[];UN.forEach(u=>{if(gmLv!=='all'&&u.lv!==gmLv)return;u.w.forEach(w=>out.push({en:w[0],ar:w[1],ex:w[2],lv:u.lv}))});return out}
+function gmBest(k,v){P.gm=P.gm||{};const o=P.gm[k]||0;if(v>o){P.gm[k]=v;save();return true}return false}
+function gmStop(){if(gmTimer){clearInterval(gmTimer);gmTimer=null}}
+const gmChips=()=>['all','A1','A2','B1','B2','C1'].map(l=>`<button class="b ${gmLv===l?'p':''}" data-gl="${l}">${l==='all'?'كل المستويات':l}</button>`).join('');
+function games(){gmStop();const B=P.gm||{};
+ const G=[['match','🧩','وصّل الكلمة بمعناها','٦ أزواج، أقل غلطات'],['listen','🎧','اسمع واختار','بتسمع الكلمة وتختارها'],['spell','🔠','رتّب الحروف','كوّن الكلمة من حروف مبعثرة'],['fill','✏️','كمّل الجملة','اختار الكلمة الناقصة'],['speed','⚡','سباق ٦٠ ثانية','أكبر عدد إجابات صح'],['idm','💡','خمّن معنى التعبير','عبارات وأفعال مركّبة']];
+ $('#view').innerHTML=`<div class="card"><b>🎮 ألعاب الإنجليزي</b><div class="mute">اتعلّم وانت بتلعب. الألعاب من كلمات الكورس (${gmPool().length} كلمة) وتعبيرات الأفعال المركّبة.</div><div class="row">${gmChips()}</div></div>
+ <div class="grid">${G.map((g,k)=>`<button class="sc c${(k%7)+1}" data-gm="${g[0]}"><div class="ic">${g[1]}</div><b>${g[2]}</b><span>${g[3]}${B[g[0]]?' · أحسن نتيجة '+B[g[0]]:''}</span></button>`).join('')}</div>`;
+ document.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{gmLv=b.dataset.gl;games()});
+ document.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>gmStart(b.dataset.gm))}
+function gmStart(k){const pool=gmPool();if(pool.length<8&&k!=='idm'){alert('المستوى ده فيه كلمات قليلة، اختار مستوى تاني.');return}
+ if(k==='match')return gmMatch(pool);if(k==='spell')return gmSpell(pool);
+ const opt=(arr,key,c)=>{const o=gmSh(arr.filter(x=>x[key]!==c[key])).slice(0,3).map(x=>x[key]);o.push(c[key]);return gmSh(o)};
+ let items;
+ if(k==='listen')items=gmSh(pool).slice(0,10).map(c=>{const o=opt(pool,'en',c);return{say:c.en,auto:1,p:'اسمع الكلمة واختارها',opts:o,ok:o.indexOf(c.en),fb:c.en+' = '+c.ar}});
+ if(k==='fill'){const ok=gmSh(pool).filter(c=>new RegExp('\\b'+c.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(c.ex));items=ok.slice(0,10).map(c=>{const o=opt(pool,'en',c);return{p:'كمّل: <span dir="ltr" style="display:block;font-size:1.1rem">'+esc(c.ex.replace(new RegExp('\\b'+c.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'____'))+'</span>',sayAfter:c.ex,opts:o,ok:o.indexOf(c.en),fb:c.ex+' ('+c.ar+')'}})}
+ if(k==='speed')items=gmSh(pool).map(c=>{const o=opt(pool,'ar',c);return{p:'<span dir="ltr" style="font-size:1.4rem;font-weight:800">'+esc(c.en)+'</span>',opts:o,ok:o.indexOf(c.ar),fb:c.en+' = '+c.ar,rtl:1}});
+ if(k==='idm'){const L=IDM;items=gmSh(L).slice(0,10).map(c=>{const o=opt(L,1,c);return{p:'<span dir="ltr" style="font-size:1.3rem;font-weight:800">'+esc(c[0])+'</span><div class="mute" dir="ltr">'+esc(c[2])+'</div>',say:c[0],opts:o,ok:o.indexOf(c[1]),fb:c[0]+' = '+c[1],rtl:1}})}
+ gmRun(k,items,k==='speed')}
+function gmRun(k,items,timed){let i=0,sc=0,left=60,done=0;const T={match:'وصّل',listen:'اسمع واختار',fill:'كمّل الجملة',speed:'سباق ٦٠ ثانية',idm:'معنى التعبير'};
+ const end=()=>{gmStop();const n=timed?done:items.length;const nb=gmBest(k,sc);$('#view').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2.4rem">${sc>=n*0.8?'🏆':sc>=n*0.5?'👏':'💪'}</div><h2 style="margin:0">${sc} ${timed?'إجابة صح':'من '+n}</h2>${nb?'<div>🎉 رقم قياسي جديد!</div>':''}<div class="row" style="justify-content:center"><button class="b p" id="ag">العب تاني</button><button class="b" id="bk">رجوع</button></div></div>`;$('#ag').onclick=()=>gmStart(k);$('#bk').onclick=games};
+ const q=()=>{if(i>=items.length)return end();const t=items[i];
+  $('#view').innerHTML=`<div class="card"><div class="mute">${T[k]} · ${timed?'⏱ <b id="gt">'+left+'</b> ثانية · ':''}${timed?'صح: '+sc:(i+1)+' / '+items.length}</div>${timed?'':`<div class="bar"><i style="width:${100*i/items.length}%"></i></div>`}
+  <div style="margin:10px 0">${t.p}</div>${t.say?'<button class="b" id="gsp">🔊 اسمع</button>':''}
+  <div class="row" style="${t.rtl?'':'direction:ltr'}">${t.opts.map((o,j)=>`<button class="b" data-o="${j}">${esc(o)}</button>`).join('')}</div><div id="gfb" class="mute"></div></div>`;
+  if(t.say){$('#gsp').onclick=()=>speak(t.say,+(P.spd||.9));if(t.auto)setTimeout(()=>speak(t.say,+(P.spd||.9)),250)}
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const j=+b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
+   const good=j===t.ok;if(good)sc++;done++;b.classList.add(good?'p':'bad');document.querySelectorAll('[data-o]')[t.ok].style.outline='3px solid #2bb673';
+   $('#gfb').innerHTML=(good?'✅ ':'❌ ')+'<span dir="ltr">'+esc(t.fb)+'</span>';if(t.sayAfter)speak(t.sayAfter,+(P.spd||.9));
+   setTimeout(()=>{i++;q()},timed?500:(good?900:1700))})};
+ if(timed){gmStop();gmTimer=setInterval(()=>{left--;const e=$('#gt');if(e)e.textContent=left;if(left<=0)end()},1000)}
+ q()}
+function gmMatch(pool){const set=gmSh(pool).slice(0,6);let sel=null,ok=0,bad=0;const R=gmSh(set);
+ $('#view').innerHTML=`<div class="card"><b>🧩 وصّل الكلمة بمعناها</b><div class="mute" id="gst">دوس كلمة إنجليزي وبعدها معناها. غلطات: 0</div><div style="display:flex;gap:10px;margin-top:8px"><div style="flex:1;display:flex;flex-direction:column;gap:8px" id="ge">${set.map((c,k)=>`<button class="b" data-e="${k}" style="direction:ltr">${esc(c.en)}</button>`).join('')}</div><div style="flex:1;display:flex;flex-direction:column;gap:8px" id="ga">${R.map(c=>`<button class="b" data-a="${set.indexOf(c)}">${esc(c.ar)}</button>`).join('')}</div></div></div>`;
+ const E=document.querySelectorAll('[data-e]'),A=document.querySelectorAll('[data-a]');
+ E.forEach(b=>b.onclick=()=>{if(b.disabled)return;E.forEach(x=>x.classList.remove('p'));b.classList.add('p');sel=+b.dataset.e;speak(set[sel].en,.9)});
+ A.forEach(b=>b.onclick=()=>{if(b.disabled||sel===null)return;if(+b.dataset.a===sel){b.disabled=true;b.style.background='#d9f7e6';const e=document.querySelector('[data-e="'+sel+'"]');e.disabled=true;e.classList.remove('p');e.style.background='#d9f7e6';sel=null;ok++;
+   if(ok===6){const sc=Math.max(0,6-bad);const nb=gmBest('match',sc);$('#view').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2.4rem">${bad===0?'🏆':'👏'}</div><h2 style="margin:0">خلّصت بـ ${bad} غلطات</h2>${nb?'<div>🎉 رقم قياسي</div>':''}<div class="row" style="justify-content:center"><button class="b p" id="ag">العب تاني</button><button class="b" id="bk">رجوع</button></div></div>`;$('#ag').onclick=()=>gmMatch(gmPool());$('#bk').onclick=games}}
+  else{bad++;$('#gst').textContent='دوس كلمة إنجليزي وبعدها معناها. غلطات: '+bad;b.style.background='#fde0e0';setTimeout(()=>b.style.background='',500)}})}
+function gmSpell(pool){const L=gmSh(pool.filter(c=>/^[a-z]{4,9}$/i.test(c.en))).slice(0,8);if(L.length<4){alert('مفيش كلمات كفاية في المستوى ده.');return}let i=0,sc=0;
+ const q=()=>{if(i>=L.length){const nb=gmBest('spell',sc);$('#view').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2.4rem">${sc>=6?'🏆':'👏'}</div><h2 style="margin:0">${sc} من ${L.length}</h2>${nb?'<div>🎉 رقم قياسي</div>':''}<div class="row" style="justify-content:center"><button class="b p" id="ag">العب تاني</button><button class="b" id="bk">رجوع</button></div></div>`;$('#ag').onclick=()=>gmSpell(gmPool());$('#bk').onclick=games;return}
+  const c=L[i],w=c.en.toLowerCase();let letters=gmSh(w.split('').map((ch,k)=>({ch,k})));if(letters.map(x=>x.ch).join('')===w)letters=letters.reverse();let got=[],hint=0;
+  const draw=()=>{$('#view').innerHTML=`<div class="card"><div class="mute">رتّب الحروف · ${i+1} / ${L.length}</div><div class="bar"><i style="width:${100*i/L.length}%"></i></div><div style="margin:10px 0;font-size:1.2rem">${esc(c.ar)}</div><button class="b" id="gsp">🔊 اسمع</button>
+   <div dir="ltr" style="display:flex;gap:6px;justify-content:center;margin:12px 0;min-height:48px">${w.split('').map((_,k)=>`<span style="width:34px;height:44px;border-bottom:3px solid #4a55e8;font-size:1.6rem;font-weight:800;text-align:center">${got[k]?esc(got[k].ch):''}</span>`).join('')}</div>
+   <div dir="ltr" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${letters.map((x,k)=>`<button class="b" data-l="${k}" ${got.includes(x)?'disabled':''} style="min-width:44px;font-size:1.3rem">${esc(x.ch)}</button>`).join('')}</div>
+   <div class="row" style="justify-content:center"><button class="b" id="gund">↩ امسح حرف</button><button class="b" id="gsk">تخطّي</button></div><div id="gfb" class="mute"></div></div>`;
+   $('#gsp').onclick=()=>speak(c.en,.9);$('#gund').onclick=()=>{got.pop();draw()};$('#gsk').onclick=()=>{$('#gfb').innerHTML='الكلمة: <b dir="ltr">'+esc(c.en)+'</b>';setTimeout(()=>{i++;q()},1500)};
+   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{got.push(letters[+b.dataset.l]);if(got.length===w.length){const r=got.map(x=>x.ch).join('');if(r===w){sc++;draw();$('#gfb').textContent='✅ '+c.en;speak(c.en,.9);setTimeout(()=>{i++;q()},1000)}else{draw();$('#gfb').textContent='❌ جرّب تاني';got=[];setTimeout(draw,600)}}else draw()})};
+  draw()};q()}
+/* idioms & phrasal verbs */
+let idF='all';
+function idioms(){gmStop();const K=(P.id=P.id||{});const T={all:'الكل',p:'أفعال مركّبة',i:'تعبيرات اصطلاحية',c:'تراكيب شائعة'};const L=IDM.filter(x=>idF==='all'||x[4]===idF);
+ $('#view').innerHTML=`<div class="card"><b>💡 تعبيرات وأفعال مركّبة</b><div class="mute">${IDM.length} تعبير: الأفعال المركّبة (phrasal verbs) والتعبيرات الاصطلاحية والتراكيب الشائعة. اعرفت ${IDM.filter(x=>K[x[0]]).length} منهم.</div><div class="row">${Object.keys(T).map(k=>`<button class="b ${idF===k?'p':''}" data-f="${k}">${T[k]}</button>`).join('')}</div><div class="row"><button class="b p" id="idq">🎮 اختبرني</button></div></div>
+ ${L.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b dir="ltr" style="font-size:1.1rem">${esc(x[0])}</b><span class="mute">${x[3]} · ${T[x[4]]}</span></div><div>${esc(x[1])}</div><div dir="ltr" class="mute">${esc(x[2])}</div><div class="row"><button class="b" data-s="${esc(x[0])}|${esc(x[2])}">🔊</button><button class="b ${K[x[0]]?'p':''}" data-k="${esc(x[0])}">${K[x[0]]?'✓ عرفتها':'عرفتها؟'}</button></div></div>`).join('')}`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{idF=b.dataset.f;idioms()});
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(b.dataset.s.split('|')[1],+(P.spd||.9)));
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K[b.dataset.k]=!K[b.dataset.k];save();const y=window.scrollY;idioms();window.scrollTo(0,y)});
+ $('#idq').onclick=()=>gmStart('idm')}
+const _show2=show;show=function(){gmStop();if(tab==='gm'){document.body.classList.remove('kidmode');const v=$('#view');v.style.animation='none';void v.offsetWidth;v.style.animation='';return games()}if(tab==='id'){const v=$('#view');v.style.animation='none';void v.offsetWidth;v.style.animation='';return idioms()}_show2()};
 
 avatar();
 if(location.hash==='#admin'||/[?&]admin(=|&|$)/.test(location.search)){adminPage()}else if(!P.email||!P.tok){delete P.email;delete P.tok;sync();show();loginUI()}else{sync();show();api({a:'login',tok:P.tok}).then(r=>{if(r.ok){applySrv(r);if(tab==='hm')home()}else if(r.error==='bad_session'){delete P.email;delete P.tok;delete P.srv;save();avatar();loginUI('خلصت جلستك، ادخل بحساب Google تاني.')}else if(r.error==='net'){P.off=1}})}
