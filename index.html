@@ -67,7 +67,7 @@ body.kidmode{background-color:#fff6e8;background-image:radial-gradient(700px 300
 body.kidmode .top{background:linear-gradient(120deg,#ff8a3d,#f5576c)}
 body.kidmode .card{border-radius:26px}
 /* login overlay */
-#login{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#privpage{position:fixed;inset:0;z-index:120;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;padding:18px;overflow:auto}#privpage.on{display:flex}#privpage p{margin:.5em 0}#plink{color:#4a55e8;font-weight:700}#login{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#23276b,#4a55e8 60%,#7b6cff);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
 #login.on{display:flex}
 .lcard{background:#fff;border-radius:28px;padding:26px 22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .5s ease both}
 .lcard h2{margin:0;font-size:1.4rem;text-align:center}
@@ -91,10 +91,17 @@ label{max-width:100%;min-width:0;display:inline-flex;flex-wrap:wrap;gap:6px;alig
 </main>
 <nav id="bnav"><button data-t="hm" class="on"><i>🏠</i>الرئيسية</button><button data-t="cv"><i>💬</i>محادثة</button><button data-t="wd"><i>🔤</i>كلمات</button><button data-t="kd"><i>🧒</i>أطفال</button><button id="more"><i>☰</i>المزيد</button></nav>
 <div id="scrim"></div>
-<div id="login"><div class="lcard"><div style="font-size:2.4rem;text-align:center">🎓</div><h2>أهلًا بيك</h2><div class="mute" style="text-align:center">ادخل بإيميلك عشان تبدأ</div>
-<input id="lem" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><div class="lerr" id="lerr"></div>
-<button class="b p" id="lgo" style="padding:12px">دخول</button>
-<div class="priv">🔒 بنسجّل إيميلك وتاريخ دخولك وعدد زياراتك ونتيجة اختبار تحديد المستوى، وصاحب الموقع بس هو اللي بيشوفها. الإيميل بيتسجّل زي ما بتكتبه من غير تأكيد، فاكتب إيميلك الصح.</div></div></div>
+<div id="login"><div class="lcard"><div style="font-size:2.4rem;text-align:center">🎓</div><h2>أهلًا بيك</h2><div class="mute" style="text-align:center">اضغط الزرار ده وادخل بحساب Google بتاعك، من غير ما تكتب حاجة</div>
+<div id="gbtn" style="display:flex;justify-content:center;min-height:44px;direction:ltr"></div><div class="lerr" id="lerr"></div>
+<div class="priv">🔒 بنسجّل إيميلك (اللي بيأكّده Google) وتاريخ دخولك وعدد زياراتك ونتيجة اختبار تحديد المستوى، وصاحب الموقع بس هو اللي بيشوفها. مش بنشوف باسورد حسابك ومش بنوصل لأي حاجة تانية في حسابك. <a href="#privacy" id="plink">سياسة الخصوصية</a></div></div></div>
+<div id="privpage"><div class="lcard" style="margin:auto"><h2>سياسة الخصوصية</h2><div class="priv" style="font-size:.9rem">
+<p><b>كورس اللغة الإنجليزية</b> موقع تعليمي مجاني.</p>
+<p><b>إيه اللي بنسجّله:</b> إيميلك اللي بيرجّعه Google وقت تسجيل الدخول (بعد ما Google يأكّد إنه بتاعك)، وتاريخ أول وآخر زيارة، وعدد الزيارات، ونتيجة اختبار تحديد المستوى ونسخته.</p>
+<p><b>إيه اللي مش بنسجّله:</b> الباسورد، ولا أي بيانات تانية من حسابك على Google، ولا صوتك. تقدّم تدريبك المحلي بيتحفظ على جهازك.</p>
+<p><b>بنستخدمه في إيه:</b> نمنع تكرار الاختبار بنفس النسخة، ونعرض لك مستواك، ونعرف عدد المتعلمين. مش بنبيع بياناتك ولا بنشاركها مع حد.</p>
+<p><b>الميكروفون:</b> اختياري، والصوت ممكن يروح لخدمة التعرّف على الكلام في المتصفح بتاعك.</p>
+<p><b>حذف بياناتك:</b> ابعت لصاحب الموقع من نفس الإيميل وهيتحذف.</p></div>
+<button class="b p" id="pback" style="padding:12px">رجوع</button></div></div>
 
 <script>
 const SENT=[
@@ -1352,17 +1359,19 @@ const EMRE=/^[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9][A-Za-z0-9.\-]*\.[A-Za-z]{
 function nextV(){return (P.srv&&P.srv.next)||((P.tests||[]).length+1)}
 function applySrv(r){if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};P.off=0;if(r.last&&r.last.level&&!P.test){P.lvl=r.last.level;lvl=r.last.level}save()}}
 function avatar(){const a=$('#av');a.textContent=P.email?P.email[0]:'؟'}
-function loginUI(msg){const L=$('#login');L.classList.add('on');$('#lerr').textContent=msg||'';$('#lem').value=P.email||'';setTimeout(()=>$('#lem').focus(),50)}
-async function doLogin(){const em=$('#lem').value.trim().toLowerCase();const er=$('#lerr');
- if(!EMRE.test(em)||em.length>120){er.textContent='اكتب إيميل صحيح من فضلك.';return}
- const b=$('#lgo');b.disabled=true;b.textContent='ثانية واحدة...';er.textContent='';
- const r=await api({a:'login',email:em});b.disabled=false;b.textContent='دخول';
- P.email=em;
- if(r.ok){applySrv(r);save();$('#login').classList.remove('on');avatar();tab='hm';sync();show();if(r.tests===0)setTimeout(()=>ptest(1),150)}
- else if(r.error==='net'||r.error==='server'){P.off=1;save();$('#login').classList.remove('on');avatar();$('#warn').innerHTML='<div class="warn">مقدرناش نتصل بالسيرفر دلوقتي، فالتطبيق شغال على جهازك بس ونتيجتك مش هتتسجل لحد ما تفتح تاني.</div>';tab='hm';sync();show()}
- else{er.textContent='الإيميل ده مش مقبول، جرّب تاني.';delete P.email}}
-$('#lgo').onclick=doLogin;$('#lem').onkeydown=e=>{if(e.key==='Enter')doLogin()};
-$('#av').onclick=()=>{if(!P.email){loginUI();return}if(confirm('إنت داخل بـ '+P.email+'\nتسجّل خروج أو تغيّر الإيميل؟')){delete P.email;delete P.srv;save();avatar();loginUI()}};
+const GCID="673778476902-nuh30uf8r9sntk9nqus6udb8hdj24coa.apps.googleusercontent.com";
+function loadGsi(cb){if(window.google&&google.accounts&&google.accounts.id)return cb();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=cb;sc.onerror=()=>{$('#lerr').textContent='مقدرناش نحمّل زرار Google. اتأكد من النت وافتح الصفحة تاني.'};document.head.appendChild(sc)}
+function loginUI(msg){const L=$('#login');L.classList.add('on');$('#lerr').textContent=msg||'';
+ loadGsi(()=>{google.accounts.id.initialize({client_id:GCID,callback:onCred,use_fedcm_for_prompt:true});google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill',width:280,logo_alignment:'left'})})}
+async function onCred(resp){const er=$('#lerr');er.textContent='ثانية واحدة...';
+ const r=await api({a:'login',cred:resp.credential});er.textContent='';
+ if(r.ok&&r.tok){P.email=r.email;P.tok=r.tok;delete P.off;applySrv(r);save();$('#login').classList.remove('on');avatar();tab='hm';sync();show();if(r.tests===0)setTimeout(()=>ptest(1),150)}
+ else if(r.error==='net'||r.error==='server'){er.textContent='مقدرناش نتصل بالسيرفر دلوقتي. جرّب تاني بعد شوية.'}
+ else{er.textContent='معرفناش نتأكد من حساب Google. جرّب تاني.'}}
+function logout(){delete P.email;delete P.tok;delete P.srv;save();try{google.accounts.id.disableAutoSelect()}catch(e){}avatar();loginUI()}
+$('#plink').onclick=()=>{$('#privpage').classList.add('on')};$('#pback').onclick=()=>{$('#privpage').classList.remove('on');if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search)};
+if(location.hash==='#privacy')$('#privpage').classList.add('on');
+$('#av').onclick=()=>{if(!P.email){loginUI();return}if(confirm('إنت داخل بـ '+P.email+'\nتسجّل خروج؟'))logout()};
 /* versioned placement test */
 function ptQs(v){if(v<=1)return PT;const out=[];['A1','A2','B1','B2','C1'].forEach(l=>{const Q=GL.filter(x=>x.lv==l).flatMap(x=>x.q);if(!Q.length)return;for(let k=0;k<5;k++){const q=Q[(((v-2)*5)+k*3)%Q.length];const o=q[1].split('|').map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}out.push([l,q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2])])}});return out}
 function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[];
@@ -1375,7 +1384,7 @@ function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[];
   let res='A1';for(let k=0;k<5;k++){if(sc[k]>=3)res=L[k];else break}
   const total=sc.reduce((a,b)=>a+b,0),pct=Math.round(100*total/QS.length);P.test={total,date:new Date().toLocaleDateString('ar-EG'),sc,v};lvl=res;P.lvl=res;
   P.tests=(P.tests||[]);P.tests.push({v,res,pct});P.srv=P.srv||{};P.srv.next=v+1;save();
-  if(P.email){api({a:'result',email:P.email,v:v,score:pct,level:res}).then(r=>{if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};save()}})}
+  if(P.email){api({a:'result',tok:P.tok,v:v,score:pct,level:res}).then(r=>{if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};save()}})}
   $('#view').innerHTML=`<div class="card"><h2 style="margin:0">مستواك: ${res}</h2><div>درجتك ${total} من ${QS.length} (نسخة ${v})</div>${L.map((l,k)=>`<div class="mute">${l}: ${sc[k]}/5</div>`).join('')}
   <div class="tip">اختبار قصير، النتيجة تقريبية. لو أعدت الاختبار هتلاقي أسئلة جديدة. تقدر تغير المستوى بنفسك من القائمة في أي تبويب. ابدأ بالشادوينج على مستوى ${res}.</div>
   <div class="row"><button class="b p" id="go">ابدأ التدريب</button></div></div>`;
@@ -1403,5 +1412,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('#tabs button[dat
 const _show=show;show=function(){document.body.classList.toggle('kidmode',tab==='kd');const v=$('#view');v.style.animation='none';void v.offsetWidth;v.style.animation='';_show()};
 
 avatar();
-if(location.hash==='#admin'||/[?&]admin(=|&|$)/.test(location.search)){adminPage()}else if(!P.email){sync();show();loginUI()}else{sync();show();api({a:'login',email:P.email}).then(r=>{if(r.ok){applySrv(r);if(tab==='hm')home()}else if(r.error==='net'){P.off=1}})}
+if(location.hash==='#admin'||/[?&]admin(=|&|$)/.test(location.search)){adminPage()}else if(!P.email||!P.tok){delete P.email;delete P.tok;sync();show();loginUI()}else{sync();show();api({a:'login',tok:P.tok}).then(r=>{if(r.ok){applySrv(r);if(tab==='hm')home()}else if(r.error==='bad_session'){delete P.email;delete P.tok;delete P.srv;save();avatar();loginUI('خلصت جلستك، ادخل بحساب Google تاني.')}else if(r.error==='net'){P.off=1}})}
 </script></body></html>
