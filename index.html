@@ -1030,12 +1030,20 @@ function ptest(){let i=0;const ans=[];
   $('#go').onclick=()=>{tab='sh';si=0;sync();show()}};
  q()}
 function guide(){$('#view').innerHTML=`<div class="card"><b>إزاي تستخدم التطبيق</b>
- <div><b>الرئيسية:</b> مستواك وهدفك واختبار تحديد المستوى والإعدادات.</div>
- <div><b>شادوينج:</b> اسمع الجملة، كررها ٣ مرات بصوت عالي، وسجّل نفسك لو المايك شغال. 🔊 استمع للسرعة العادية و"ببطء" للبطيء.</div>
- <div><b>قراءة بصوت عالي:</b> نص كامل. اسمعه ثم اقرأه واعرف الكلمات اللي محتاجة تركيز (الحمراء).</div>
+ <div><b>الرئيسية:</b> مستواك وهدفك واختبار تحديد المستوى (بيتغير كل مرة تعيده) والإعدادات.</div>
+ <div><b>شادوينج:</b> اسمع الجملة، كررها ٣ مرات بصوت عالي، وسجّل نفسك لو المايك شغال. "استمع" للسرعة العادية و"ببطء" للبطيء.</div>
+ <div><b>قراءة:</b> نصوص بالمستوى مع ترجمة، وأسئلة فهم على النصوص الجديدة.</div>
+ <div><b>محادثة:</b> ٦٠ سيناريو بالأدوار. اسمع الشريك وجاوب وقارن بالردود النموذجية.</div>
+ <div><b>تدريب:</b> أسئلة وتقييم للكلام بحسب المستوى.</div>
+ <div><b>كلمات:</b> ٦٠ وحدة بقصص واختبارات، وكلماتك الصعبة بتتراجع.</div>
+ <div><b>قواعد:</b> شرح بالعربي وأمثلة وتدريب لكل درس.</div>
+ <div><b>كتابة:</b> ٢٥ درس بقوالب وتمارين وفحص بسيط لكتابتك.</div>
+ <div><b>فونكس:</b> أصوات الحروف والدمج والجمل لمن يبدأ القراءة.</div>
+ <div><b>أطفال:</b> حروف وألوان وأرقام وحيوانات وألعاب.</div>
+ <div><b>آيلتس:</b> تدريب بأسلوب الآيلتس على المهارات الأربع (مش اختبار رسمي).</div>
  <div><b>أصوات صعبة:</b> أزواج كلمات بتتلغبط على المتحدث العربي (P/B وV/F وth وغيرها).</div>
- <div><b>زر التسجيل:</b> بيحتاج Chrome وإذن الميكروفون. لو مش شغال، كمّل بالاستماع والتكرار وقيّم نفسك.</div>
- <div class="tip">قريبًا: محادثة، كلمات وقصص، آيلتس، كتابة، قسم الأطفال، واختبارات قصيرة.</div></div>`}
+ <div><b>زر التسجيل:</b> بيحتاج Chrome وإذن الميكروفون. لو مش شغال، كمّل بالاستماع والتكرار.</div>
+ <div class="tip">الإيميل اللي دخلت بيه بيتسجل مع تاريخ الدخول ونتيجة اختبار المستوى. تقدمك في التدريب محفوظ على جهازك.</div></div>`}
 function sync(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
 
 function bestScore(models,heard){return Math.max(...models.map(m=>score(m,heard).pct))}
@@ -1319,8 +1327,9 @@ function gramMenu(){const st=(P.gl=P.gl||{});const L=GL.map((x,i)=>[x,i]).filter
  $('#view').innerHTML=lvsel()+`<div class="mute">${GL.length} درس قواعد و ${GL.reduce((a,l)=>a+l.q.length,0)} سؤال تدريب. اختار الدرس: شرح بالعربي، أمثلة، وتدريب.</div><div class="grid">${L.map((p,k)=>`<button class="sc c${(k%6)+1}" data-g="${p[1]}"><b>${k+1}. ${p[0].t}</b><span>${p[0].ta}${st[p[1]]!=null?' · أفضل '+st[p[1]]+'%':''}</span></button>`).join('')}</div>`;
  lvwire();document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{glI=+b.dataset.g;glQ=null;grammarLesson()})}
 function grammar(){if(glI<0)gramMenu();else grammarLesson()}
+function bdiLat(h){return h.split(/(<[^>]+>)/).map(g=>g[0]==='<'?g:g.replace(/[A-Za-z][A-Za-z0-9'’\/]*(?:[ →+\/\-]+[A-Za-z0-9'’\/]+)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')).join('')}
 function grammarLesson(){const x=GL[glI];const sh=a=>a.slice().sort(()=>Math.random()-.5);
- $('#view').innerHTML=`<div class="row"><button class="b" id="gb">← الدروس</button></div><div class="card"><div class="mute">${x.lv}</div><h2 style="margin:0" dir="ltr">${x.t}</h2><div class="mute">${x.ta}</div><div class="ar" style="margin-top:8px;line-height:1.9">${x.ex}</div></div>
+ $('#view').innerHTML=`<div class="row"><button class="b" id="gb">← الدروس</button></div><div class="card"><div class="mute">${x.lv}</div><h2 style="margin:0" dir="ltr">${x.t}</h2><div class="mute">${x.ta}</div><div class="ar" style="margin-top:8px;line-height:1.9">${bdiLat(x.ex)}</div></div>
  <div class="card"><b>أمثلة</b>${x.eg.map((e,i)=>`<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid #eee;padding:6px 0"><div><div class="en" dir="ltr" style="font-size:1.05rem;text-align:left">${esc(e[0])}</div><div class="ar">${e[1]}</div></div><button class="b" data-ge="${i}">🔊</button></div>`).join('')}</div><div id="gp"></div>`;
  $('#gb').onclick=()=>{glI=-1;gramMenu()};document.querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>speak(x.eg[b.dataset.ge][0],+(P.spd||.9)));
  gPrac(x,0,0,sh(x.q.map((q,i)=>i)))}
