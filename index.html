@@ -1431,7 +1431,7 @@ $('#plink').onclick=()=>{$('#privpage').classList.add('on')};$('#pback').onclick
 if(location.hash==='#privacy')$('#privpage').classList.add('on');
 $('#av').onclick=()=>{if(!P.email){loginUI();return}if(confirm('إنت داخل بـ '+P.email+'\nتسجّل خروج؟'))logout()};
 /* versioned placement test */
-function ptQs(v){if(v<=1)return PT;const out=[];['A1','A2','B1','B2','C1'].forEach(l=>{const Q=GL.filter(x=>x.lv==l).flatMap(x=>x.q);if(!Q.length)return;for(let k=0;k<5;k++){const q=Q[(((v-2)*5)+k*3)%Q.length];const o=q[1].split('|').map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}out.push([l,q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2])])}});return out}
+function ptQs(v){if(v<=1)return PT.map(q=>{const o=q[2].map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return [q[0],q[1],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[3])]});const out=[];['A1','A2','B1','B2','C1'].forEach(l=>{const Q=GL.filter(x=>x.lv==l).flatMap(x=>x.q);if(!Q.length)return;for(let k=0;k<5;k++){const q=Q[(((v-2)*5)+k*3)%Q.length];const o=q[1].split('|').map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}out.push([l,q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2])])}});return out}
 function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[],qa=[];
  const q=()=>{if(i>=QS.length)return fin();const t=QS[i];
   $('#view').innerHTML=`<div class="card"><div class="mute">اختبار تحديد المستوى · نسخة ${v} · سؤال ${i+1} / ${QS.length}</div><div class="bar"><i style="width:${100*i/QS.length}%"></i></div>
@@ -1818,6 +1818,12 @@ IEL.push(
 ["Joining a sports club","Student: Hello, I'd like to join the sports club. Staff: Of course. Membership is forty pounds for the whole year, or fifteen for one term. Student: What activities are there? Staff: We have swimming on Mondays, basketball on Wednesdays and tennis on Saturdays. Student: I'd like swimming, please. Staff: Fine. You will need to bring your student card and a towel. The first session is free if you want to try it.",[["How much is yearly membership?","40 pounds|15 pounds|60 pounds",0],["Which day is basketball?","Wednesday|Monday|Saturday",0],["What must the student bring?","a student card and a towel|a swimsuit only|a parent's letter",0],["What is free?","the first session|the whole year|the towel",0]]],
 ["A museum tour","Welcome to the City Museum. The tour lasts about ninety minutes and begins in the Egyptian gallery on the ground floor. Afterwards we will move to the first floor to see the modern art exhibition. Please do not use flash photography. There is a cafe on the second floor, and the gift shop is next to the main entrance. The museum closes at five thirty, so please collect your belongings by then.",[["How long is the tour?","90 minutes|60 minutes|45 minutes",0],["Where does the tour begin?","the Egyptian gallery|the cafe|the gift shop",0],["What is not allowed?","flash photography|talking|bags",0],["When does the museum close?","5:30|5:00|6:30",0]]]
 );
+})();
+
+(function(){const sh=q=>{const o=q[1].split('|').map((t,k)=>[t,k]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const a=+q[2];q[1]=o.map(x=>x[0]).join('|');q[2]=o.findIndex(x=>x[1]===a)};
+IEL.forEach(l=>l[2].forEach(sh));
+IER.forEach(r=>r[2].forEach(q=>{if(q[1].includes('|'))sh(q)}));
+LSN.forEach(l=>{if(Array.isArray(l[4]))l[4].forEach(sh)});
 })();
 
 avatar();
