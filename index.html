@@ -1353,6 +1353,7 @@ if(!SR)$('#warn').innerHTML='<div class="warn">تقييم النطق بالصو�
 if(window.speechSynthesis)speechSynthesis.getVoices();
 /* ===== account, versioned placement test, admin, nav ===== */
 const API="https://script.google.com/macros/s/AKfycbxQcr0k5nO7519XKFyepZwtXfbtASSjLknmM5L3LcP6xh8JM3A7HC7brsBeMMD6KyeI/exec";
+async function apiPost(o){const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o),signal:c.signal});return await r.json()}catch(e){return {ok:false,error:'net'}}finally{clearTimeout(t)}}
 async function api(o){const u=API+'?'+Object.keys(o).map(k=>k+'='+encodeURIComponent(o[k])).join('&');const c=new AbortController();const t=setTimeout(()=>c.abort(),15000);
  try{const r=await fetch(u,{signal:c.signal});return await r.json()}catch(e){return {ok:false,error:'net'}}finally{clearTimeout(t)}}
 const EMRE=/^[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9][A-Za-z0-9.\-]*\.[A-Za-z]{2,}$/;
@@ -1374,33 +1375,38 @@ if(location.hash==='#privacy')$('#privpage').classList.add('on');
 $('#av').onclick=()=>{if(!P.email){loginUI();return}if(confirm('إنت داخل بـ '+P.email+'\nتسجّل خروج؟'))logout()};
 /* versioned placement test */
 function ptQs(v){if(v<=1)return PT;const out=[];['A1','A2','B1','B2','C1'].forEach(l=>{const Q=GL.filter(x=>x.lv==l).flatMap(x=>x.q);if(!Q.length)return;for(let k=0;k<5;k++){const q=Q[(((v-2)*5)+k*3)%Q.length];const o=q[1].split('|').map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}out.push([l,q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2])])}});return out}
-function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[];
+function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[],qa=[];
  const q=()=>{if(i>=QS.length)return fin();const t=QS[i];
   $('#view').innerHTML=`<div class="card"><div class="mute">اختبار تحديد المستوى · نسخة ${v} · سؤال ${i+1} / ${QS.length}</div><div class="bar"><i style="width:${100*i/QS.length}%"></i></div>
   <div class="en">${esc(t[1])}</div><div class="row" style="direction:ltr">${t[2].map((o,k)=>`<button class="b" data-k="${k}">${esc(o)}</button>`).join('')}</div>
   <div class="row"><button class="b" data-k="-1">مش عارف</button></div></div>`;
-  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ans.push(+b.dataset.k===t[3]);i++;q()})};
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ans.push(k===t[3]);qa.push([t[0],t[1],k<0?'(مش عارف)':t[2][k],t[2][t[3]]]);i++;q()})};
  const fin=()=>{const L=['A1','A2','B1','B2','C1'];const sc=L.map(l=>QS.reduce((a,t,k)=>a+(t[0]==l&&ans[k]?1:0),0));
   let res='A1';for(let k=0;k<5;k++){if(sc[k]>=3)res=L[k];else break}
   const total=sc.reduce((a,b)=>a+b,0),pct=Math.round(100*total/QS.length);P.test={total,date:new Date().toLocaleDateString('ar-EG'),sc,v};lvl=res;P.lvl=res;
   P.tests=(P.tests||[]);P.tests.push({v,res,pct});P.srv=P.srv||{};P.srv.next=v+1;save();
-  if(P.email){api({a:'result',tok:P.tok,v:v,score:pct,level:res}).then(r=>{if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};save()}})}
+  if(P.email){apiPost({a:'result',tok:P.tok,v:v,score:pct,level:res,qa:qa}).then(r=>{if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};save()}})}
   $('#view').innerHTML=`<div class="card"><h2 style="margin:0">مستواك: ${res}</h2><div>درجتك ${total} من ${QS.length} (نسخة ${v})</div>${L.map((l,k)=>`<div class="mute">${l}: ${sc[k]}/5</div>`).join('')}
   <div class="tip">اختبار قصير، النتيجة تقريبية. لو أعدت الاختبار هتلاقي أسئلة جديدة. تقدر تغير المستوى بنفسك من القائمة في أي تبويب. ابدأ بالشادوينج على مستوى ${res}.</div>
   <div class="row"><button class="b p" id="go">ابدأ التدريب</button></div></div>`;
   $('#go').onclick=()=>{tab='sh';si=0;sync();show()}};
  q()}
 /* admin (hidden) */
+let PINV='';
+async function showAns(em){const box=$('#ans');box.innerHTML='<div class="card">...</div>';const r=await api({a:'adminans',pin:PINV,email:em});if(!r.ok){box.innerHTML='<div class="card lerr">مشكلة في الاتصال، افتح اللوحة تاني.</div>';return}
+ if(!r.rows.length){box.innerHTML='<div class="card"><b>'+esc(em)+'</b><div class="mute">مفيش إجابات متسجلة للشخص ده (الاختبارات القديمة اتسجّل منها الدرجة بس).</div></div>';return}
+ const by={};r.rows.forEach(x=>{(by[x.v+'|'+x.t]=by[x.v+'|'+x.t]||[]).push(x)});
+ box.innerHTML='<div class="card"><b>'+esc(em)+'</b>'+Object.keys(by).map(k=>{const a=by[k];const ok=a.filter(x=>x.ok==1).length;return '<div class="mute" style="margin-top:10px">نسخة '+esc(String(a[0].v))+' · '+esc(a[0].t)+' · صح '+ok+' من '+a.length+'</div><div class="tw"><table class="t"><thead><tr><th>#</th><th>Lv</th><th>Question</th><th>Answer</th><th>Correct</th></tr></thead><tbody>'+a.map(x=>'<tr style="background:'+(x.ok==1?'#eafaf0':'#fdecec')+'"><td>'+x.n+'</td><td>'+esc(String(x.l))+'</td><td style="direction:ltr;text-align:left">'+esc(String(x.q))+'</td><td style="direction:ltr;text-align:left">'+esc(String(x.c))+'</td><td style="direction:ltr;text-align:left">'+(x.ok==1?'✓':esc(String(x.k)))+'</td></tr>').join('')+'</tbody></table></div>'}).join('')+'</div>';box.scrollIntoView({behavior:'smooth'})}
 function adminPage(){let rows=[];
  $('#bnav').style.display='none';document.querySelector('.sub').style.display='none';
  $('#view').innerHTML=`<div class="card"><b>لوحة المتابعة</b><div class="mute">للمسؤول فقط. اكتب الرمز السري.</div><div class="row"><input type="password" id="apin" autocomplete="off" inputmode="numeric" placeholder="الرمز" style="direction:ltr"><button class="b p" id="ago">دخول</button></div><div class="lerr" id="aerr"></div></div><div id="adm"></div>`;
  const go=async()=>{const er=$('#aerr');const pin=$('#apin').value;if(!pin)return;er.textContent='...';const r=await api({a:'admin',pin});$('#apin').value='';
   if(!r.ok){er.textContent=r.error==='wrong_pin'?'الرمز غلط. فاضل '+r.left+' محاولات.':r.error==='locked'?'مقفول مؤقتًا. جرّب بعد '+r.waitMinutes+' دقيقة.':'مشكلة في الاتصال.';return}
-  er.textContent='';rows=r.rows;
+  er.textContent='';rows=r.rows;PINV=pin;
   $('#adm').innerHTML=`<div class="card"><div class="stat"><div><b>${r.totalUsers}</b>إيميلات</div><div><b>${r.totalVisits}</b>إجمالي الزيارات</div><div><b>${r.activeToday}</b>دخلوا النهارده</div><div><b>${r.tested}</b>عملوا الاختبار</div></div></div>
-  <div class="card"><div class="row"><input type="search" id="asr" placeholder="بحث بالإيميل" style="direction:ltr;flex:1"><button class="b" id="acp">نسخ CSV</button></div><div class="tw"><table class="t"><thead><tr><th>Email</th><th>Last</th><th>Visits</th><th>Tests</th><th>Level</th><th>Score</th></tr></thead><tbody id="atb"></tbody></table></div></div>`;
-  const draw=()=>{const f=($('#asr').value||'').toLowerCase();$('#atb').innerHTML=rows.filter(x=>String(x.email).toLowerCase().includes(f)).map(x=>`<tr><td>${esc(String(x.email))}</td><td>${esc(String(x.last))}</td><td>${x.visits}</td><td>${x.tests}</td><td>${esc(String(x.level||''))}</td><td>${x.score===''?'':x.score+'%'}</td></tr>`).join('')};
-  draw();$('#asr').oninput=draw;
+  <div class="card"><div class="row"><input type="search" id="asr" placeholder="بحث بالإيميل" style="direction:ltr;flex:1"><button class="b" id="acp">نسخ CSV</button></div><div class="tw"><table class="t"><thead><tr><th>Email</th><th>Last</th><th>Visits</th><th>Tests</th><th>Level</th><th>Score</th></tr></thead><tbody id="atb"></tbody></table></div><div class="mute">اضغط على أي إيميل تشوف إجاباته سؤال بسؤال.</div></div><div id="ans"></div>`;
+  const draw=()=>{const f=($('#asr').value||'').toLowerCase();$('#atb').innerHTML=rows.filter(x=>String(x.email).toLowerCase().includes(f)).map(x=>`<tr data-em="${esc(String(x.email))}" style="cursor:pointer"><td>${esc(String(x.email))} 🔍</td><td>${esc(String(x.last))}</td><td>${x.visits}</td><td>${x.tests}</td><td>${esc(String(x.level||''))}</td><td>${x.score===''?'':x.score+'%'}</td></tr>`).join('')};
+  draw();$('#asr').oninput=draw;$('#atb').onclick=e=>{const tr=e.target.closest('tr[data-em]');if(tr)showAns(tr.dataset.em)};
   $('#acp').onclick=()=>{const csv='email,first,last,visits,tests,level,score\n'+rows.map(x=>[x.email,x.first,x.last,x.visits,x.tests,x.level,x.score].map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');(navigator.clipboard?navigator.clipboard.writeText(csv):Promise.reject()).then(()=>alert('تم النسخ'),()=>prompt('انسخ:',csv))}};
  $('#ago').onclick=go;$('#apin').onkeydown=e=>{if(e.key==='Enter')go()}}
 /* navigation */
