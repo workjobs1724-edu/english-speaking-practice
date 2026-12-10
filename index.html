@@ -718,6 +718,66 @@ S("Reflecting on a lesson learned","تأمل في درس تعلمته",[["Lookin
 ]};
 for(const k in CV4)CV2[k]=(CV2[k]||[]).concat(CV4[k]);
 for(const k in CV2)CV[k]=CV[k].concat(CV2[k]);
+(function(){
+// retitle same-topic scenarios to distinct titles (before splices)
+CV.A1[17][0]="A phone invitation";CV.A1[17][1]="دعوة بالتليفون";
+CV.B2[16][0]="Disagreeing about an event";CV.B2[16][1]="اختلاف على إلغاء حدث";
+// remove near-duplicate scenarios
+CV.A2.splice(12,1); // At the doctor (dup of index 1)
+CV.B2.splice(17,1); // Booking a conference room (dup of index 7)
+// new scenarios
+CV.A1.push(
+["At the bakery","في المخبز",[
+ ["Good morning! What would you like?",["I would like two bread rolls, please.","Two bread rolls, please.","Can I have two bread rolls, please?"],"اطلب رغيفين"],
+ ["Anything else?",["Yes, a piece of cake, please.","A piece of cake, please.","No, thank you. That is all."],"قل آه عايز حاجة تانية أو لا"],
+ ["That is twenty pounds.",["Here you are. Thank you.","Here is the money. Thank you."],"ادفع واشكره"]]],
+["Talking about your day","يومك",[
+ ["What do you do in the morning?",["I wake up early and eat breakfast.","I eat breakfast and go to work.","I drink tea and go to work."],"قول بتعمل إيه الصبح"],
+ ["And in the evening?",["I watch TV and read.","I eat dinner with my family.","I study English."],"قول بتعمل إيه بالليل"],
+ ["That sounds nice. What time do you sleep?",["I sleep at eleven.","At about eleven o'clock.","I go to bed at eleven."],"قول بتنام الساعة كام"]]]
+);
+CV.A2.push(
+["Returning a ticket","إرجاع تذكرة",[
+ ["Can I help you?",["Yes, I would like to return this ticket, please.","I want to return this ticket, please."],"اطلب ترجيع التذكرة"],
+ ["May I ask why?",["My plans changed. I cannot travel on Friday.","I cannot travel on that day."],"اشرح السبب"],
+ ["I see. We can change it to Saturday or give you a refund.",["A refund, please.","Please change it to Saturday.","I would like a refund, please."],"اختار: فلوسك ولا معاد تاني"]]],
+["At the dry cleaner's","عند المصبغة",[
+ ["Hello! What can I do for you?",["I would like to clean this jacket, please.","Can you clean this jacket, please?"],"اطلب تنضيف الجاكيتة"],
+ ["Sure. It will be ready on Thursday.",["Great. How much is it?","OK, and how much will it cost?"],"اسأل عن السعر"],
+ ["It is thirty pounds.",["Fine. See you on Thursday.","OK, thank you. See you on Thursday."],"وافق وقول هتيجي تاخدها الخميس"]]]
+);
+CV.B1.push(
+["Asking your manager for a day off","طلب أجازة من المدير",[
+ ["You wanted to talk to me?",["Yes, I would like to take a day off next Wednesday, please.","Could I take next Wednesday off, please?"],"اطلب أجازة يوم الأربعاء الجاي"],
+ ["Is there a special reason?",["I have a family wedding.","My cousin is getting married."],"اذكر السبب"],
+ ["All right, but please finish the report first.",["Of course. I will finish it on Tuesday.","No problem, I will send it before Wednesday."],"وافق وأكّد إنك هتخلّص الشغل الأول"]]],
+["Recommending a restaurant","ترشيح مطعم",[
+ ["Do you know any good restaurants near here?",["Yes, there is a great fish restaurant by the sea.","Try the grill place next to the bank."],"رشّح مطعم كويس"],
+ ["Is it expensive?",["No, the prices are reasonable.","It is not cheap, but the food is worth it."],"جاوب عن الأسعار"],
+ ["Thanks. Do I need to book?",["Yes, it is better to book at weekends.","No, you usually find a table easily."],"قول يحجز قبلها ولا لأ"]]]
+);
+CV.B2.push(
+["Discussing a project delay","مناقشة تأخير مشروع",[
+ ["The client wants the project by Friday. Can we make it?",["It will be difficult. The testing needs two more days.","Honestly, we need until Monday to keep the quality."],"اشرح إن المعاد صعب وليه"],
+ ["Can we add more people to the team?",["That could help, but they need time to learn the project.","Possibly, but training them would slow us down this week."],"جاوب بحجة متوازنة"],
+ ["So what do you suggest?",["I suggest we deliver the main part on Friday and the rest on Monday.","Let us agree on a partial delivery first."],"اقترح حل وسط"]]],
+["Handling a billing mistake","غلطة في الفاتورة",[
+ ["I was charged twice for the same order last month.",["I am sorry about that. Let me check your account right away.","I apologise. Could you give me the order number?"],"اعتذر واطلب التفاصيل"],
+ ["The number is five five one two.",["Thank you. I can see the duplicate charge now.","Got it. Yes, there are two payments for the same order."],"أكّد إنك لقيت المشكلة"],
+ ["When will I get my money back?",["The refund will reach your account within five working days.","You will receive the refund within five working days."],"حدد وقت استرجاع الفلوس"]]]
+);
+CV.C1.push(
+["Challenging a decision in a meeting","الاعتراض على قرار في اجتماع",[
+ ["We have decided to cut the training budget this year.",["I see the need to save, but may I question whether cutting training is the right place?","I understand the pressure, but I have reservations about cutting training specifically."],"اعترض بأدب ومهنية"],
+ ["It is the easiest area to cut without affecting operations.",["In the short term, yes, but the long-term cost could be higher.","That is true in the short term; however, skills gaps tend to surface later."],"قدّم حجة عن المدى الطويل"],
+ ["What would you propose instead?",["I would suggest a smaller cut combined with cheaper online courses.","Perhaps we could keep core programmes and move the rest online."],"اقترح بديل واقعي"]]],
+["A farewell speech for a colleague","كلمة وداع لزميلة",[
+ ["We are all here to say goodbye to Mona, who is leaving after ten years.",["It is hard to imagine this office without Mona.","Mona has been more than a colleague; she has been a mentor to many of us."],"افتح الكلمة بجملة تقدير"],
+ ["What will you remember most about her?",["Her calm way of solving crises, and her endless patience with new staff.","Her generosity with her time, no matter how busy she was."],"اذكر الصفات اللي هتفتكرها"],
+ ["Any final words?",["Mona, thank you for everything. You will be missed, and we wish you every success.","Thank you, Mona. May your next chapter be as remarkable as your time here."],"اختم بشكر وتمنيات"]]]
+);
+})();
+
 })();
 const COACH={
 A1:[["Tell me about your family.",["family","mother","father","brother","sister"],"عرّف بأسرتك بـ 3 جمل على الأقل.","I have a small family. My father is a doctor and my mother is a teacher. I have one brother."],["What do you do every morning?",["wake","breakfast","school","work","morning"],"اوصف روتينك الصباحي.","I wake up at six. I eat breakfast and then I go to school."],["What food do you like?",["like","food","eat","because","favourite"],"قل أكلتك المفضلة ولماذا.","I like rice and chicken because they are delicious."]],
