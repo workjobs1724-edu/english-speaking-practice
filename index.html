@@ -1222,6 +1222,38 @@ tpl:"This study examines ____. ____ participants ____ over ____ weeks. The findi
 task:"اكتب abstract لبحث تخيلي: المشكلة، الطريقة، النتيجة، والتوصية.",min:60,must:["this study","the findings","research"],
 fix:[["This study examine reading habits.",["This study examine reading habits.","This study examines reading habits.","This study examining reading habits."],1],["The findings suggests that reading helps.",["The findings suggests that reading helps.","The findings suggest that reading helps.","The findings suggesting that reading helps."],1]]}
 );
+WR.push(
+{lv:"A1",t:"My pet",ta:"حيواني الأليف",goal:"تكتب 5 جمل بسيطة عن حيوانك الأليف.",
+ex:"I have a small cat. Her name is Lucy. She is white and orange. She likes to sleep on my bed. I play with her every day.",
+ph:["I have a ...","Her / His name is ...","She / He is ...","She / He likes to ...","I ... with her / him every day."],
+tpl:"I have a ____. Her name is ____. She is ____. She likes to ____. I ____ with her every day.",
+task:"اكتب 5 جمل عن حيوانك الأليف (أو حيوان بتحبه).",min:20,must:["i have","name","like"],
+fix:[["I has a small cat.",["I has a small cat.","I have a small cat.","I haves a small cat."],1],["She like to sleep.",["She like to sleep.","She likes to sleep.","She liking to sleep."],1]]},
+{lv:"A2",t:"My dream house",ta:"بيت أحلامي",goal:"تكتب فقرة قصيرة توصف بيت أحلامك.",
+ex:"My dream house is near the sea. It is big and white. It has three bedrooms and a beautiful garden. There is a small pool behind the house. In the evening, I sit on the balcony and watch the sun go down.",
+ph:["My dream house is ...","It is ...","It has ...","There is ...","In the evening, I ..."],
+tpl:"My dream house is ____. It is ____. It has ____. There is ____. In the evening, I ____.",
+task:"اكتب فقرة عن بيت أحلامك: المكان، الشكل، والغرف.",min:30,must:["dream house","it has","there is"],
+fix:[["My dream house are near the sea.",["My dream house are near the sea.","My dream house is near the sea.","My dream house be near the sea."],1],["There is three bedrooms.",["There is three bedrooms.","There are three bedrooms.","There be three bedrooms."],1]]},
+{lv:"B1",t:"A blog post about your city",ta:"تدوينة عن مدينتك",goal:"تكتب تدوينة قصيرة عن مدينتك للزوار.",
+ex:"Cairo never sleeps, and that is exactly why you should visit it. Start your morning in the old markets, where every corner smells of spices. At noon, escape the heat in the Egyptian Museum. In the evening, walk along the Nile and try dinner on a boat. The city is loud and crowded, but it is also warm and generous. Come with comfortable shoes and an open mind, and Cairo will do the rest.",
+ph:["... is a city that ...","Start your morning ...","At noon, ...","In the evening, ...","Come with ... and ... will do the rest."],
+tpl:"____ is a city that ____. Start your morning ____. At noon, ____. In the evening, ____. Come with ____ and ____.",
+task:"اكتب تدوينة عن مدينتك: الصبح، الضهر، والليل.",min:50,must:["morning","evening","visit"],
+fix:[["Cairo are a city that never sleeps.",["Cairo are a city that never sleeps.","Cairo is a city that never sleeps.","Cairo be a city that never sleeps."],1],["You should visiting the old markets.",["You should visiting the old markets.","You should visit the old markets.","You should visits the old markets."],1]]},
+{lv:"B2",t:"A balanced essay: social media",ta:"مقال متوازن عن السوشيال ميديا",goal:"تكتب مقال متوازن: مميزات وعيوب ورأيك.",
+ex:"Social media has changed how we communicate, but has it changed us for the better? On the one hand, platforms connect families across continents and give small businesses free advertising. News travels in seconds, and lonely people can find communities. On the other hand, endless scrolling steals our attention, and comparing ourselves to others online often harms our confidence. In my opinion, social media is a tool, neither good nor bad in itself. The question is not whether we use it, but how. Used with limits, it connects us; used without them, it controls us.",
+ph:["On the one hand, ...","On the other hand, ...","In my opinion, ...","The question is not ..., but ...","Used with limits, ..."],
+tpl:"On the one hand, ____. On the other hand, ____. In my opinion, ____. The question is not ____, but ____.",
+task:"اكتب مقال متوازن عن السوشيال ميديا: ميزتين، عيبين، ورأيك.",min:70,must:["on the one hand","on the other hand","in my opinion"],
+fix:[["On the one hand, platforms connects families.",["On the one hand, platforms connects families.","On the one hand, platforms connect families.","On the one hand, platforms connecting families."],1],["In my opinion, social media are a tool.",["In my opinion, social media are a tool.","In my opinion, social media is a tool.","In my opinion, social media be a tool."],1]]},
+{lv:"C1",t:"A letter of motivation",ta:"خطاب تحفيزي (لمنحة)",goal:"تكتب خطاب تحفيزي رسمي لمنحة أو برنامج.",
+ex:"Dear Selection Committee,\nI am writing to apply for the 2027 English Language Scholarship. For the past four years, I have taught English in a small village school, where books are few but curiosity is endless. This scholarship would allow me to complete a master's degree in language teaching and, more importantly, to return with methods my students cannot reach without me. I do not seek this opportunity to leave my community, but to serve it better. I would be honoured to discuss my plans in an interview.\nYours sincerely,\nMona Adel",
+ph:["I am writing to apply for ...","For the past ... years, I have ...","This scholarship would allow me to ...","I do not seek ... but ...","I would be honoured to ..."],
+tpl:"Dear Selection Committee,\nI am writing to apply for ____. For the past ____ years, I have ____. This scholarship would allow me to ____. I would be honoured to ____.\nYours sincerely,\n____",
+task:"اكتب خطاب تحفيزي: مين انت، ليه المنحة، وهتعمل إيه بيها.",min:80,must:["i am writing","scholarship","honoured"],
+fix:[["I am writing to applying for the scholarship.",["I am writing to applying for the scholarship.","I am writing to apply for the scholarship.","I am writing for apply the scholarship."],1],["This scholarship would allows me to study.",["This scholarship would allows me to study.","This scholarship would allow me to study.","This scholarship would allowing me to study."],1]]}
+);
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🥚","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🧃","عصير"],["K","kite","🪁","طيارة ورق"],["L","lion","🦁","أسد"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🦊","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🦓","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
