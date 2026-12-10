@@ -1254,6 +1254,40 @@ tpl:"Dear Selection Committee,\nI am writing to apply for ____. For the past ___
 task:"اكتب خطاب تحفيزي: مين انت، ليه المنحة، وهتعمل إيه بيها.",min:80,must:["i am writing","scholarship","honoured"],
 fix:[["I am writing to applying for the scholarship.",["I am writing to applying for the scholarship.","I am writing to apply for the scholarship.","I am writing for apply the scholarship."],1],["This scholarship would allows me to study.",["This scholarship would allows me to study.","This scholarship would allow me to study.","This scholarship would allowing me to study."],1]]}
 );
+
+WR.push(
+{lv:"A1",t:"My favourite teacher",ta:"مدرّسي المفضل",goal:"تكتب 5 جمل بسيطة عن مدرّسك المفضل.",
+ex:"My favourite teacher is Mr Adel. He teaches English. He is kind and funny. He helps me when I do not understand. I like his lessons very much.",
+ph:["My favourite teacher is ...","He / She teaches ...","He / She is ...","He / She helps me ...","I like his / her lessons ..."],
+tpl:"My favourite teacher is ____. He teaches ____. He is ____. He helps me ____. I like his lessons ____.",
+task:"اكتب 5 جمل عن مدرّسك المفضل.",min:20,must:["teacher","teaches","like"],
+fix:[["He teach English.",["He teach English.","He teaches English.","He teaching English."],1],["I likes his lessons.",["I likes his lessons.","I like his lessons.","I liking his lessons."],1]]},
+{lv:"A2",t:"A product review",ta:"رأيك في منتج",goal:"تكتب مراجعة قصيرة لمنتج اشتريته.",
+ex:"I bought these headphones last month. They are light and the sound is very clear. The battery lasts all day, which is great for long trips. The only problem is the cable; it is a little short. I recommend them for the price.",
+ph:["I bought ... ago.","It is / They are ...","The best thing is ...","The only problem is ...","I recommend ... because ..."],
+tpl:"I bought ____ last month. It is ____. The best thing is ____. The only problem is ____. I recommend it because ____.",
+task:"اكتب مراجعة قصيرة (٥ جمل) لمنتج اشتريته حديثاً.",min:40,must:["i bought","best","recommend"],
+fix:[["The headphones is light.",["The headphones is light.","The headphones are light.","The headphones be light."],1],["I am recommend them.",["I am recommend them.","I recommend them.","I recommends them."],1]]},
+{lv:"B1",t:"An email asking for information",ta:"إيميل طلب معلومات",goal:"تكتب إيميل شبه رسمي تطلب فيه معلومات عن كورس.",
+ex:"Dear Sir or Madam,\nI am writing to ask for information about your evening English courses. Could you tell me when the next course starts? I would also like to know the price and whether there is a discount for students. Finally, could you send me the address of your centre?\nThank you for your help.\nYours faithfully,\nMona Ahmed",
+ph:["I am writing to ask for information about ...","Could you tell me ...?","I would also like to know ...","Finally, could you send me ...?","Thank you for your help."],
+tpl:"Dear Sir or Madam,\nI am writing to ask for information about ____. Could you tell me ____? I would also like to know ____. Finally, could you send me ____?\nThank you for your help.\nYours faithfully,\n____",
+task:"اكتب إيميل تطلب فيه معلومات عن كورس أو نشاط.",min:60,must:["i am writing","could you","thank you"],
+fix:[["I write to ask about the course.",["I write to ask about the course.","I am writing to ask about the course.","I am write to ask about the course."],1],["Could you to tell me the price?",["Could you to tell me the price?","Could you tell me the price?","Could you telling me the price?"],1]]},
+{lv:"B2",t:"An essay: city life vs village life",ta:"مقارنة: الحياة في المدينة والقرية",goal:"تكتب مقال متوازن يقارن بين حياة المدينة وحياة القرية.",
+ex:"Some people prefer the excitement of the city, while others choose the calm of the village. City life offers more jobs, better hospitals and endless entertainment. However, it is noisy, crowded and expensive. Village life, on the other hand, is quieter and cheaper, and people know each other well. On the downside, services are limited and young people often leave to find work. In my view, the city suits the young and ambitious, while the village is kinder to those who value peace and community.",
+ph:["Some people prefer ..., while others choose ...","... offers more ...","However, it is ...","On the other hand, ...","In my view, ..."],
+tpl:"Some people prefer ____, while others choose ____. City life offers ____. However, it is ____. Village life, on the other hand, is ____. In my view, ____.",
+task:"اكتب مقال متوازن (٨٠ كلمة) يقارن بين حياة المدينة والقرية.",min:70,must:["while","however","other hand"],
+fix:[["City life offer more jobs.",["City life offer more jobs.","City life offers more jobs.","City life offering more jobs."],1],["In the other hand, the village is quiet.",["In the other hand, the village is quiet.","On the other hand, the village is quiet.","At the other hand, the village is quiet."],1]]},
+{lv:"C1",t:"A position paper",ta:"ورقة موقف",goal:"تكتب ورقة موقف واضحة تعرّف موقفك وتدافع عنه بحجج مرتبة.",
+ex:"This paper argues that public transport, not private cars, should be the priority of city budgets. Three reasons support this position. First, buses and metro lines move far more people per pound spent than new roads. Second, investment in transport narrows the gap between rich and poor districts, because it serves those who cannot afford cars. Third, cleaner air is a public good that benefits everyone, not only passengers. Critics argue that drivers already pay heavy taxes. Yet those taxes fund roads that quickly fill again, while every pound in transport keeps paying back. The evidence points one way: fund the many, not the few.",
+ph:["This paper argues that ...","Three reasons support this position.","First, ... Second, ... Third, ...","Critics argue that ... Yet ...","The evidence points one way: ..."],
+tpl:"This paper argues that ____. Three reasons support this position. First, ____. Second, ____. Third, ____. Critics argue that ____. Yet ____. The evidence points one way: ____.",
+task:"اكتب ورقة موقف (١٢٠ كلمة) عن قضية بتهمك.",min:110,must:["this paper argues","critics argue","evidence"],
+fix:[["The evidence point one way.",["The evidence point one way.","The evidence points one way.","The evidences point one way."],1],["Buses moves more people.",["Buses moves more people.","Buses move more people.","Buses moving more people."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🥚","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🧃","عصير"],["K","kite","🪁","طيارة ورق"],["L","lion","🦁","أسد"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🦊","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🦓","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
