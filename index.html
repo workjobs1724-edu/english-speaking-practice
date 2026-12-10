@@ -1456,6 +1456,39 @@ task:"اكتب خطاب استقالة (١٠٠ كلمة).",min:90,must:["resigna
 fix:[["Please accept this letter as a formal notice.",["Please accept this letter as a formal notice.","Please accept this letter as formal notice.","Please accepting this letter as formal notice."],1],["I am leaving with gratefully feelings.",["I am leaving with gratefully feelings.","I leave with genuine gratitude.","I leave with gratefully feelings."],1]]}
 );
 
+WR.push(
+{lv:"A1",t:"A get-well card",ta:"كارت سلامة لمريض",goal:"تكتب كارت قصير لمريض يتمنى له الشفاء.",
+ex:"Dear Uncle Samy,\nI am sorry to hear that you are in hospital. We all miss you at home. The children send you big hugs. Rest well and eat well. We will visit you on Friday.\nGet well soon!\nLove,\nMona",
+ph:["I am sorry to hear that ...","We all miss you ...","Rest well and ...","We will visit you on ...","Get well soon!"],
+tpl:"Dear ____,\nI am sorry to hear that you are ____. We all miss you. Rest well and ____. We will visit you on ____.\nGet well soon!\nLove,\n____",
+task:"اكتب كارت سلامة (٣٥ كلمة) لقريب في المستشفى.",min:30,must:["sorry","miss","soon"],
+fix:[["Get wells soon!",["Get wells soon!","Get well soon!","Getting well soon!"],1],["We all misses you.",["We all misses you.","We all miss you.","We missing you all."],1]]},
+{lv:"A2",t:"A message asking for help",ta:"رسالة طلب مساعدة",goal:"تكتب رسالة مهذبة تطلب فيها مساعدة.",
+ex:"Hi Karim,\nI hope you are well. I have a problem with my laptop: it is very slow, and I have an important presentation on Sunday. You know a lot about computers. Could you please take a look at it this week? I can come to your house any evening, or I can bring it to your work. Thank you so much.\nTamer",
+ph:["I hope you are well.","I have a problem with ...","Could you please ...?","I can come any ...","Thank you so much."],
+tpl:"Hi ____,\nI hope you are well. I have a problem with ____. Could you please ____? I can come ____. Thank you so much.\n____",
+task:"اكتب رسالة (٥٠ كلمة) تطلب فيها مساعدة صديق.",min:45,must:["problem","please","thank"],
+fix:[["Could you please to help me?",["Could you please to help me?","Could you please help me?","Could you please helping me?"],1],["I have a problem on my laptop.",["I have a problem on my laptop.","I have a problem in my laptop.","I have a problem with my laptop."],2]]},
+{lv:"B1",t:"An email giving news",ta:"إيميل فيه أخبار",goal:"تكتب إيميل لصديق فيه أخبارك الجديدة.",
+ex:"Dear Hany,\nSorry for the long silence. I have so much news! First, I finally passed my driving test last month, after three tries. Second, we moved to a bigger flat near the corniche, and the children love it. The best news is that Sara will start university in October. She wants to study medicine, and we are all very proud.\nWhat about you? Write back when you can.\nBest wishes,\nAdel",
+ph:["Sorry for the long silence.","I have so much news!","First, ... Second, ...","The best news is that ...","We are all very proud."],
+tpl:"Dear ____,\nSorry for the long silence. I have so much news! First, ____. Second, ____. The best news is that ____.\nWhat about you? Write back when you can.\nBest wishes,\n____",
+task:"اكتب إيميل (٨٠ كلمة) لصديق فيه ٣ أخبار عنك.",min:75,must:["news","first","best"],
+fix:[["I have so much newses!",["I have so much newses!","I have so many news!","I have so much news!"],2],["She wants study medicine.",["She wants study medicine.","She wants to study medicine.","She wanting to study medicine."],1]]},
+{lv:"B2",t:"An essay: is space exploration worth the cost?",ta:"مقال: هل استكشاف الفضاء يستاهل التكلفة؟",goal:"تكتب مقال متوازن عن تكلفة استكشاف الفضاء.",
+ex:"A single Mars mission costs billions, while hospitals on Earth lack basic equipment. Is space exploration worth it? Critics argue that the money should solve problems here first: hunger, disease and climate change. Supporters reply that space research gave us satellites, weather forecasts and medical imaging, and that exploring is part of what makes us human. Perhaps the answer is balance: keep exploring, but spend openly and wisely, and make sure the benefits reach everyone.",
+ph:["Critics argue that ...","Supporters reply that ...","Perhaps the answer is ...","... gave us ...","... is part of what makes us human."],
+tpl:"Is space exploration worth the cost? Critics argue that the money should ____. Supporters reply that space research gave us ____. Perhaps the answer is ____: keep exploring, but ____. In my view, ____.",
+task:"اكتب مقال (٨٠ كلمة) عن تكلفة استكشاف الفضاء.",min:75,must:["critics","supporters","exploration"],
+fix:[["Critics argues that the cost is too high.",["Critics argues that the cost is too high.","Critics argue that the cost is too high.","Critics arguing that the cost is too high."],1],["Space research gave us a satellites.",["Space research gave us a satellites.","Space research gave us satellites.","Space research giving us satellites."],1]]},
+{lv:"C1",t:"An acceptance speech",ta:"خطاب قبول جايزة",goal:"تكتب خطاب قبول جايزة راقي ومؤثر.",
+ex:"Thank you. Standing here, I am acutely aware that no one arrives at a moment like this alone. This award belongs to my teachers, who saw something in a stubborn student; to my colleagues, whose questions made the work better; and to my family, who paid the real price of every late night. If this recognition means anything, let it mean that patience is still a virtue and that quiet work eventually speaks. I accept it with gratitude, and with a promise to keep earning it. Thank you.",
+ph:["No one arrives at a moment like this alone.","This award belongs to ...","If this recognition means anything, let it mean ...","I accept it with gratitude, and with a promise to ...","Thank you."],
+tpl:"Thank you. Standing here, I am acutely aware that ____. This award belongs to ____, to ____, and to ____. If this recognition means anything, let it mean ____. I accept it with gratitude, and with a promise to ____. Thank you.",
+task:"اكتب خطاب قبول جايزة (١٠٠ كلمة).",min:90,must:["gratitude","belongs","promise"],
+fix:[["No one arrive at a moment like this alone.",["No one arrive at a moment like this alone.","No one arrives at a moment like this alone.","No one arriving at a moment like this alone."],1],["I accept it by gratitude.",["I accept it by gratitude.","I accept it in gratitude.","I accept it with gratitude."],2]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
