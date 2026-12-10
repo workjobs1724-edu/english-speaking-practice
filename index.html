@@ -1190,6 +1190,38 @@ tpl:"____ is often framed as ____. Critics argue that ____. Admittedly, ____. Ne
 task:"اكتب عمود رأي عن قضية معاصرة: موقف واضح، حجج، اعتراف بالرأي الآخر والرد عليه.",min:90,must:["critics argue","admittedly","nevertheless"],
 fix:[["The evidence suggest that output matters more.",["The evidence suggest that output matters more.","The evidence suggests that output matters more.","The evidence suggesting that output matters more."],1],["Forcing everyone back confuse visibility with value.",["Forcing everyone back confuse visibility with value.","Forcing everyone back confuses visibility with value.","Forcing everyone back confusing visibility with value."],1]]}
 );
+WR.push(
+{lv:"A1",t:"My favourite season",ta:"فصلي المفضل",goal:"تكتب 5 جمل بسيطة عن الفصل اللي بتحبه.",
+ex:"My favourite season is spring. The weather is warm and nice. The flowers are red and yellow. I walk in the park with my family. Spring makes me happy.",
+ph:["My favourite season is ...","The weather is ...","The flowers are ...","I walk in ... with ...","... makes me happy."],
+tpl:"My favourite season is ____. The weather is ____. The flowers are ____. I walk in ____ with ____. ____ makes me happy.",
+task:"اكتب 5 جمل عن فصلك المفضل.",min:20,must:["my favourite season","the weather","i"],
+fix:[["My favourite season am spring.",["My favourite season am spring.","My favourite season is spring.","My favourite season are spring."],1],["I walks in the park.",["I walks in the park.","I walk in the park.","I walking in the park."],1]]},
+{lv:"A2",t:"A recipe",ta:"وصفة أكل",goal:"تكتب خطوات وصفة بسيطة بالترتيب.",
+ex:"This is how I make lentil soup. First, I wash two cups of lentils. Then, I cut an onion and a carrot. Next, I put everything in a pot with water and salt. After that, I cook the soup for thirty minutes. Finally, I add lemon juice. The soup is hot and delicious.",
+ph:["First, I ...","Then, I ...","Next, I ...","After that, I ...","Finally, I ..."],
+tpl:"First, I ____. Then, I ____. Next, I ____. After that, I ____. Finally, I ____.",
+task:"اكتب خطوات وصفة بسيطة (٥ خطوات) باستخدام First و Then و Finally.",min:30,must:["first","then","finally"],
+fix:[["First, I washing the lentils.",["First, I washing the lentils.","First, I wash the lentils.","First, I washed the lentils."],1],["I cook the soup thirty minute.",["I cook the soup thirty minute.","I cook the soup for thirty minutes.","I cooking the soup for thirty minutes."],1]]},
+{lv:"B1",t:"Describing a festival",ta:"وصف احتفال أو عيد",goal:"تكتب فقرة توصف فيها احتفال أو عيد في بلدك.",
+ex:"Ramadan is the most special month in Egypt. Before sunset, the streets become busy and people hurry home. Families gather around big tables and eat soup, dates and traditional sweets. After dinner, children play with colourful lanterns, and neighbours visit each other. I love this month because it brings people closer together.",
+ph:["... is the most special ... in ...","Before ..., the streets ...","Families gather ...","After ..., children ...","I love ... because ..."],
+tpl:"____ is the most special ____ in ____. Before ____, people ____. Families ____. After ____, children ____. I love it because ____.",
+task:"اكتب فقرة عن احتفال أو عيد: الأكل، الناس، والجو العام.",min:40,must:["families","people","because"],
+fix:[["Ramadan is the more special month.",["Ramadan is the more special month.","Ramadan is the most special month.","Ramadan is most special month."],1],["Families gathers around big tables.",["Families gathers around big tables.","Families gather around big tables.","Families gathering around big tables."],1]]},
+{lv:"B2",t:"A formal request email",ta:"إيميل طلب رسمي",goal:"تكتب إيميل رسمي تطلب فيه معلومات أو خدمة.",
+ex:"Dear Sir or Madam,\nI am writing to ask about your evening English courses. I would like to know when the next course starts and how much it costs. Could you also tell me if the classes are online or in the centre?\nI would be grateful for a reply at your earliest convenience.\nYours faithfully,\nKarim Adel",
+ph:["I am writing to ask about ...","I would like to know ...","Could you also tell me ...?","I would be grateful for ...","Yours faithfully,"],
+tpl:"Dear Sir or Madam,\nI am writing to ask about ____. I would like to know ____. Could you also tell me ____?\nYours faithfully,\n____",
+task:"اكتب إيميل رسمي تطلب فيه معلومات عن كورس أو خدمة.",min:45,must:["i am writing","i would like","could you"],
+fix:[["I am write to ask about your courses.",["I am write to ask about your courses.","I am writing to ask about your courses.","I writing to ask about your courses."],1],["Could you telling me the price?",["Could you telling me the price?","Could you tell me the price?","Could you told me the price?"],1]]},
+{lv:"C1",t:"An abstract for a research paper",ta:"ملخص بحث علمي",goal:"تكتب ملخص (abstract) قصير لبحث: المشكلة، الطريقة، النتيجة.",
+ex:"This study examines how short daily reading habits affect vocabulary growth among adult learners of English. Two hundred participants read for fifteen minutes a day over twelve weeks, while a control group followed the standard curriculum alone. Vocabulary tests before and after the period show that the reading group learned, on average, forty per cent more words. The findings suggest that small, consistent exposure can outperform occasional intensive study. Further research could explore whether the effect holds for younger learners.",
+ph:["This study examines ...","participants ... over ... weeks","The findings show that ...","The findings suggest that ...","Further research could explore ..."],
+tpl:"This study examines ____. ____ participants ____ over ____ weeks. The findings show that ____. The findings suggest that ____. Further research could explore ____.",
+task:"اكتب abstract لبحث تخيلي: المشكلة، الطريقة، النتيجة، والتوصية.",min:60,must:["this study","the findings","research"],
+fix:[["This study examine reading habits.",["This study examine reading habits.","This study examines reading habits.","This study examining reading habits."],1],["The findings suggests that reading helps.",["The findings suggests that reading helps.","The findings suggest that reading helps.","The findings suggesting that reading helps."],1]]}
+);
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🥚","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🧃","عصير"],["K","kite","🪁","طيارة ورق"],["L","lion","🦁","أسد"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🦊","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🦓","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
