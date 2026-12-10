@@ -1288,6 +1288,39 @@ task:"اكتب ورقة موقف (١٢٠ كلمة) عن قضية بتهمك.",mi
 fix:[["The evidence point one way.",["The evidence point one way.","The evidence points one way.","The evidences point one way."],1],["Buses moves more people.",["Buses moves more people.","Buses move more people.","Buses moving more people."],1]]}
 );
 
+WR.push(
+{lv:"A1",t:"My favourite sport",ta:"رياضتي المفضلة",goal:"تكتب 5 جمل بسيطة عن رياضتك المفضلة.",
+ex:"My favourite sport is football. I play with my friends on Friday. I like it because it is fun and fast. My favourite player is Mohamed Salah. Football makes me happy.",
+ph:["My favourite sport is ...","I play with ...","I like it because ...","My favourite player is ...","... makes me happy."],
+tpl:"My favourite sport is ____. I play with ____. I like it because ____. My favourite player is ____. It makes me ____.",
+task:"اكتب 5 جمل عن رياضتك المفضلة.",min:20,must:["sport","play","like"],
+fix:[["I plays football.",["I plays football.","I play football.","I am play football."],1],["Football make me happy.",["Football make me happy.","Football makes me happy.","Football making me happy."],1]]},
+{lv:"A2",t:"A message about a lost item",ta:"رسالة عن حاجة ضاعت",goal:"تكتب رسالة قصيرة عن حاجة ضاعت منك.",
+ex:"Hi Omar,\nI lost my wallet yesterday at the mall. It is black and it has my ID card inside. I think I left it near the food court. Please tell me if you see it.\nThank you!",
+ph:["I lost my ... yesterday.","It is ... and it has ... inside.","I think I left it ...","Please tell me if you see it.","Thank you for your help."],
+tpl:"Hi ____,\nI lost my ____ yesterday. It is ____ and it has ____ inside. I think I left it ____. Please tell me if you see it.\nThank you!",
+task:"اكتب رسالة عن حاجة ضاعت منك: مكانها وشكلها وإيه جواها.",min:40,must:["lost","yesterday","please"],
+fix:[["I lose my wallet yesterday.",["I lose my wallet yesterday.","I lost my wallet yesterday.","I losed my wallet yesterday."],1],["It have my ID inside.",["It have my ID inside.","It has my ID inside.","It is have my ID inside."],1]]},
+{lv:"B1",t:"A letter to your future self",ta:"خطاب لنفسك في المستقبل",goal:"تكتب خطاب لنفسك في المستقبل عن حياتك وطموحاتك.",
+ex:"Dear future me,\nRight now I am studying English and working hard. I hope you remember these days. I hope you have achieved our dream of travelling abroad. Are you still living in Cairo? Do not forget to thank Mum for everything.\nYour past self",
+ph:["Dear future me,","Right now I am ...","I hope you have ...","Are you still ...?","Do not forget to ..."],
+tpl:"Dear future me,\nRight now I am ____. I hope you have ____. Are you still ____? Do not forget to ____.\nYour past self",
+task:"اكتب خطاب لنفسك بعد ١٠ سنين (٦٠ كلمة).",min:60,must:["i hope","still","forget"],
+fix:[["I hope you has achieved your dream.",["I hope you has achieved your dream.","I hope you have achieved your dream.","I hope you having achieved your dream."],1],["I am study English now.",["I am study English now.","I am studying English now.","I studying English now."],1]]},
+{lv:"B2",t:"An essay: technology in education",ta:"مقال: التكنولوجيا في التعليم",goal:"تكتب مقال متوازن عن دور التكنولوجيا في التعليم.",
+ex:"Technology has changed the way students learn. On the one hand, online resources make information free and fast. A student in a village can attend a lecture from a top university. On the other hand, screens can distract students, and not every family can afford devices. In my opinion, technology should support teachers, not replace them. Used wisely, it opens doors that were closed before.",
+ph:["On the one hand, ...","On the other hand, ...","In my opinion, ...","... should support ..., not replace ...","Used wisely, ..."],
+tpl:"Technology has changed the way students learn. On the one hand, ____. On the other hand, ____. In my opinion, technology should ____, not ____. Used wisely, ____.",
+task:"اكتب مقال (٨٠ كلمة) عن التكنولوجيا في التعليم.",min:75,must:["on the one hand","on the other hand","in my opinion"],
+fix:[["Technology have changed education.",["Technology have changed education.","Technology has changed education.","Technology changing education."],1],["Students can learns online.",["Students can learns online.","Students can learn online.","Students can learning online."],1]]},
+{lv:"C1",t:"A debate speech",ta:"خطاب نقاش",goal:"تكتب خطاب نقاش منظم يعرض حجتك ويرد على الطرف الآخر.",
+ex:"Honourable judges, today I stand in favour of a four-day working week. The evidence is clear: trials in several countries show that productivity rises when rest is protected. My opponents will claim that customers suffer; yet the same trials show service quality holding steady or improving. A shorter week is not a gift but an investment in people, and it is time we made it.",
+ph:["Today I stand in favour of / against ...","The evidence is clear: ...","My opponents will claim that ...; yet ...","... is not a gift but an investment in ...","It is time we ..."],
+tpl:"Honourable judges, today I stand in favour of ____. The evidence is clear: ____. My opponents will claim that ____; yet ____. ____ is not a gift but an investment in ____, and it is time we ____.",
+task:"اكتب خطاب نقاش (١٢٠ كلمة) لصالح أو ضد قضية.",min:110,must:["i stand","opponents","evidence"],
+fix:[["The trials shows better results.",["The trials shows better results.","The trials show better results.","The trials showing better results."],1],["It is time we make a change.",["It is time we make a change.","It is time we made a change.","It is time we making a change."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
