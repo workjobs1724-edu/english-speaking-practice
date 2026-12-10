@@ -1198,10 +1198,16 @@ function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div 
 const ICON={ie:'🎓',sh:'🎧',rd:'📖',so:'👂',gd:'❓',cv:'💬',ch:'🎯',gl:'📘',wd:'🔤',wr:'✍️',ph:'🔊',kd:'🧒',qz:'📝',gm:'🎮',ls:'🎧',id:'💡'};
 function home(){const prof=P.prof||{},d=P.test;
  const shDone=Object.values(P.sh||{}).reduce((a,l)=>a+Object.values(l).filter(x=>x.reps>=3).length,0);
+ const _t=new Date(),dk=_t.getFullYear()+'-'+(_t.getMonth()+1)+'-'+_t.getDate(),seed=Math.floor(_t.getTime()/86400000);
+ const plan=(P.plan&&P.plan.d===dk)?P.plan:(P.plan={d:dk,done:{}});
+ const pSh=seed%LV[lvl].length,pRd=seed%RD[lvl].length,pUn=seed%UN.length,pLs=seed%LSN.length;
+ const planItems=[['sh','شادوينج','٣ جمل من مستوى '+lvl+' - ابدأ من جملة رقم '+(pSh+1)],['rd','قراءة',RD[lvl][pRd][0]],['wd','كلمات','وحدة "'+UN[pUn].t+'"'],['ls','استماع',LSN[pLs][1]]];
+ const planN=planItems.filter(it=>plan.done[it[0]]).length;
  const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة','١٠٢ سيناريو بالأدوار'],['sl','c3','معمل التحدث','دقيقة كلام وتحليل آلي'],['mk','c1','اختبار تجريبي','٤٠ سؤال بوقت ومستوى تقريبي'],['ex','c4','تمارين متنوعة','إكمال جمل، تهجئة، إملاء، أفعال شاذة'],['fr','c2','جمل جاهزة','١٤٠ جملة في ١٤ موقف'],['rv','c5','مراجعة الكلمات','تكرار متباعد وأيام متتالية'],['ch','c5','تدريب الكلام','أسئلة وتقييم'],['gl','c3','القواعد','شرح بالعربي وتدريب'],['wd','c6','الكلمات والقصص','٨٩ وحدة بقصص واختبارات'],['ie','c1','آيلتس','تدريب على المهارات الأربع'],['wr','c2','تعلّم الكتابة','٤٠ درسًا بقوالب وتمارين'],['ph','c5','فونكس: إزاي تقرا','أصوات ودمج وجمل'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['ls','c2','اسمع وجاوب','٤٧ مقطع استماع بأسئلة'],['gm','c5','ألعاب','٦ ألعاب بكلمات الكورس'],['id','c6','تعبيرات وأفعال مركّبة','١٣٢ تعبير شائع'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
  $('#view').innerHTML=`<div class="hero"><div style="font-size:1.15rem;font-weight:800">أهلًا${P.email?' 👋':''}</div><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'اختبار جديد لتحديد المستوى (نسخة '+nextV()+')':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
- <div class="card"><b>تدريب اليوم (١٠ دقائق)</b><div class="mute">٣ جمل شادوينج + نص واحد + زوج أصوات. ابدأ من أي كارت تحت.</div></div>
+ <div class="card"><b>📅 خطة اليوم (${planN}/٤)</b><div class="mute">خطة قصيرة بتتجدد كل يوم على مستواك. افتح التمرين وبيتعلم ✅ لوحده.</div>
+ ${planItems.map(it=>`<div style="margin-top:6px"><button class="b" data-pj="${it[0]}" style="width:100%;text-align:right">${plan.done[it[0]]?'✅':'⬜'} <b>${it[1]}:</b> ${esc(it[2])}</button></div>`).join('')}</div>
  <div class="grid">${cards.map((c,k)=>`<button class="sc ${c[1]} ${c[0]?'':'soon'}" data-go="${c[0]}" style="animation-delay:${k*40}ms"><div class="ic">${ICON[c[0]]||'✨'}</div><b>${c[2]}</b><span>${c[3]}</span></button>`).join('')}</div>
  <div class="card"><b>هدفك</b><div class="row">${[['school','المدرسة والدراسة'],['work','الشغل'],['ielts','آيلتس'],['travel','السفر'],['talk','المحادثة اليومية']].map(g=>`<button class="b ${prof.goal==g[0]?'p':''}" data-g="${g[0]}">${g[1]}</button>`).join('')}</div>
  <b>أكتر حاجة صعبة عليك</b><div class="row">${[['pron','النطق'],['listen','الاستماع'],['vocab','المفردات'],['gram','القواعد'],['conf','الثقة في الكلام']].map(g=>`<button class="b ${prof.weak==g[0]?'p':''}" data-w="${g[0]}">${g[1]}</button>`).join('')}</div>
@@ -1209,6 +1215,8 @@ function home(){const prof=P.prof||{},d=P.test;
  <div class="card"><b>الإعدادات</b><div class="row"><label>سرعة الصوت: <select id="spd">${[['0.7','بطيء'],['0.9','عادي'],['1.05','سريع']].map(s=>`<option value="${s[0]}" ${(P.spd||'0.9')==s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></label>
  <button class="b" id="rst">مسح تقدمي</button></div></div>`;
  $('#tst').onclick=()=>ptest();
+ document.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{const k=b.dataset.pj;plan.done[k]=1;save();
+  if(k==='sh'){si=pSh;goTab('sh')}else if(k==='rd'){ri=pRd;goTab('rd')}else if(k==='wd'){wLv='all';wU=pUn;wM='learn';goTab('wd');unit()}else if(k==='ls'){goTab('ls');lsOne(pLs)}});
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!b.dataset.go)return;tab=b.dataset.go;sync();show()});
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{P.prof=Object.assign(P.prof||{},{goal:b.dataset.g});save();home()});
  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{P.prof=Object.assign(P.prof||{},{weak:b.dataset.w});save();home()});
