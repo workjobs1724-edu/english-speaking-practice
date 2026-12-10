@@ -1321,6 +1321,39 @@ task:"اكتب خطاب نقاش (١٢٠ كلمة) لصالح أو ضد قضية
 fix:[["The trials shows better results.",["The trials shows better results.","The trials show better results.","The trials showing better results."],1],["It is time we make a change.",["It is time we make a change.","It is time we made a change.","It is time we making a change."],1]]}
 );
 
+WR.push(
+{lv:"A1",t:"My weekend",ta:"الويكند بتاعي",goal:"تكتب 5 جمل بسيطة عن ويكندك.",
+ex:"On Friday, I visit my grandmother. We eat lunch together. On Saturday, I play football with my friends. In the evening, I watch a film with my family. I like my weekends very much.",
+ph:["On Friday, I ...","We eat / go ...","On Saturday, I ...","In the evening, I ...","I like my weekends because ..."],
+tpl:"On Friday, I ____. We ____. On Saturday, I ____. In the evening, I ____. I like my weekends because ____.",
+task:"اكتب 5 جمل عن ويكندك.",min:20,must:["friday","saturday","like"],
+fix:[["On Friday, I visits my grandmother.",["On Friday, I visits my grandmother.","On Friday, I visit my grandmother.","On Friday, I visiting my grandmother."],1],["I watchs a film.",["I watchs a film.","I watch a film.","I watching a film."],1]]},
+{lv:"A2",t:"A note to a neighbour",ta:"رسالة لجارك",goal:"تكتب رسالة قصيرة مهذبة لجارك.",
+ex:"Dear Mr Samy,\nI am having a small birthday party on Friday evening. There may be some noise from eight to ten. I am very sorry for any trouble. You are welcome to join us!\nBest wishes,\nLaila",
+ph:["Dear ...,","I am writing about ...","There may be ...","I am sorry for ...","Best wishes,"],
+tpl:"Dear ____,\nI am writing about ____. There may be ____. I am sorry for ____. Best wishes,\n____",
+task:"اكتب رسالة لجارك عن موقف بسيط (ضيوف، صيانة، شكر).",min:35,must:["dear","sorry","best"],
+fix:[["I am write about the noise.",["I am write about the noise.","I am writing about the noise.","I writing about the noise."],1],["There is maybe some noise.",["There is maybe some noise.","There may be some noise.","There may is some noise."],1]]},
+{lv:"B1",t:"A description of a tradition",ta:"وصف تقليد",goal:"توصف تقليد أو عادة في بلدك.",
+ex:"In Egypt, families gather for iftar during Ramadan. Streets are decorated with colourful lanterns called fawanees. People share food with neighbours and give to the poor. After the meal, families drink tea and watch TV series together. For me, the best part is the feeling that the whole city eats at the same moment.",
+ph:["In ..., people ...","Streets / Houses are ...","People share / give ...","After that, ...","For me, the best part is ..."],
+tpl:"In ____, people gather for ____. Streets are decorated with ____. People share ____. After that, ____. For me, the best part is ____.",
+task:"اكتب فقرة (٦٠ كلمة) عن تقليد في بلدك.",min:55,must:["people","share","best part"],
+fix:[["Families gathers for iftar.",["Families gathers for iftar.","Families gather for iftar.","Families gathering for iftar."],1],["People shares food.",["People shares food.","People share food.","People sharing food."],1]]},
+{lv:"B2",t:"An essay: should students wear uniforms?",ta:"مقال: هل الزي المدرسي ضروري؟",goal:"تكتب مقال رأي متوازن عن الزي المدرسي.",
+ex:"School uniforms divide opinion. Supporters argue that uniforms make all students equal, whatever their family's income, and remove morning stress about what to wear. Opponents reply that clothes are a form of self-expression, and that uniforms are often expensive and uncomfortable. Both sides have a point. In my view, a simple and comfortable uniform, with some freedom in colours and shoes, is a fair compromise.",
+ph:["Supporters argue that ...","Opponents reply that ...","Both sides have a point.","In my view, ...","A fair compromise is ..."],
+tpl:"School uniforms divide opinion. Supporters argue that ____. Opponents reply that ____. Both sides have a point. In my view, ____.",
+task:"اكتب مقال (٨٠ كلمة) عن الزي المدرسي.",min:75,must:["supporters","opponents","in my view"],
+fix:[["Uniforms makes students equal.",["Uniforms makes students equal.","Uniforms make students equal.","Uniforms making students equal."],1],["I am agree with this idea.",["I am agree with this idea.","I agree with this idea.","I agreeing with this idea."],1]]},
+{lv:"C1",t:"A commencement speech",ta:"خطاب تخرّج",goal:"تكتب خطاب تخرّج ملهم ومتوازن.",
+ex:"Good evening, graduates, families and teachers. Today we celebrate not only what you have achieved, but what you have survived: exams, doubt and the occasional all-nighter. You are told that today is an ending. It is not. It is a beginning disguised as one. I will not tell you to follow your passion blindly; I will tell you to build skills that serve others, and to stay curious long after this hall empties. Go out and be useful, be kind, and be brave enough to change your mind.",
+ph:["Today we celebrate not only ..., but ...","You are told that today is ...; it is ...","I will not tell you to ...; I will tell you to ...","Stay ... long after ...","Go out and be ..."],
+tpl:"Good evening, graduates. Today we celebrate not only ____, but ____. You are told that today is an ending. It is a beginning. I will not tell you to ____; I will tell you to ____. Go out and be ____, be ____, and be ____.",
+task:"اكتب خطاب تخرّج (١٢٠ كلمة).",min:110,must:["celebrate","beginning","i will tell you"],
+fix:[["Today we celebrates your success.",["Today we celebrates your success.","Today we celebrate your success.","Today we celebrating your success."],1],["Be brave to change your mind is important.",["Be brave to change your mind is important.","Being brave enough to change your mind is important.","Being bravely enough to change your mind is important."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
