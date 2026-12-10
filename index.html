@@ -2052,7 +2052,7 @@ feelings:["المشاعر",[["happy","😊","مبسوط"],["sad","😢","زعل�
 insects:["الحشرات",[["ant","🐜","نملة"],["bee","🐝","نحلة"],["butterfly","","فراشة"],["spider","🕷️","عنكبوت"],["ladybug","🐞","دعسوقة"],["snail","🐌","حلزون"]]],
 sea:["البحر",[["fish","🐟","سمكة"],["whale","🐳","حوت"],["dolphin","🐬","دولفين"],["octopus","🐙","أخطبوط"],["turtle","🐢","سلحفاة"],["boat","⛵","مركب"]]]
 };KX.garden=["الجنينة",[["rose","🌹","وردة"],["tulip","🌷","تيولب"],["sunflower","🌻","دوار الشمس"],["seedling","🌱","شتلة"],["pine tree","🌲","شجرة صنوبر"],["cactus","🌵","صبار"],["mushroom","🍄","فطر"],["snail","🐌","حلزون"],["caterpillar","🐛","دودة"],["leaf","🍁","ورقة شجر"],["clover","🍀","برسيم"],["wheat","🌾","سنبلة"]]];
-KX.fair=["الملاهي والألعاب",[["balloon","🎈","بالون"],["gift","🎁","هدية"],["ribbon","🎀","فيونكة"],["fireworks","🎆","ألعاب نارية"],["carousel","🎠","حصان الدوامة"],["ferris wheel","🎡","عجلة فيريس"],["roller coaster","🎢","قطار الملاهي"],["circus","🎪","سيرك"],["football","⚽","كورة"],["target","🎯","هدف"],["dice","🎲","نرد"],["tennis","🎾","تنس"]]];
+KX.fair=["الملاهي والألعاب",[["balloon","🎈","بالون"],["gift","🎁","هدية"],["birthday","🎂","عيد ميلاد"],["fireworks","🎆","ألعاب نارية"],["carousel","🎠","حصان الدوامة"],["ferris wheel","🎡","عجلة فيريس"],["roller coaster","🎢","قطار الملاهي"],["circus","🎪","سيرك"],["football","⚽","كورة"],["target","🎯","هدف"],["dice","🎲","نرد"],["tennis","🎾","تنس"]]];
 
 KX.farm=["المزرعة",[["cow","🐮","بقرة"],["horse","🐴","حصان"],["sheep","🐑","خروف"],["goat","🐐","ماعزة"],["pig","🐷","خنزير"],["chicken","🐔","فرخة"],["rooster","🐓","ديك"],["duck","🐤","بطة"],["rabbit","🐰","أرنب"],["donkey","","حمار"],["tractor","🚜","جرار"],["corn","🌽","ذرة"]]];
 KX.space=["الفضاء",[["star","⭐","نجمة"],["moon","🌙","قمر"],["sun","☀️","شمس"],["earth","🌍","الأرض"],["rocket","🚀","صاروخ"],["astronaut","","رائد فضاء"],["alien","👽","كائن فضائي"],["satellite","📡","ستالايت"],["comet","☄️","مذنّب"],["telescope","🔭","تلسكوب"]]];
@@ -2071,6 +2071,8 @@ KX.computer=["الكمبيوتر",[["computer","💻","كمبيوتر"],["mouse"
 KX.camping=["التخييم",[["tent","⛺","خيمة"],["fire","🔥","نار"],["backpack","🎒","شنطة ضهر"],["flashlight","🔦","كشاف"],["mountain","⛰️","جبل"],["forest","🌲","غابة"],["lake","","بحيرة"],["map","","خريطة"],["sleeping bag","","كيس نوم"],["river","","نهر"]]];
 KX.market=["السوق",[["money","💰","فلوس"],["cash","💵","كاش"],["bag","👜","شنطة"],["shop","🏪","محل"],["basket","","سلة"],["price","","سعر"],["seller","","بائع"],["change","","الباقي"],["coin","","عملة معدنية"],["customer","","زبون"]]];
 
+KX.birthday=["عيد الميلاد",[["wish","","أمنية"],["decoration","🎊","زينة"],["year","📅","سنة"],["party","🎉","حفلة"],["candle","","شمعة"],["greeting","","تهنئة"],["photo","📷","صورة"],["clap","👏","يصقف"],["guest","👥","ضيف"],["card","💌","كارت"]]];
+KX.town=["في المدينة",[["church","⛪","كنيسة"],["bank","🏦","بنك"],["post office","🏤","مكتب بريد"],["hotel","🏨","فندق"],["bridge","🌉","كوبري"],["factory","🏭","مصنع"],["station","🚉","محطة"],["castle","🏰","قلعة"],["fountain","⛲","نافورة"],["street","","شارع"]]];
 function kids(){
  if(kdM=='menu'){const s=kst();
   $('#view').innerHTML=`<div class="hero" style="background:linear-gradient(135deg,#ff8a3d,#f5576c)"><b style="font-size:1.3rem">قسم الأطفال</b><div>اسمع، كرر، والعب واجمع النجوم <span class="stars">⭐ ${s.stars}</span></div></div>
@@ -2858,7 +2860,9 @@ KCH.push(["I can paint","I can paint a star, red and blue and gold. I can paint 
 KCH.push(["Sweet, sweet","Candy is sweet and honey is too. Cake on my birthday, just for you. A cookie with milk, what a treat! But brush your teeth after you eat!"],
 ["Click, click","Click, click goes the mouse. Tap, tap on the keys. I type my name and paint a star, on my computer screen. Click, click, print it out, and show it to the queen!"]);
 KCH.push(["Camping night","One, two, three, we build a tent. Four, five, six, the fire is lit. Take your backpack, take your light, walk with me in the forest at night. Look at the mountain, look at the lake, sleep in the bag till the morning wakes!"],
-["At the market","Money, money in my bag, I go to the market with a smile. Basket, basket, one, two, three, the seller says, what do you need? I pay the price, I get my change, thank you, thank you, see you again!"]);
+["At the market","Money, money in my bag, I go to the market with a smile. Basket, basket, one, two, three, the seller says, what do you need? I pay the price, I get my change, thank you, thank you, see you again!"],
+["Happy day","Candles, candles, one, two, three, make a wish and blow with me! Year, photo, greeting, fun, clap your hands for everyone. Guests are here, the party starts, happy birthday from our hearts!"],
+["Around the town","Walk with me around the town, up the street and down. Church and bank and hotel too, bridge and station, I see you! Look at the fountain, look at the castle, one more street and we are home!"]);
 
 const FR=[
 ["✈️","في المطار والسفر",[["Where is the check-in desk?","فين كاونتر تسجيل الوصول؟"],["I have one suitcase to check in.","معايا شنطة واحدة للشحن."],["Which gate is my flight?","رحلتي على أنهي بوابة؟"],["Is the flight on time?","الرحلة في معادها؟"],["Could I have a window seat, please?","ممكن مقعد جنب الشباك لو سمحت؟"],["I missed my connecting flight.","فاتتني رحلة الربط."],["Where can I collect my luggage?","أستلم شنطتي منين؟"],["I have nothing to declare.","معنديش حاجة أصرّح بيها."],["How long will the delay be?","التأخير هيبقى قد إيه؟"],["Can you tell me how to get to the city centre?","ممكن تقولي أروح وسط البلد إزاي؟"]]],
