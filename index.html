@@ -1158,6 +1158,38 @@ tpl:"Both ____ and ____ offer distinct advantages. Whereas ____ provides ____, _
 task:"اكتب مقالة تقارن بين حاجتين (مثال: السكن في المدينة والريف، الدراسة أونلاين وحضوري).",min:100,must:["whereas","ultimately","the choice depends on"],
 fix:[["Whereas the city provides careers, the countryside offer silence.",["Whereas the city provides careers, the countryside offer silence.","Whereas the city provides careers, the countryside offers silence.","Whereas the city provide careers, the countryside offers silence."],1],["The choice depends in what people value.",["The choice depends in what people value.","The choice depends on what people value.","The choice depends at what people value."],1]]}
 );
+WR.push(
+{lv:"A1",t:"My hobby",ta:"هوايتي",goal:"تكتب 5 جمل بسيطة عن هوايتك.",
+ex:"My hobby is drawing. I draw every evening. I like to draw animals and trees. My friends like my pictures. Drawing makes me happy.",
+ph:["My hobby is ...","I ... every ...","I like to draw ...","My friends like ...","... makes me happy."],
+tpl:"My hobby is ____. I ____ every ____. I like to draw ____. My friends like ____. ____ makes me happy.",
+task:"اكتب 5 جمل عن هوايتك.",min:20,must:["my hobby","i like","every"],
+fix:[["My hobby are drawing.",["My hobby are drawing.","My hobby is drawing.","My hobby am drawing."],1],["I draws every evening.",["I draws every evening.","I draw every evening.","I drawing every evening."],1]]},
+{lv:"A2",t:"An apology email",ta:"إيميل اعتذار",goal:"تكتب إيميل قصير تعتذر فيه وتوضح السبب.",
+ex:"Dear Sara,\nI am sorry I missed your party on Saturday. I was sick and stayed in bed all day. I hope you had a great time. Can we meet this week? I will bring your gift.\nBest wishes,\nMona",
+ph:["I am sorry I missed ...","I was ...","I hope you ...","Can we meet ...?","Best wishes,"],
+tpl:"Dear ____,\nI am sorry I missed ____. I was ____. I hope you ____. Can we meet ____?\nBest wishes,",
+task:"اكتب إيميل اعتذار لصديق عن حاجة فاتتك، واشرح السبب واقترح ميعاد جديد.",min:35,must:["i am sorry","i was","can we"],
+fix:[["I am sorry for miss your party.",["I am sorry for miss your party.","I am sorry I missed your party.","I am sorry missing your party."],1],["I were sick.",["I were sick.","I was sick.","I am sick yesterday."],1]]},
+{lv:"B1",t:"A film review",ta:"تقييم فيلم",goal:"تقيّم فيلم: القصة والتمثيل والنهاية، مع توصية.",
+ex:"I recently watched a comedy called The Big Trip. The story is about two friends who travel across the country by bike. The acting is excellent, and the jokes are genuinely funny. The ending is a little predictable, but it leaves you smiling. I would recommend this film to anyone who wants a light, enjoyable evening.",
+ph:["I recently watched ...","The story is about ...","The acting is ...","The ending is ...","I would recommend this film to ..."],
+tpl:"I recently watched a ____ called ____. The story is about ____. The acting is ____. The ending is ____. I would recommend this film to ____.",
+task:"اكتب تقييم قصير لفيلم شفته: القصة والتمثيل والنهاية وتوصية.",min:60,must:["i recently watched","the story is about","i would recommend"],
+fix:[["The film is about two friends which travel by bike.",["The film is about two friends which travel by bike.","The film is about two friends who travel by bike.","The film is about two friends whose travel by bike."],1],["I am recommend this film.",["I am recommend this film.","I would recommend this film.","I recommending this film."],1]]},
+{lv:"B2",t:"An article for a school magazine",ta:"مقال لمجلة المدرسة",goal:"تكتب مقال قصير: عنوان جذاب، مقدمة، نقطتين، وخاتمة.",
+ex:"Why We Should Read More\nIn a world of short videos, reading a book can feel old-fashioned. However, books offer something screens cannot: depth. First, reading builds vocabulary and focus, which helps in every subject. Second, stories let us live other lives and understand other people. In conclusion, even fifteen minutes of reading a day can change the way we think. So pick up a book today.",
+ph:["In a world of ..., ...","First, ...","Second, ...","In conclusion, ...","So ... today."],
+tpl:"____\nIn a world of ____, ____. First, ____. Second, ____. In conclusion, ____. So ____.",
+task:"اكتب مقال لمجلة المدرسة عن عادة كويسة (قراءة، رياضة، تنظيم الوقت): عنوان، مقدمة، نقطتين، خاتمة.",min:70,must:["first","second","in conclusion"],
+fix:[["Reading books are good for students.",["Reading books are good for students.","Reading books is good for students.","Reading books have good for students."],1],["In conclusion, reading change the way we think.",["In conclusion, reading change the way we think.","In conclusion, reading changes the way we think.","In conclusion, reading changed the way we think every day."],1]]},
+{lv:"C1",t:"An opinion column",ta:"عمود رأي",goal:"تكتب عمود رأي: موقف واضح، حجج، اعتراف بالرأي الآخر ورد عليه.",
+ex:"Remote work is often framed as a perk, but it is fast becoming a test of trust. Critics argue that offices guarantee productivity; yet the evidence increasingly suggests that output matters more than presence. Admittedly, junior staff benefit from face-to-face mentoring, and some roles simply cannot be done from a kitchen table. Nevertheless, forcing everyone back to the desk confuses visibility with value. Companies that measure results rather than hours will attract the best talent; those that do not will lose it.",
+ph:["... is often framed as ...","Critics argue that ...","Admittedly, ...","Nevertheless, ...","... rather than ..."],
+tpl:"____ is often framed as ____. Critics argue that ____. Admittedly, ____. Nevertheless, ____. ____ rather than ____.",
+task:"اكتب عمود رأي عن قضية معاصرة: موقف واضح، حجج، اعتراف بالرأي الآخر والرد عليه.",min:90,must:["critics argue","admittedly","nevertheless"],
+fix:[["The evidence suggest that output matters more.",["The evidence suggest that output matters more.","The evidence suggests that output matters more.","The evidence suggesting that output matters more."],1],["Forcing everyone back confuse visibility with value.",["Forcing everyone back confuse visibility with value.","Forcing everyone back confuses visibility with value.","Forcing everyone back confusing visibility with value."],1]]}
+);
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🥚","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🧃","عصير"],["K","kite","🪁","طيارة ورق"],["L","lion","🦁","أسد"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🦊","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🦓","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
