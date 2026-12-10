@@ -1119,6 +1119,38 @@ tpl:"To what extent ____? Arguably, ____. This suggests that ____. However, it w
 task:"اكتب تحليل تأملي لسؤال عميق (اختر سؤال يبدأ بـ To what extent).",min:100,must:["to what extent","arguably","this suggests that"],
 fix:[["To what extend does technology shape identity?",["To what extend does technology shape identity?","To what extent does technology shape identity?","To which extend does technology shape identity?"],1],["Arguably, the evidence are inconclusive.",["Arguably, the evidence are inconclusive.","Arguably, the evidences are inconclusive.","Arguably, the evidence is inconclusive."],2]]}
 );
+WR.push(
+{lv:"A1",t:"My school",ta:"مدرستي",goal:"تكتب 5 جمل بسيطة عن مدرستك.",
+ex:"My school is big and clean. It has twenty classrooms. My classroom is on the second floor. I like my teachers. We play football in the playground.",
+ph:["My school is ...","It has ...","My classroom is ...","I like ...","We ... in the playground."],
+tpl:"My school is ____. It has ____. My classroom is ____. I like ____. We ____ in the playground.",
+task:"اكتب 5 جمل عن مدرستك.",min:20,must:["my school","it has","i like"],
+fix:[["My school have twenty classrooms.",["My school have twenty classrooms.","My school has twenty classrooms.","My school having twenty classrooms."],1],["I likes my teachers.",["I likes my teachers.","I like my teachers.","I liking my teachers."],1]]},
+{lv:"A2",t:"A birthday invitation",ta:"دعوة عيد ميلاد",goal:"تكتب دعوة قصيرة ولطيفة لعيد ميلاد.",
+ex:"Dear Ali,\nI am having a birthday party on Friday at seven o'clock at my house. There will be food, cake and games. Can you come? Please tell me before Wednesday.\nBest wishes,\nOmar",
+ph:["I am having a ... party on ...","There will be ...","Can you come?","Please tell me before ...","Best wishes,"],
+tpl:"Dear ____,\nI am having a birthday party on ____ at ____ at ____. There will be ____. Can you come? Please tell me before ____.\nBest wishes,",
+task:"اكتب دعوة عيد ميلاد لصديق، فيها اليوم والساعة والمكان.",min:35,must:["i am having","there will be","can you come"],
+fix:[["I am have a party on Friday.",["I am have a party on Friday.","I am having a party on Friday.","I having a party on Friday."],1],["Can you comes?",["Can you comes?","Can you come?","Can you coming?"],1]]},
+{lv:"B1",t:"A restaurant review",ta:"تقييم مطعم",goal:"تقيّم مطعم: الأكل والخدمة والأسعار، مع توصية.",
+ex:"Last week, I tried a new restaurant near the Nile called Fishawi. The food was fresh and full of flavour, especially the grilled fish. The service was friendly, although a little slow at busy times. Prices were fair for the quality. I would definitely recommend it for a family dinner, but it is better to book a table first.",
+ph:["Last week, I tried ...","The food was ...","The service was ...","Prices were ...","I would recommend it because ..."],
+tpl:"Last week, I tried a restaurant called ____. The food was ____. The service was ____, although ____. Prices were ____. I would recommend it because ____.",
+task:"اكتب تقييم لمطعم جربته (أو تتخيله): الأكل والخدمة والأسعار والتوصية.",min:60,must:["the food was","the service was","i would recommend"],
+fix:[["The food were fresh and tasty.",["The food were fresh and tasty.","The food was fresh and tasty.","The food is being fresh and tasty."],1],["I recommend this restaurant strongly to visit.",["I recommend this restaurant strongly to visit.","I strongly recommend visiting this restaurant.","I strongly recommend this restaurant to visiting."],1]]},
+{lv:"B2",t:"A letter to the editor",ta:"خطاب لمحرر الجرنال",goal:"تعبّر عن رأيك في قضية عامة بأسلوب رسمي مقنع.",
+ex:"Dear Editor,\nI am writing in response to your article about the rise of fast food in our cities. While I agree that busy lifestyles have made quick meals more popular, I believe the article underestimates the role of advertising. Companies spend millions convincing children that fast food is fun and modern. In my opinion, schools should teach cooking skills, and advertisements aimed at young children should be restricted.\nYours faithfully,\nMona Adel",
+ph:["I am writing in response to ...","While I agree that ..., I believe ...","The article underestimates ...","In my opinion, ... should ...","Yours faithfully,"],
+tpl:"Dear Editor,\nI am writing in response to ____. While I agree that ____, I believe ____. In my opinion, ____ should ____.\nYours faithfully,",
+task:"اكتب خطاب لمحرر جرنال عن قضية عامة تهتم بيها (مثال: الزحمة، الشوارع، التعليم).",min:80,must:["i am writing in response","while i agree","in my opinion"],
+fix:[["I am writing in response of your article.",["I am writing in response of your article.","I am writing in response to your article.","I am writing in response on your article."],1],["Schools should teaches cooking skills.",["Schools should teaches cooking skills.","Schools should teach cooking skills.","Schools should teaching cooking skills."],1]]},
+{lv:"C1",t:"A comparative essay",ta:"مقالة مقارنة",goal:"تقارن بين وجهتين بعمق وتوازن وتخلص لنتيجة واضحة.",
+ex:"Both city life and country life offer distinct advantages, yet they differ fundamentally in pace and opportunity. Whereas the city provides careers, culture and convenience, the countryside offers space, silence and a stronger sense of community. The city rewards ambition; the countryside rewards contentment. However, the gap between the two is narrowing as remote work spreads. Ultimately, the choice depends less on objective advantages than on the kind of life a person values most.",
+ph:["Both ... and ... offer ...","Whereas ... provides ..., ... offers ...","The gap between the two is ...","Ultimately, the choice depends on ..."],
+tpl:"Both ____ and ____ offer distinct advantages. Whereas ____ provides ____, ____ offers ____. However, the gap between the two is ____. Ultimately, the choice depends on ____.",
+task:"اكتب مقالة تقارن بين حاجتين (مثال: السكن في المدينة والريف، الدراسة أونلاين وحضوري).",min:100,must:["whereas","ultimately","the choice depends on"],
+fix:[["Whereas the city provides careers, the countryside offer silence.",["Whereas the city provides careers, the countryside offer silence.","Whereas the city provides careers, the countryside offers silence.","Whereas the city provide careers, the countryside offers silence."],1],["The choice depends in what people value.",["The choice depends in what people value.","The choice depends on what people value.","The choice depends at what people value."],1]]}
+);
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🥚","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🧃","عصير"],["K","kite","🪁","طيارة ورق"],["L","lion","🦁","أسد"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🦊","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🦓","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
