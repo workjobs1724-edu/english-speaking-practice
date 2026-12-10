@@ -1388,6 +1388,40 @@ task:"اكتب مقال سفر أدبي (١٢٠ كلمة).",min:110,must:["trave
 fix:[["Travel are not about distance.",["Travel are not about distance.","Travel is not about distance.","Travel being not about distance."],1],["The train had leave before dawn.",["The train had leave before dawn.","The train had left before dawn.","The train has leave before dawn."],1]]}
 );
 
+
+WR.push(
+{lv:"A1",t:"A birthday card message",ta:"كارت معايدة",goal:"تكتب رسالة معايدة قصيرة في كارت عيد ميلاد.",
+ex:"Dear Hoda,\nHappy birthday! I hope you have a wonderful day. You are a very kind friend. This year, I wish you health and happiness. See you at the party!\nLove,\nMariam",
+ph:["Dear ...,","Happy birthday!","I hope you have a ... day.","I wish you ...","See you ..."],
+tpl:"Dear ____,\nHappy birthday! I hope you have a ____ day. You are a very ____ friend. I wish you ____. See you ____!\nLove,\n____",
+task:"اكتب كارت معايدة لصديق.",min:20,must:["dear","birthday","wish"],
+fix:[["Happy birthday for you!",["Happy birthday for you!","Happy birthday to you!","Happy birthday on you!"],1],["I wishes you health.",["I wishes you health.","I wish you health.","I wishing you health."],1]]},
+{lv:"A2",t:"A congratulation message",ta:"رسالة تهنئة",goal:"تكتب رسالة تهنئة لحد نجح في حاجة.",
+ex:"Hi Ahmed,\nCongratulations on your new job! I am really happy for you. You worked so hard, and you deserve it. When do you start? Let us celebrate this weekend. I am proud of you!\nBest,\nOmar",
+ph:["Congratulations on ...!","I am really happy for you.","You deserve it.","Let us celebrate ...","I am proud of you."],
+tpl:"Hi ____,\nCongratulations on ____! I am really happy for you. You worked so hard, and you deserve it. Let us celebrate ____. I am proud of you!\nBest,\n____",
+task:"اكتب رسالة تهنئة لحد (شغل جديد، نجاح، تخرج).",min:30,must:["congratulations","happy","deserve"],
+fix:[["Congratulations for your new job!",["Congratulations for your new job!","Congratulations on your new job!","Congratulations in your new job!"],1],["I am happy to you.",["I am happy to you.","I am happy for you.","I am happy from you."],1]]},
+{lv:"B1",t:"A blog post about a habit you changed",ta:"بوست عن عادة غيّرتها",goal:"تكتب بوست قصير عن عادة غيّرتها في حياتك.",
+ex:"Six months ago, I decided to stop drinking fizzy drinks. The first two weeks were terrible. I missed the sugar, and I was nervous and tired. Then something changed. I started sleeping better, and I had more energy in the morning. Now I drink water or tea, and honestly, I do not miss the old habit at all. My advice to anyone who wants to change: do not try to be perfect, just try to be a little better every week.",
+ph:["Six months ago, I decided to ...","The first ... were ...","Then something changed.","Now I ..., and honestly, ...","My advice: do not try to be perfect, just ..."],
+tpl:"Six months ago, I decided to ____. The first ____ were ____. Then something changed. I started ____. Now I ____. My advice: do not try to be perfect, just ____.",
+task:"اكتب بوست (٦٠ كلمة) عن عادة غيّرتها.",min:55,must:["decided","changed","advice"],
+fix:[["I decided stopping fizzy drinks.",["I decided stopping fizzy drinks.","I decided to stop fizzy drinks.","I decided stop fizzy drinks."],1],["I am not missing the old habit.",["I am not missing the old habit.","I do not miss the old habit.","I does not miss the old habit."],1]]},
+{lv:"B2",t:"An essay: should city centres ban cars?",ta:"مقال: هل نمنع العربيات من وسط البلد؟",goal:"تكتب مقال متوازن عن منع العربيات في وسط المدينة.",
+ex:"Several European cities have banned cars from their centres, and the idea is spreading. Supporters point to cleaner air, safer streets and quieter neighbourhoods. In Oslo, for example, pedestrian zones brought cafés and shops back to life. Opponents worry about shopkeepers who depend on car traffic, older people who cannot walk far, and public transport that is not ready to absorb millions of drivers. Both concerns are legitimate. A sensible path is gradual: close a few streets first, invest in buses and metro lines, and measure the results before going further. Cities that move step by step tend to keep their changes; those that rush often reverse them.",
+ph:["Supporters point to ...","Opponents worry about ...","Both concerns are legitimate.","A sensible path is gradual: ...","Cities that ... tend to ..."],
+tpl:"Several cities have banned cars from their centres. Supporters point to ____. Opponents worry about ____. Both concerns are legitimate. A sensible path is gradual: ____. Cities that move step by step tend to ____.",
+task:"اكتب مقال (٨٠ كلمة) عن منع العربيات في وسط المدينة.",min:75,must:["supporters","opponents","gradual"],
+fix:[["Supporters points to cleaner air.",["Supporters points to cleaner air.","Supporters point to cleaner air.","Supporters pointing to cleaner air."],1],["The government should invests in buses.",["The government should invests in buses.","The government should invest in buses.","The government should investing in buses."],1]]},
+{lv:"C1",t:"An artist's statement",ta:"بيان فنان عن شغله",goal:"تكتب بيان فني قصير يشرح رؤية عمل إبداعي.",
+ex:"My work begins where language ends. I paint crowded Cairo balconies not because they are beautiful, though they are, but because they are honest: laundry, satellite dishes and one stubborn jasmine plant, all sharing the same metre of sky. I am not interested in nostalgia; the city I paint is alive and arguing with itself. Each canvas asks the same question: what do we owe the places that raised us? I do not offer answers. I offer evidence, colour by colour, that ordinary corners deserve the same attention we reserve for monuments.",
+ph:["My work begins where ...","I paint / write not because ..., but because ...","I am not interested in ...","Each ... asks the same question: ...","I do not offer answers. I offer ..."],
+tpl:"My work begins where ____. I paint not because ____, but because ____. I am not interested in ____. Each canvas asks the same question: ____? I do not offer answers. I offer ____.",
+task:"اكتب بيان فنان (١٠٠ كلمة) عن عمل إبداعي من خيالك.",min:90,must:["work","because","question"],
+fix:[["My work begin where language ends.",["My work begin where language ends.","My work begins where language ends.","My work beginning where language ends."],1],["I am interesting in the city.",["I am interesting in the city.","I am interested in the city.","I am interests in the city."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
