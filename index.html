@@ -1354,6 +1354,40 @@ task:"اكتب خطاب تخرّج (١٢٠ كلمة).",min:110,must:["celebrate"
 fix:[["Today we celebrates your success.",["Today we celebrates your success.","Today we celebrate your success.","Today we celebrating your success."],1],["Be brave to change your mind is important.",["Be brave to change your mind is important.","Being brave enough to change your mind is important.","Being bravely enough to change your mind is important."],1]]}
 );
 
+
+WR.push(
+{lv:"A1",t:"My favourite clothes",ta:"هدومي المفضلة",goal:"تكتب 5 جمل بسيطة عن هدومك المفضلة.",
+ex:"I have a blue jacket. It is warm and comfortable. I wear it in winter. My favourite shoes are white. I like my clothes because they are simple.",
+ph:["I have a ... jacket / shirt.","It is ... and ...","I wear it in / when ...","My favourite ... are ...","I like my clothes because ..."],
+tpl:"I have a ____ jacket. It is ____ and ____. I wear it in ____. My favourite shoes are ____. I like my clothes because ____.",
+task:"اكتب 5 جمل عن هدومك المفضلة.",min:20,must:["have","wear","like"],
+fix:[["I has a blue jacket.",["I has a blue jacket.","I have a blue jacket.","I haves a blue jacket."],1],["It are warm.",["It are warm.","It is warm.","It be warm."],1]]},
+{lv:"A2",t:"A message changing plans",ta:"رسالة تغيير ميعاد",goal:"تكتب رسالة مهذبة تغيّر فيها ميعاد مع صديق.",
+ex:"Hi Omar,\nI am really sorry, but I cannot meet on Thursday. I have to work late. Can we meet on Friday at six instead? The same café is fine for me. I hope that is OK. See you soon!\nKarim",
+ph:["I am really sorry, but ...","I cannot ... because ...","Can we ... instead?","... is fine for me.","I hope that is OK."],
+tpl:"Hi ____,\nI am really sorry, but I cannot ____. I have to ____. Can we ____ instead? ____ is fine for me. I hope that is OK.\n____",
+task:"اكتب رسالة لصديقك تغيّر فيها ميعادكما.",min:35,must:["sorry","cannot","instead"],
+fix:[["I can not to meet on Thursday.",["I can not to meet on Thursday.","I cannot meet on Thursday.","I cannot meeting on Thursday."],1],["Can we meeting on Friday?",["Can we meeting on Friday?","Can we meet on Friday?","Can we met on Friday?"],1]]},
+{lv:"B1",t:"A forum post asking for advice",ta:"بوست في منتدى تطلب نصيحة",goal:"تكتب بوست قصير في منتدى تشرح فيه مشكلة وتطلب نصيحة.",
+ex:"Hi everyone,\nI have just moved to a new city for work, and I do not know anyone here. I work from home, so I do not meet people during the day. I have tried a gym, but everyone seems busy. Has anyone been in the same situation? What worked for you? Any ideas for meeting people and making friends would really help. Thanks in advance!",
+ph:["I have just moved / started ...","I do not know anyone ...","I have tried ..., but ...","Has anyone been in the same situation?","Any ideas would really help."],
+tpl:"Hi everyone,\nI have just ____, and I do not ____. I have tried ____, but ____. Has anyone been in the same situation? What worked for you? Any ideas would really help. Thanks!",
+task:"اكتب بوست (٦٠ كلمة) تطلب فيه نصيحة عن مشكلة.",min:55,must:["advice","tried","anyone"],
+fix:[["I has just moved to a new city.",["I has just moved to a new city.","I have just moved to a new city.","I have just move to a new city."],1],["What work for you?",["What work for you?","What works for you?","What working for you?"],1]]},
+{lv:"B2",t:"An essay: working from home",ta:"مقال: الشغل من البيت",goal:"تكتب مقال متوازن عن الشغل من البيت.",
+ex:"Working from home has moved from a rare benefit to an everyday reality for millions. Its advantages are clear: no commuting, flexible hours and a quieter environment for focused work. Yet the disadvantages are equally real. Many people feel isolated, and the line between work and rest disappears when the office is the kitchen table. Companies also worry about teamwork and training for new staff. The most sensible answer may be a hybrid model: some days at home for deep work, and some in the office for meetings and connection. Like most changes, this one works best when it is planned, not improvised.",
+ph:["Its advantages are clear: ...","Yet the disadvantages are equally real.","The line between ... and ... disappears.","The most sensible answer may be ...","This works best when it is ..."],
+tpl:"Working from home has advantages and disadvantages. Its advantages are clear: ____. Yet the disadvantages are equally real: ____. The most sensible answer may be ____. Like most changes, this one works best when it is ____.",
+task:"اكتب مقال (٨٠ كلمة) عن الشغل من البيت.",min:75,must:["advantages","disadvantages","hybrid"],
+fix:[["Working from home have many advantages.",["Working from home have many advantages.","Working from home has many advantages.","Working from home having many advantages."],1],["People feels isolated at home.",["People feels isolated at home.","People feel isolated at home.","People feeling isolated at home."],1]]},
+{lv:"C1",t:"A travel essay",ta:"مقال سفر أدبي",goal:"تكتب مقال سفر بلغة أدبية غنية.",
+ex:"The train left Cairo before dawn, and by the time the light came, the city had loosened its grip. Fields replaced concrete; a man on a donkey raised his hand as we passed, more greeting than farewell. Travel, I have always thought, is not about distance but about attention. The same journey made a thousand times teaches nothing; a single hour, fully seen, can change how you understand a country. As the Nile slid past the window, silver and indifferent, I understood that we do not cross places so much as places cross us, leaving something behind long after the ticket is thrown away.",
+ph:["By the time ..., ... had ...","Travel is not about ..., but about ...","The same ... made a thousand times teaches nothing.","We do not ... so much as ...","... long after ..."],
+tpl:"The train left ____ before dawn. By the time the light came, ____. Travel is not about ____, but about ____. We do not ____ so much as ____, leaving something behind long after ____.",
+task:"اكتب مقال سفر أدبي (١٢٠ كلمة).",min:110,must:["travel","not about","attention"],
+fix:[["Travel are not about distance.",["Travel are not about distance.","Travel is not about distance.","Travel being not about distance."],1],["The train had leave before dawn.",["The train had leave before dawn.","The train had left before dawn.","The train has leave before dawn."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
