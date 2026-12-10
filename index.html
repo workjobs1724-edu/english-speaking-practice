@@ -1533,7 +1533,7 @@ function drillUI(box,text){
 function bank(){return UN.flatMap(u=>u.w)}
 let qzK=null,qzL=[],qzI=0,qzOk=0,qzMiss=[];
 function quizzes(){const st=(P.qz=P.qz||{});
- if(!qzK){$('#view').innerHTML=lvsel()+`<div class="grid">${[['gram','c1','قواعد (مستوى '+lvl+')','١٠ أسئلة من بنك الدروس'],['vocab','c2','مفردات','١٠ كلمات عشوائية'],['listen','c3','اسمع واختار','اسمع الكلمة واختار معناها'],['hard','c4','كلماتي الصعبة','مراجعة ما غلطت فيه']].map(c=>`<button class="sc ${c[1]}" data-q="${c[0]}"><b>${c[2]}</b><span>${c[3]}${st[c[0]]!=null?' · أفضل '+st[c[0]]+'%':''}</span></button>`).join('')}</div>`;
+ if(!qzK){$('#view').innerHTML=lvsel()+`<div class="grid">${[['gram','c1','قواعد (مستوى '+lvl+')','١٠ أسئلة من بنك الدروس'],['vocab','c2','مفردات','١٠ كلمات عشوائية'],['listen','c3','اسمع واختار','اسمع الكلمة واختار معناها'],['hard','c4','كلماتي الصعبة','مراجعة ما غلطت فيه'],['ir','c5','الأفعال الشاذة','اختار التصريف التاني V2'],['idm','c6','التعبيرات','اختار معنى التعبير']].map(c=>`<button class="sc ${c[1]}" data-q="${c[0]}"><b>${c[2]}</b><span>${c[3]}${st[c[0]]!=null?' · أفضل '+st[c[0]]+'%':''}</span></button>`).join('')}</div>`;
   lvwire();document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>startQ(b.dataset.q));return}
  const it=qzL[qzI];
  if(!it){const pct=Math.round(100*qzOk/qzL.length);st[qzK]=Math.max(st[qzK]||0,pct);const hd=(P.wd=P.wd||{}).hard=(P.wd.hard||[]);qzMiss.filter(m=>m&&!hd.includes(m)).forEach(m=>hd.push(m));save();
@@ -1548,6 +1548,8 @@ function startQ(k){qzK=k;qzI=0;qzOk=0;qzMiss=[];const sh=a=>a.slice().sort(()=>M
  if(k=='gram'){const L=sh(GL.filter(l=>l.lv==lvl).flatMap(l=>l.q.map(q=>[q[0],q[1].split('|'),q[2],l.ta]))).slice(0,10);qzL=L.map(t=>{const o=sh(t[1].map((x,i)=>[x,i]));return{q:t[0],o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]==t[2]),ltr:1,exp:'الصح: '+esc(t[0].replace('___',t[1][t[2]]))+' · '+t[3]}})}
  else if(k=='vocab')qzL=sh(all).slice(0,10).map(w=>wq(w,false));
  else if(k=='listen')qzL=sh(all).slice(0,10).map(w=>wq(w,true));
+ else if(k=='ir')qzL=sh(IRV).slice(0,10).map(v=>{const o=[v[1]];for(const p of sh(IRV)){if(o.length>=4)break;if(!o.includes(p[1]))o.push(p[1])}const oo=sh(o);return{q:v[0]+' - '+v[3],o:oo,a:oo.indexOf(v[1]),ltr:true,word:v[0]}});
+ else if(k=='idm')qzL=sh(IDM).slice(0,10).map(x=>{const o=[x[1]];for(const p of sh(IDM)){if(o.length>=4)break;if(!o.includes(p[1]))o.push(p[1])}const oo=sh(o);return{q:x[0],o:oo,a:oo.indexOf(x[1]),word:x[0]}});
  else{const hd=(P.wd&&P.wd.hard)||[];const hw=all.filter(w=>hd.includes(w[0]));if(!hw.length){qzK=null;$('#view').innerHTML='<div class="card"><div class="tip">مفيش كلمات صعبة لسه. علّم كلمات بالنجمة في تبويب الكلمات أو اعمل اختبار مفردات.</div><div class="row"><button class="b" id="qh">رجوع</button></div></div>';$('#qh').onclick=quizzes;return}qzL=sh(hw).slice(0,10).map(w=>wq(w,false))}
  quizzes()}
 
