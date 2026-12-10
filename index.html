@@ -1422,6 +1422,40 @@ task:"اكتب بيان فنان (١٠٠ كلمة) عن عمل إبداعي من
 fix:[["My work begin where language ends.",["My work begin where language ends.","My work begins where language ends.","My work beginning where language ends."],1],["I am interesting in the city.",["I am interesting in the city.","I am interested in the city.","I am interests in the city."],1]]}
 );
 
+
+WR.push(
+{lv:"A1",t:"A note to my teacher",ta:"رسالة للمدرسة",goal:"تكتب رسالة قصيرة للمدرسة (غياب، إذن).",
+ex:"Dear Mrs Mona,\nI am sorry, but Ali cannot come to school today. He has a fever, and the doctor says he needs rest. He will be back tomorrow. Thank you for your understanding.\nBest regards,\nHala (Ali's mother)",
+ph:["Dear ...,","I am sorry, but ... cannot come today.","He / She has ...","He / She will be back ...","Thank you for your understanding."],
+tpl:"Dear ____,\nI am sorry, but ____ cannot come to school today. He has ____. He will be back ____. Thank you for your understanding.\nBest regards,\n____",
+task:"اكتب رسالة للمدرسة عن غياب ابنك.",min:25,must:["dear","sorry","back"],
+fix:[["He have a fever.",["He have a fever.","He has a fever.","He having a fever."],1],["Thank you for you understanding.",["Thank you for you understanding.","Thank you for your understanding.","Thank you for yours understanding."],1]]},
+{lv:"A2",t:"My neighbourhood",ta:"حيّي / منطقتي",goal:"توصف منطقتك في فقرة قصيرة.",
+ex:"I live in a quiet neighbourhood near the Nile. There is a small market, two cafés and a pharmacy on the corner. The people are friendly, and everyone knows the baker by name. In the morning, you can smell fresh bread, and in the evening, families sit outside and drink tea. The only problem is the traffic on Friday nights. I would not change it for anything.",
+ph:["I live in a ... neighbourhood ...","There is / There are ...","The people are ...","In the morning / evening, ...","The only problem is ..."],
+tpl:"I live in a ____ neighbourhood. There is a ____ and a ____. The people are ____. In the morning, ____. In the evening, ____. The only problem is ____.",
+task:"اكتب فقرة (٤٥ كلمة) عن منطقتك.",min:40,must:["live","there is","people"],
+fix:[["There is two cafés.",["There is two cafés.","There are two cafés.","There be two cafés."],1],["The people is friendly.",["The people is friendly.","The people are friendly.","The people be friendly."],1]]},
+{lv:"B1",t:"A book review",ta:"مراجعة كتاب",goal:"تكتب مراجعة قصيرة لكتاب قرأته.",
+ex:"I have just finished 'The Days' by Taha Hussein, and I cannot stop thinking about it. It tells the story of a blind boy in a small village who fights for his education. The writing is simple but very powerful, and the scenes of village life feel completely real. Some parts are slow, especially the long descriptions of the school system, but they show how hard change is. I would recommend it to anyone who believes education can change a life. Four stars out of five.",
+ph:["I have just finished ...","It tells the story of ...","The writing is ...","Some parts are ..., but ...","I would recommend it to ..."],
+tpl:"I have just finished ____ by ____. It tells the story of ____. The writing is ____. Some parts are ____, but ____. I would recommend it to ____.",
+task:"اكتب مراجعة (٦٠ كلمة) لكتاب قرأته.",min:55,must:["finished","story","recommend"],
+fix:[["The book tell a story of a boy.",["The book tell a story of a boy.","The book tells the story of a boy.","The book telling the story of a boy."],1],["I recommend this book for anyone.",["I recommend this book for anyone.","I recommend this book to anyone.","I recommend this book on anyone."],1]]},
+{lv:"B2",t:"An essay: should homework be abolished?",ta:"مقال: هل نلغي الواجب البيتي؟",goal:"تكتب مقال متوازن عن إلغاء الواجب البيتي.",
+ex:"Finland assigns almost no homework, and its students rank among the best in the world. Should others follow? Supporters of abolishing homework argue that children already spend six hours at school, and that evenings belong to family, play and sleep. Homework, they add, punishes students whose parents cannot help them. Opponents reply that some skills, like reading and maths, need daily practice, and that homework teaches responsibility and time management. The reasonable middle ground may be quality over quantity: short, meaningful tasks instead of pages of repetition. A good assignment is the one a student remembers for the right reasons.",
+ph:["Supporters argue that ...","Opponents reply that ...","The reasonable middle ground may be ...","... instead of ...","A good assignment is one that ..."],
+tpl:"Should homework be abolished? Supporters argue that ____. Opponents reply that ____. The reasonable middle ground may be ____: short, meaningful tasks instead of ____. In my view, ____.",
+task:"اكتب مقال (٨٠ كلمة) عن إلغاء الواجب البيتي.",min:75,must:["supporters","opponents","middle ground"],
+fix:[["Supporters argues that homework is too much.",["Supporters argues that homework is too much.","Supporters argue that homework is too much.","Supporters arguing that homework is too much."],1],["Homework teach responsibility.",["Homework teach responsibility.","Homework teaches responsibility.","Homework teaching responsibility."],1]]},
+{lv:"C1",t:"A letter of resignation",ta:"خطاب استقالة",goal:"تكتب خطاب استقالة محترم ومهني.",
+ex:"Dear Mr Farouk,\nPlease accept this letter as formal notice of my resignation, effective in four weeks. This was not an easy decision. I have grown here more than in any other role, and I leave with genuine gratitude for the trust you placed in me and for a team I am proud to have served. I have accepted a position that brings me closer to my family, a consideration that finally outweighed the rest. During my remaining weeks, I will document my current projects and train my replacement, whoever you choose, so that the transition is invisible to our clients. Thank you for everything.\nYours sincerely,\nKarim",
+ph:["Please accept this letter as formal notice of ...","This was not an easy decision.","I leave with genuine gratitude for ...","During my remaining weeks, I will ...","Thank you for everything."],
+tpl:"Dear ____,\nPlease accept this letter as formal notice of my resignation, effective in ____. This was not an easy decision. I leave with genuine gratitude for ____. During my remaining weeks, I will ____. Thank you for everything.\nYours sincerely,\n____",
+task:"اكتب خطاب استقالة (١٠٠ كلمة).",min:90,must:["resignation","gratitude","weeks"],
+fix:[["Please accept this letter as a formal notice.",["Please accept this letter as a formal notice.","Please accept this letter as formal notice.","Please accepting this letter as formal notice."],1],["I am leaving with gratefully feelings.",["I am leaving with gratefully feelings.","I leave with genuine gratitude.","I leave with gratefully feelings."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
