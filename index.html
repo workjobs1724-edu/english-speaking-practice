@@ -1489,6 +1489,39 @@ task:"اكتب خطاب قبول جايزة (١٠٠ كلمة).",min:90,must:["gr
 fix:[["No one arrive at a moment like this alone.",["No one arrive at a moment like this alone.","No one arrives at a moment like this alone.","No one arriving at a moment like this alone."],1],["I accept it by gratitude.",["I accept it by gratitude.","I accept it in gratitude.","I accept it with gratitude."],2]]}
 );
 
+WR.push(
+{lv:"A1",t:"A diary entry",ta:"صفحة من يومياتك",goal:"تكتب يومياتك عن النهاردة بجمل بسيطة.",
+ex:"Monday, 5 May\nDear diary,\nToday was a good day. In the morning, I woke up at seven and went to school. I had a maths test, and it was easy. After school, I played football with my friends. In the evening, I helped my mother in the kitchen. I am tired now. Good night!",
+ph:["Dear diary,","Today I ...","In the morning, ...","In the evening, ...","I am happy / tired because ..."],
+tpl:"Dear diary,\nToday I ____. In the morning, I ____. In the evening, I ____. I am ____ because ____.\nGood night!",
+task:"اكتب يوميات (٣٥ كلمة) عن يومك.",min:30,must:["today","morning","evening"],
+fix:[["Today I go to school yesterday.",["Today I go to school yesterday.","Yesterday I went to school.","Yesterday I go to school."],1],["I tired because I played football.",["I tired because I played football.","I am tired because I played football.","I am tire because I played football."],1]]},
+{lv:"A2",t:"An email to a landlord",ta:"إيميل لصاحب الشقة",goal:"تكتب إيميل مهذب لصاحب الشقة عن مشكلة.",
+ex:"Dear Mr Hassan,\nI am writing about a problem in my flat. The water heater has not worked since Sunday, and we have no hot water. Could you please send someone to fix it this week? I am at home after five every day. Thank you for your help.\nBest regards,\nOmar Ali",
+ph:["I am writing about ...","The problem is that ...","It has not worked since ...","Could you please ...?","Thank you for your help."],
+tpl:"Dear ____,\nI am writing about a problem in my flat. The ____ has not worked since ____. Could you please ____? I am at home ____. Thank you for your help.\nBest regards,\n____",
+task:"اكتب إيميل (٥٠ كلمة) لصاحب الشقة عن عطل.",min:45,must:["problem","please","since"],
+fix:[["The heater is not working from Sunday.",["The heater is not working from Sunday.","The heater has not worked since Sunday.","The heater not work since Sunday."],1],["Could you please to fix it?",["Could you please to fix it?","Could you please fix it?","Could you please fixing it?"],1]]},
+{lv:"B1",t:"A news report",ta:"خبر صحفي قصير",goal:"تكتب خبر قصير بأسلوب الصحافة.",
+ex:"Fire at a Cairo Market\nA fire broke out at a market in central Cairo on Tuesday morning. Firefighters arrived within ten minutes and controlled the flames after two hours. According to police, nobody was hurt, but twelve shops were badly damaged. The cause is still unknown. The mayor said the traders will receive help to reopen.",
+ph:["... broke out on ...","According to ...","Nobody was hurt, but ...","The cause is still ...","The mayor / police said that ..."],
+tpl:"____\nA ____ broke out in ____ on ____. According to ____, ____. The cause is still ____. The ____ said that ____.",
+task:"اكتب خبر صحفي (٨٠ كلمة) عن حدث.",min:75,must:["according","police","said"],
+fix:[["The fire breaked out on Tuesday.",["The fire breaked out on Tuesday.","The fire broke out on Tuesday.","The fire broken out on Tuesday."],1],["Nobody were hurt in the fire.",["Nobody were hurt in the fire.","Nobody was hurt in the fire.","Nobody are hurt in the fire."],1]]},
+{lv:"B2",t:"A cover letter",ta:"خطاب تقديم لوظيفة",goal:"تكتب خطاب تقديم مقنع لوظيفة.",
+ex:"Dear Ms Nabil,\nI am writing to apply for the position of marketing assistant advertised on your website. I hold a degree in business and have two years of experience in social media campaigns, where I increased followers by forty percent. I am organised, creative and comfortable working under pressure. I would welcome the opportunity to discuss how I could contribute to your team. I have attached my CV and look forward to hearing from you.\nYours sincerely,\nLaila Samir",
+ph:["I am writing to apply for ...","I hold a degree in ... and have ... years of experience in ...","I am particularly interested in ...","I would welcome the opportunity to ...","I look forward to hearing from you."],
+tpl:"Dear ____,\nI am writing to apply for the position of ____. I hold a degree in ____ and have ____ of experience in ____. I would welcome the opportunity to ____. I have attached my CV and look forward to hearing from you.\nYours sincerely,\n____",
+task:"اكتب خطاب تقديم (١٠٠ كلمة) لوظيفة.",min:90,must:["position","experience","opportunity"],
+fix:[["I am writing for apply for the position.",["I am writing for apply for the position.","I am writing to apply for the position.","I am writing to applying for the position."],1],["I look forward to hear from you.",["I look forward to hear from you.","I look forward to hearing from you.","I look forward hearing from you."],1]]},
+{lv:"C1",t:"A wedding toast",ta:"كلمة في فرح",goal:"تكتب كلمة تهنئة دافئة ومتزنة للعروسين.",
+ex:"Ladies and gentlemen, may I have your attention for a moment? I have known Sara since she was six, and I have never seen her happier than today. Amr, you are a lucky man, and she is a lucky woman. Marriage, as my grandmother used to say, is not two halves becoming one, but two whole people choosing each other every morning. Please raise your glasses: to Sara and Amr, may your home always be full of laughter.",
+ph:["May I have your attention for a moment?","I have known ... since ...","Marriage is ...","May your home always be ...","Please raise your glasses to ..."],
+tpl:"Ladies and gentlemen, may I have your attention? I have known ____ since ____, and I have never seen ____. Marriage, as ____ used to say, is ____. Please raise your glasses: to ____, may ____.",
+task:"اكتب كلمة فرح (١٠٠ كلمة) للعروسين.",min:90,must:["glasses","marriage","laughter"],
+fix:[["I know her since she was six.",["I know her since she was six.","I have known her since she was six.","I knew her since she was six."],1],["Please raising your glasses to the couple.",["Please raising your glasses to the couple.","Please raise your glasses to the couple.","Please raise yours glasses to the couple."],1]]}
+);
+
 const KL=[["A","apple","🍎","تفاحة"],["B","ball","⚽","كرة"],["C","cat","🐱","قطة"],["D","dog","🐶","كلب"],["E","egg","🍳","بيضة"],["F","fish","🐟","سمكة"],["G","goat","🐐","ماعز"],["H","hat","🎩","قبعة"],["I","ice cream","🍦","آيس كريم"],["J","juice","🍹","عصير"],["K","king","👑","ملك"],["L","lamb","🐑","خروف"],["M","moon","🌙","قمر"],["N","nose","👃","أنف"],["O","orange","🍊","برتقالة"],["P","pig","🐷","خنزير"],["Q","queen","👑","ملكة"],["R","rabbit","🐰","أرنب"],["S","sun","☀️","شمس"],["T","tiger","🐯","نمر"],["U","umbrella","☂️","شمسية"],["V","van","🚐","فان"],["W","watch","⌚","ساعة"],["X","fox","🐺","ثعلب"],["Y","yellow","💛","أصفر"],["Z","zebra","🐴","حمار وحشي"]];
 const KC=[["red","🔴","أحمر"],["blue","🔵","أزرق"],["green","🟢","أخضر"],["yellow","🟡","أصفر"],["orange","🟠","برتقالي"],["purple","🟣","بنفسجي"],["black","⚫","أسود"],["white","⚪","أبيض"],["brown","🟤","بني"]];
 const KN=[["one","1️⃣","١"],["two","2️⃣","٢"],["three","3️⃣","٣"],["four","4️⃣","٤"],["five","5️⃣","٥"],["six","6️⃣","٦"],["seven","7️⃣","٧"],["eight","8️⃣","٨"],["nine","9️⃣","٩"],["ten","🔟","١٠"]];
