@@ -2196,6 +2196,7 @@ KX.directions=["الاتجاهات",[["left","","شمال"],["right","","يمي�
 KX.table=["على السفرة",[["napkin", "", "فوطة السفرة"], ["tray", "", "صينية"], ["jar", "", "برطمان"], ["jug", "", "إبريق"], ["sink", "", "حوض الغسيل"], ["stove", "", "البوتاجاز"], ["teapot", "", "براد الشاي"], ["tablecloth", "", "مفرش السفرة"], ["dish", "", "طبق كبير"], ["chopsticks", "", "عيدان الأكل"]]];
 KX.playground=["في الملعب",[["slide", "", "زحليقة"], ["swing", "", "مرجيحة"], ["seesaw", "", "أرجوحة التوازن"], ["sandbox", "", "صندوق الرمل"], ["bench", "", "دكة"], ["fence", "", "سور"], ["puddle", "", "بركة مية صغيرة"], ["hopscotch", "", "لعبة الحجلة"], ["helmet", "", "خوذة"], ["marbles", "", "بلي"]]];
 KX.seaside=["على البحر",[["sand", "", "رمل"], ["shell", "🐚", "صدفة"], ["crab", "", "سلطعون"], ["starfish", "", "نجمة البحر"], ["seagull", "", "نورس"], ["lighthouse", "", "المنارة"], ["sailboat", "", "مركب شراع"], ["anchor", "⚓", "مرساة"], ["island", "", "جزيرة"], ["bucket", "", "جردل"]]];
+KX.classroom=["في الفصل",[["desk", "", "مكتب"], ["whiteboard", "", "سبورة بيضا"], ["eraser", "", "أستيكة"], ["stapler", "", "دباسة"], ["sharpener", "", "براية"], ["timetable", "", "جدول الحصص"], ["homework", "", "واجب"], ["notebook", "📓", "كراسة"], ["marker", "", "قلم ماركر"], ["chalk", "", "طباشير"]]];
 function kids(){
  if(kdM=='menu'){const s=kst();
   $('#view').innerHTML=`<div class="hero" style="background:linear-gradient(135deg,#ff8a3d,#f5576c)"><b style="font-size:1.3rem">قسم الأطفال</b><div>اسمع، كرر، والعب واجمع النجوم <span class="stars">⭐ ${s.stars}</span></div></div>
@@ -3031,7 +3032,8 @@ KCH.push(["Camping night","One, two, three, we build a tent. Four, five, six, th
 ["Left and right","Left, left, right, right, clap your hands and hold on tight. Up, up, down, down, turn around and spin around. Near and far, front and back, follow me along the track!"],
 ["Set the table","Napkin, tray, jug and jar, set the table, here we are. Spoon and fork, cup and plate, come and eat, it is not late. Wash the dish in the sink, then a cup of tea to drink!"],
 ["Playground fun","Slide, slide, down we go, swing, swing, high and low. Seesaw up and seesaw down, jump the puddle, spin around. Helmet on and marbles too, hopscotch is the game for you!"],
-["At the seaside","Sand and shell, crab and star, sailboats floating from afar. Seagulls fly above the waves, the lighthouse shines and the bucket saves. Anchor down and stay a while, an island day will make you smile!"]);
+["At the seaside","Sand and shell, crab and star, sailboats floating from afar. Seagulls fly above the waves, the lighthouse shines and the bucket saves. Anchor down and stay a while, hopscotch is the game for you!"],
+["In the classroom","Desk and notebook, chalk and pen, open your book and start again. Eraser, marker, whiteboard too, timetable tells us what to do. Homework done, we say hooray, see you at school another day!"]);
 
 const FR=[
 ["✈️","في المطار والسفر",[["Where is the check-in desk?","فين كاونتر تسجيل الوصول؟"],["I have one suitcase to check in.","معايا شنطة واحدة للشحن."],["Which gate is my flight?","رحلتي على أنهي بوابة؟"],["Is the flight on time?","الرحلة في معادها؟"],["Could I have a window seat, please?","ممكن مقعد جنب الشباك لو سمحت؟"],["I missed my connecting flight.","فاتتني رحلة الربط."],["Where can I collect my luggage?","أستلم شنطتي منين؟"],["I have nothing to declare.","معنديش حاجة أصرّح بيها."],["How long will the delay be?","التأخير هيبقى قد إيه؟"],["Can you tell me how to get to the city centre?","ممكن تقولي أروح وسط البلد إزاي؟"]]],
