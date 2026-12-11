@@ -84,6 +84,7 @@ label{max-width:100%;min-width:0;display:inline-flex;flex-wrap:wrap;gap:6px;alig
 
 .bridge-examples{display:grid;gap:5px;margin-top:8px}.bridge-examples b{font-size:.86rem;margin-top:3px}.bridge-examples [dir="ltr"]{text-align:left;font-weight:600;padding:3px 10px;border-radius:8px;background:#fffdf6;unicode-bidi:isolate;overflow-wrap:anywhere}
 .listen-practice{max-width:720px;margin:auto}.lp-nav,.lp-progress{justify-content:space-between}.lp-head{margin:10px 0;padding:14px 16px;border-radius:20px;background:linear-gradient(130deg,#1e315c,#354f8d);box-shadow:var(--sh2);color:#fff}.lp-head div{font-size:.86rem;font-weight:700;color:#d2e4fb}.lp-head h2{font-size:1.45rem;line-height:1.35;margin:3px 0;text-align:left;overflow-wrap:anywhere}.lp-chip{border-radius:14px;background:#e8eef9;color:#233960;padding:4px 9px;font-size:.82rem;font-weight:700}.lp-controls{background:#f7f9ff}.lp-en{display:block;text-align:left;font-size:1.03rem;line-height:1.45}.lp-options{display:grid;gap:6px}.lp-options button.b{text-align:left;padding:8px 12px;white-space:normal;overflow-wrap:anywhere}.lp-options button.b:disabled{opacity:1;box-shadow:none}.lp-right,.lp-options button.b.lp-right{background:#e7f6ec;color:#15542c;border-color:#a8d4b6}.lp-wrong,.lp-options button.b.lp-wrong{background:#fff0e9;color:#763526;border-color:#ecc2b4}.lp-feedback{border:1px solid;border-radius:12px;padding:9px 11px}.lp-feedback .row{margin-top:7px}.lp-lines{display:grid;gap:7px}.lp-line{display:grid;gap:7px;background:#f2f5fd;border-radius:12px;padding:9px 11px;overflow-wrap:anywhere}.lp-line>div{text-align:left}.lp-line button{justify-self:start}.lp-review p{margin:0}.listen-practice button.b.lp-playing{background:#253b68;color:#fff;border-color:#253b68}.lp-translation{border-top:1px solid var(--line);padding-top:8px}.lp-result{background:#edf1fe;border-color:#b4c5ee}.listen-practice :focus-visible{outline:3px solid #275579;outline-offset:3px}.listen-practice [tabindex="-1"]:focus{outline:none}
+.ra-card{border-top:4px solid #343f8c}.ra-choices{display:flex;flex-direction:column;gap:10px}.ra-card [hidden],#view .ra-quiz[hidden]{display:none!important}.ra-card select{width:100%;min-width:0;font-size:.96rem}.ra-card .ra-select{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.ra-card button{min-height:44px}.ra-card .ra-playing{background:#253473;border-color:#253473;color:#fff}.ra-card :focus-visible{outline:3px solid #326c89;outline-offset:3px}.ra-step-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ra-title{font-size:1.18rem;margin:0;color:#263270}.ra-chip{background:#edf0ff;color:#273777;padding:3px 10px;border-radius:20px;font-size:.88rem;font-weight:700}.ra-kicker{font-size:.85rem;color:#42517b;font-weight:700;margin:0 0 4px}.ra-direction{margin:5px 0 9px}.ra-sentence{line-height:1.55;font-weight:650;margin:0 0 12px;padding:14px 16px;border:1px solid #e0e4fa;border-inline-start:4px solid #5261aa;border-radius:14px;background:#f3f5ff;overflow-wrap:anywhere;scroll-margin-top:88px}.ra-pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.ra-pager .b{font-size:.88rem}.ra-sentence:focus,.ra-finish:focus{outline:3px solid #326c89;outline-offset:3px}.ra-finish{margin:2px 0 0;color:#234b44;background:#e8f7f1;padding:10px 12px;border-radius:12px}.ra-actions{display:flex;gap:8px;flex-wrap:wrap}.ra-actions .p{flex:1;min-width:min(160px,100%)}.ra-mark{font-size:.85rem;color:#31594c;margin:6px 0 0}.ra-warning{margin:8px 0 0}.ra-paragraph{scroll-margin-top:88px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -1894,8 +1895,8 @@ let P={};try{P=JSON.parse(localStorage.getItem('ep')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('ep',JSON.stringify(P))}catch(e){}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
-function speak(t,r,onFinish){paStop();clearPlaybackWarning();const y=window.speechSynthesis;if(!y){playbackWarning('المتصفح ده ما بيدعمش قراءة النص بصوت. جرّب Chrome أو متصفح تاني.');onFinish?.();return}
- const my=ttsT;const fail=()=>{if(my===ttsT)playbackWarning('الصوت ما اشتغلش. اضغط على زر الاستماع تاني. لو المشكلة مستمرة، اتأكد إن فيه صوت إنجليزي متاح في إعدادات جهازك أو جرّب متصفح تاني.')};
+function speak(t,r,onFinish,onFailure=playbackWarning){paStop();clearPlaybackWarning();const y=window.speechSynthesis;if(!y){onFailure('المتصفح ده ما بيدعمش قراءة النص بصوت. جرّب Chrome أو متصفح تاني.');onFinish?.();return}
+ const my=ttsT;const fail=()=>{if(my===ttsT)onFailure('الصوت ما اشتغلش. اضغط على زر الاستماع تاني. لو المشكلة مستمرة، اتأكد إن فيه صوت إنجليزي متاح في إعدادات جهازك أو جرّب متصفح تاني.')};
  try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const v=y.getVoices();const f=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));if(f)u.voice=f;u.onend=()=>onFinish?.();u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')fail();onFinish?.()};y.speak(u)}catch(e){fail();onFinish?.()}}
 function score(target,heard){const t=norm(target),h=norm(heard),u=h.map(()=>0);
  const m=t.map(w=>{const i=h.findIndex((x,k)=>!u[k]&&x===w);if(i>=0){u[i]=1;return 1}return 0});
@@ -1965,14 +1966,48 @@ function shadow(){const SENT=LV[lvl],key=lvl+'_sh',index=si,d=(P.sh&&P.sh[key])|
  const best=$('#shBest');wire($('#c'),s[0],p=>{const c=upd(c=>{c.best=Math.max(c.best||0,p);c.scored=true});best.textContent=bestText(c.best)});
  const repBtn=$('#rep');repBtn.onclick=()=>{const c=upd(c=>c.reps=Math.min(3,c.reps+1));repBtn.textContent='كررتها ✔ ('+c.reps+'/3)';repBtn.disabled=c.reps>=3;const n=Object.values(P.sh[key]).filter(x=>x.reps>=3).length;$('#shDone').textContent='أتممت '+n+' من '+SENT.length+' جمل';$('#shBar').style.width=100*n/SENT.length+'%'};
  $('#pv').onclick=()=>{si--;drM=null;drS=0;shadow()};$('#nx').onclick=()=>{si++;drM=null;drS=0;shadow()}}
-function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri];
- $('#view').innerHTML=lvsel()+`<div class="card"><div class="row"><label>النص: <select id="sel">${R.map((x,i)=>`<option value="${i}" ${i==ri?'selected':''}>${x[0]}</option>`).join('')}</select></label></div>
- <div class="para">${esc(r[1])}</div><details><summary class="mute">الترجمة بالعربي</summary><div class="ar">${r[2]}</div></details><div id="c">${ctl()}</div>
- <div class="tip">💡 اسمع النص الأول، بعدين اقرأه بصوت عالي بسرعة عادية وبدون توقف. الكلمات الحمراء هي اللي المتصفح ما تعرّفش عليها ضمن الكلمات المطلوبة.</div></div>`;
+function readingSentences(text){
+ let pieces;
+ try{pieces=Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(text),x=>x.segment)}
+ catch(e){pieces=text.match(/\S[\s\S]*?(?:[.!?]+["'”’]*(?=\s|$)|$)/gu)||[]}
+ const lines=[];
+ for(const raw of pieces){const p=raw.trim();if(!p)continue;const prev=lines.at(-1);
+  if(prev&&(/\b(?:Mr|Mrs|Ms|Dr|Prof|Capt|Gen|Rev)\.$/i.test(prev)||/^[a-z,;:)]/.test(p))){lines[lines.length-1]+=' '+p}
+  else lines.push(p);
+ }
+ return lines;
+}
+function reading(){const R=RD[lvl];if(ri>=R.length)ri=0;const r=R[ri],lines=readingSentences(r[1]);
+ $('#view').innerHTML=lvsel()+`<div class="card ra-card"><label class="ra-select">النص <select id="sel" dir="ltr" lang="en">${R.map((x,i)=>`<option value="${i}" ${i==ri?'selected':''}>${esc(x[0])}</option>`).join('')}</select></label>
+ <div id="raFull" class="ra-choices"><p id="raFinish" class="ra-finish" tabindex="-1" hidden>قريت كل الجمل. دلوقتي اقرأ النص كله بصوت عالي، وخد وقفة قصيرة بين الجمل.</p><button class="b p" id="raStart">اقرأ جملة جملة</button>
+ <div class="para ra-paragraph" lang="en">${esc(r[1])}</div><details><summary class="mute">الترجمة بالعربي</summary><div class="ar">${r[2]}</div></details><div id="c">${ctl()}</div>
+ <div class="tip">💡 اسمع النص، وبعدين اقرأه بصوت عالي على مهلك. لو سجلت، الكلمات الحمراء هي اللي المتصفح ما تعرّفش عليها ضمن الكلمات المطلوبة.</div></div>
+ <section id="raPractice" hidden aria-labelledby="raTitle"></section></div>`;
  const off=R.length-(RDN[lvl]||0)-5,qq=r[3]||(RQ[lvl]||[])[ri-off];
- if(qq){$('#view').insertAdjacentHTML('beforeend',`<div class="card"><b>أسئلة فهم</b>${qq.map((q,n)=>`<div><div class="en" style="font-size:1.05rem">${esc(q[0])}</div><div class="row" dir="ltr" data-rq="${n}">${q[1].split('|').map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(p=>`<button class="b" data-k="${p[1]}">${esc(p[0])}</button>`).join('')}</div></div>`).join('')}</div>`);
+ if(qq){$('#view').insertAdjacentHTML('beforeend',`<div class="card ra-quiz"><b>أسئلة فهم</b>${qq.map((q,n)=>`<div><div class="en" style="font-size:1.05rem">${esc(q[0])}</div><div class="row" dir="ltr" data-rq="${n}">${q[1].split('|').map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(p=>`<button class="b" data-k="${p[1]}">${esc(p[0])}</button>`).join('')}</div></div>`).join('')}</div>`);
   document.querySelectorAll('[data-rq]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const correct=Number(qq[Number(g.dataset.rq)][2] ?? 0);g.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.k===correct){x.style.background='#d9f0e0';x.style.opacity='1'}});if(+b.dataset.k!==correct){b.style.background='#f8d9d6';b.style.opacity='1'}}))}
- lvwire();wire($('#c'),r[1]);$('#sel').onchange=e=>{ri=+e.target.value;reading()}}
+ const full=$('#raFull'),panel=$('#raPractice'),quiz=$('.ra-quiz'),start=$('#raStart'),finish=$('#raFinish');
+ let at=0,epoch=0,playing=false;const read=new Set();
+ const num=n=>n.toLocaleString('ar-EG');
+ const setPlaying=on=>{playing=on;const b=panel.querySelector('#raPlay');if(b){b.textContent=on?'أوقف الصوت':'اسمع الجملة';b.classList.toggle('ra-playing',on)}};
+ const stop=()=>{epoch++;setPlaying(false);paStop();clearPlaybackWarning()};
+ const close=completed=>{stop();panel.hidden=true;full.hidden=false;if(quiz)quiz.hidden=false;if(completed)finish.hidden=false;(completed?finish:start).focus()};
+ const paint=focus=>{const count=lines.length,last=at===count-1,marked=read.has(at);
+  panel.innerHTML=`<p class="ra-kicker">تدريب من غير ميكروفون</p><div class="ra-step-head"><h2 id="raTitle" class="ra-title">اقرأ جملة جملة</h2><span class="ra-chip">جملة ${num(at+1)} من ${num(count)}</span></div>
+  <p class="mute ra-direction">اسمع الجملة لو حابب، وبعدين اقراها بصوت عالي على مهلك.</p><p id="raLine" class="para ra-sentence" lang="en" tabindex="-1">${esc(lines[at])}</p>
+  <div class="ra-actions"><button class="b" id="raPlay">اسمع الجملة</button><button class="b p" id="raRead">${last?'قريتها · اعرض النص كامل':'قريتها بصوت عالي'}</button></div><p id="raWarning" role="alert" class="warn ra-warning" hidden></p>
+  ${marked?'<p class="ra-mark">قريت الجملة دي قبل كده في التدريب ده.</p>':''}<div class="ra-pager"><button class="b" id="raBack" ${at===0?'disabled':''}>الجملة اللي فاتت</button><button class="b" id="raExit">رجوع للنص كامل</button></div>`;
+  $('#raPlay').onclick=()=>{const warning=$('#raWarning');warning.hidden=true;if(playing){stop();return}const token=++epoch;setPlaying(true);
+   speak(lines[at],+(P.spd||.9),()=>{if(token===epoch&&panel.isConnected)setPlaying(false)},m=>{if(token===epoch&&panel.isConnected){warning.textContent=m;warning.hidden=false}})};
+  $('#raBack').onclick=()=>{stop();at--;paint(true)};
+  $('#raRead').onclick=()=>{stop();read.add(at);if(last){close(read.size===count);return}at++;paint(true)};
+  $('#raExit').onclick=()=>close(false);
+  if(focus)$('#raLine').focus();
+ };
+ start.onclick=()=>{if(!lines.length)return;if(rec){try{rec.abort()}catch(e){}}stop();at=0;read.clear();finish.hidden=true;full.hidden=true;if(quiz)quiz.hidden=true;panel.hidden=false;paint(true)};
+ const lvChange=$('#lv');lvwire();const lvHandler=lvChange.onchange;lvChange.onchange=e=>{stop();if(rec){try{rec.stop()}catch(e){}}lvHandler(e)};
+ wire($('#c'),r[1]);$('#sel').onchange=e=>{stop();if(rec){try{rec.stop()}catch(e){}}ri=+e.target.value;reading()};
+}
 function sounds(){$('#view').innerHTML=PAIRS.map((p,i)=>`<div class="card"><div class="mute">${p[2]}</div><div class="pair">${[p[0],p[1]].map((w,k)=>`<div id="w${i}${k}"><div class="en">${w}</div>${ctl()}</div>`).join('')}</div><div class="tip">💡 ${p[3]}</div></div>`).join('');
  PAIRS.forEach((p,i)=>[p[0],p[1]].forEach((w,k)=>wire($('#w'+i+k),w)))}
 
@@ -2033,7 +2068,7 @@ function guide(){$('#view').innerHTML=`<div class="card"><b>إزاي تستخد�
  <div><b>الرئيسية:</b> مستواك وهدفك واختبار تحديد المستوى (بيتغير كل مرة تعيده) والإعدادات.</div>
  <div><b>من الجملة للمحادثة:</b> اسمع وكرّر، وبعدين قول ردّين في موقف قصير. مش محتاج ميكروفون.</div>
  <div><b>شادوينج:</b> اسمع الجملة، كررها ٣ مرات بصوت عالي، وسجّل نفسك لو المايك شغال. "استمع" للسرعة العادية و"ببطء" للبطيء.</div>
- <div><b>قراءة:</b> نصوص بالمستوى مع ترجمة، وأسئلة فهم على النصوص الجديدة.</div>
+ <div><b>قراءة:</b> نصوص بالمستوى مع ترجمة وأسئلة فهم. جرّب «اقرأ جملة جملة» قبل ما تقرأ النص كله بصوت عالي.</div>
  <div><b>محادثة:</b> ١٠٤ سيناريو بالأدوار. اسمع الشريك وجاوب وقارن بالردود النموذجية.</div>
  <div><b>تدريب:</b> أسئلة حسب المستوى وملاحظات بسيطة على نص إجابتك.</div>
  <div><b>كلمات:</b> ٩٢ وحدة بقصص واختبارات، وكلماتك الصعبة بتتراجع.</div>
