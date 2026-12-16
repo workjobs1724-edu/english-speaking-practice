@@ -99,22 +99,23 @@ label{max-width:100%;min-width:0;display:inline-flex;flex-wrap:wrap;gap:6px;alig
 <div class="tabs" id="tabs"><button data-t="hm" class="on"><i>🏠</i>الرئيسية</button><button data-t="sh"><i>🎧</i>شادوينج</button><button data-t="rd"><i>📖</i>قراءة</button><button data-t="cv"><i>💬</i>محادثة</button><button data-t="ch"><i>🎯</i>تدريب</button><button data-t="wd"><i>🔤</i>كلمات</button><button data-t="gl"><i>📘</i>قواعد</button><button data-t="wr"><i>✍️</i>كتابة</button><button data-t="ph"><i>🔊</i>فونكس</button><button data-t="kd"><i>🧒</i>أطفال</button><button data-t="ls"><i>🎧</i>استماع</button><button data-t="gm"><i>🎮</i>ألعاب</button><button data-t="id"><i>💡</i>تعبيرات</button><button data-t="sl"><i>🎙️</i>معمل التحدث</button><button data-t="mk"><i>⏱️</i>اختبار تجريبي</button><button data-t="ex"><i>🧩</i>تمارين</button><button data-t="fr"><i>🗨️</i>جمل جاهزة</button><button data-t="rv"><i>🔁</i>مراجعة</button><button data-t="qz"><i>📝</i>اختبارات</button><button data-t="ie"><i>🎓</i>آيلتس</button><button data-t="so"><i>👂</i>أصوات</button><button data-t="gd"><i>❓</i>الدليل</button></div>
 <div id="view"></div>
 <div id="playWarn" class="warn" hidden><span id="playMsg" role="alert"></span><button id="playDismiss" class="b" type="button">إغلاق</button></div>
-<footer>مطابقة الكلمات بتقارن النص اللي تعرّف عليه المتصفح بالجملة. مش بتقيّم أصوات الحروف أو نبر الكلمات أو نغمة الجملة. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div><a class="owner-entry" href="?admin=1">لوحة المتابعة</a></footer>
+<footer>مطابقة الكلمات بتقارن النص اللي تعرّف عليه المتصفح بالجملة. مش بتقيّم أصوات الحروف أو نبر الكلمات أو نغمة الجملة. تقدمك محفوظ على جهازك (في المتصفح).<div class="by">محمد مصباح</div><a href="#privacy" id="footer-privacy">سياسة الخصوصية</a><a class="owner-entry" href="?admin=1">لوحة المتابعة</a></footer>
 </main>
 <nav id="bnav"><button data-t="hm" class="on"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg></i>الرئيسية</button><button data-t="cv"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h16v12H9l-5 4V4z"/><path d="M8 9h8M8 12h5"/></svg></i>محادثة</button><button data-t="wd"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 19 8 5l5.5 14m-9-5h7m4.5-2c3-2 5.5-.5 5.5 2V19m0-3h-3a1.5 1.5 0 0 0 0 3h3"/></svg></i>كلمات</button><button data-t="kd"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-1-3 2-5 3-3"/><circle cx="12" cy="13" r="8"/><path d="M9 12h.01m5.99 0H15m-6 4c1.5 2 4.5 2 6 0"/></svg></i>أطفال</button><button id="more"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16M4 12h16M4 19h16"/></svg></i>المزيد</button></nav>
 <div id="scrim"></div>
-<div id="login"><div class="lcard"><div style="font-size:2.4rem;text-align:center">🎓</div><h2>أهلًا بيك</h2><div class="mute" style="text-align:center">اضغط الزرار ده وادخل بحساب Google بتاعك، من غير ما تكتب حاجة</div>
+<div id="login"><div class="lcard"><div style="font-size:2.4rem;text-align:center">🎓</div><h2>تسجيل الدخول اختياري</h2><div class="mute" style="text-align:center">تقدر تستخدم الكورس من غير إيميل. لو حابب تسجّل، استخدم حساب Google.</div>
 <section id="learn-browser-help" class="learn-browser-help" hidden aria-label="فتح الكورس في المتصفح">
 <p>لو فاتح الكورس من واتساب أو تيليجرام، تسجيل الدخول بجوجل ممكن ما يشتغلش جوّه التطبيق. من قائمة التطبيق اختار «فتح في المتصفح»، أو انسخ اللينك وافتحه في Chrome أو Safari.</p>
 <button type="button" class="b" id="learn-copy">انسخ لينك الكورس</button>
 <input id="learn-url" aria-label="لينك الكورس" readonly hidden dir="ltr" type="url" value="https://workjobs1724-edu.github.io/english-speaking-practice/">
 <div id="learn-copy-status" role="status"></div>
 </section>
-<div id="gbtn" style="display:flex;justify-content:center;min-height:44px;direction:ltr"></div><div class="lerr" id="lerr"></div><a class="owner-entry" href="?admin=1">لوحة المتابعة</a>
+<div id="gbtn" style="display:flex;justify-content:center;min-height:44px;direction:ltr"></div><div class="lerr" id="lerr" role="status"></div><button class="b" type="button" id="continue-guest">كمّل من غير إيميل</button><a class="owner-entry" href="?admin=1">لوحة المتابعة</a>
 <div class="priv">🔒 بنسجّل إيميلك (اللي بيأكّده Google) وتاريخ دخولك وعدد زياراتك ونتيجة اختبار تحديد المستوى، وصاحب الموقع بس هو اللي بيشوفها. مش بنشوف باسورد حسابك ومش بنوصل لأي حاجة تانية في حسابك. <a href="#privacy" id="plink">سياسة الخصوصية</a></div></div></div>
 <div id="privpage"><div class="lcard" style="margin:auto"><h2>سياسة الخصوصية</h2><div class="priv" style="font-size:.9rem">
 <p><b>كورس اللغة الإنجليزية</b> موقع تعليمي مجاني.</p>
-<p><b>إيه اللي بنسجّله:</b> إيميلك اللي بيرجّعه Google وقت تسجيل الدخول (بعد ما Google يأكّد إنه بتاعك)، وتاريخ أول وآخر زيارة، وعدد الزيارات، ونتيجة اختبار تحديد المستوى ونسخته.</p>
+<p><b>لو بتستخدمه من غير إيميل:</b> تقدّمك ونتيجة اختبار تحديد المستوى بيتحفظوا في المتصفح ده، ومش بيظهروا في لوحة المتابعة. لو غيّرت المتصفح أو مسحت بياناته، التقدّم مش هينتقل معاك.</p>
+<p><b>لو سجّلت الدخول بجوجل، إيه اللي بنسجّله:</b> إيميلك اللي بيرجّعه Google وقت تسجيل الدخول (بعد ما Google يأكّد إنه بتاعك)، وتاريخ أول وآخر زيارة، وعدد الزيارات، ونتيجة اختبار تحديد المستوى ونسخته.</p>
 <p><b>إيه اللي مش بنسجّله:</b> الباسورد، ولا أي بيانات تانية من حسابك على Google، ولا صوتك. تقدّم تدريبك المحلي بيتحفظ على جهازك.</p>
 <p><b>بنستخدمه في إيه:</b> نمنع تكرار الاختبار بنفس النسخة، ونعرض لك مستواك، ونعرف عدد المتعلمين. مش بنبيع بياناتك ولا بنشاركها مع حد.</p>
 <p><b>الميكروفون:</b> اختياري، والصوت ممكن يروح لخدمة التعرّف على الكلام في المتصفح بتاعك.</p>
@@ -2119,6 +2120,7 @@ function home(){const prof=P.prof||{},d=P.test;
  const cards=[['sh','c1','شادوينج','اسمع وكرر الجمل'],['rd','c4','قراءة بصوت عالي','نصوص بالمستوى'],['so','c3','أصوات صعبة','P/B وV/F وth'],['gd','c7','الدليل','إزاي تستخدم التطبيق'],['cv','c2','محادثة',Object.values(CV).reduce((sum,rows)=>sum+rows.length,0).toLocaleString('ar-EG')+' موقف للمحادثة'],['sl','c3','معمل التحدث','دقيقة كلام وتحليل آلي'],['mk','c1','اختبار تجريبي','٤٠ سؤال بوقت ومستوى تقريبي'],['ex','c4','تمارين متنوعة','إكمال جمل، تهجئة، إملاء، أفعال شاذة'],['fr','c2','جمل جاهزة','١٤٠ جملة في ١٤ موقف'],['rv','c5','مراجعة الكلمات','تكرار متباعد وأيام متتالية'],['ch','c5','تدريب الكلام','أسئلة وتقييم'],['gl','c3','القواعد','شرح بالعربي وتدريب'],['wd','c6','الكلمات والقصص','٩٢ وحدة بقصص واختبارات'],['ie','c1','آيلتس','تدريب على المهارات الأربع'],['wr','c2','تعلّم الكتابة','٤٠ درسًا بقوالب وتمارين'],['ph','c5','فونكس: إزاي تقرا','أصوات ودمج وجمل'],['kd','c4','قسم الأطفال','حروف وألوان وأرقام وألعاب'],['ls','c2','اسمع وجاوب',LSN.length.toLocaleString('ar-EG')+' مقطع استماع بأسئلة'],['gm','c5','ألعاب','٦ ألعاب بكلمات الكورس'],['id','c6','تعبيرات وأفعال مركّبة','١٣٢ تعبير شائع'],['qz','c3','اختبارات قصيرة','قواعد ومفردات واستماع']];
  $('#view').innerHTML=`<div class="hero"><div style="font-size:1.15rem;font-weight:800">أهلًا${P.email?' 👋':''}</div><div>مستواك الحالي: <b>${lvl}</b>${d?` · نتيجة الاختبار ${d.total}/25`:''}</div><div class="mute" style="color:#cfd8f5">جمل أتممتها: ${shDone}</div>
  <button class="b" id="tst">${d?'اختبار جديد لتحديد المستوى (نسخة '+nextV()+')':'ابدأ اختبار تحديد المستوى (٢٥ سؤال)'}</button></div>
+ ${P.email?'':`<div class="card"><b>اتعلّم من غير إيميل</b><p class="mute">تقدّمك ونتيجة اختبار المستوى بيتحفظوا في المتصفح ده، ومش بيظهروا في لوحة المتابعة.</p><button type="button" class="b" id="guestSignIn">تسجيل الدخول اختياري</button></div>`}
  <div class="card bridge-callout"><b>من الجملة للمحادثة</b><p class="mute">اسمع جملة، كرّرها، وبعدين استخدمها في حوار قصير من غير ميكروفون.</p><button class="b p" id="homeBridge">ابدأ التدريب</button></div>
  <div class="card"><b>📅 خطة اليوم (${planN}/٤)</b><div class="mute">خطة قصيرة بتتجدد كل يوم على مستواك. افتح التمرين وبيتعلم ✅ لوحده.</div>
  ${planItems.map(it=>`<div style="margin-top:6px"><button class="b" data-pj="${it[0]}" style="width:100%;text-align:right">${plan.done[it[0]]?'✅':'⬜'} <b>${it[1]}:</b> ${esc(it[2])}</button></div>`).join('')}</div>
@@ -2131,7 +2133,7 @@ function home(){const prof=P.prof||{},d=P.test;
  <div class="tip">${tipFor(prof)}</div></div>
  <div class="card"><b>الإعدادات</b><div class="row"><label>سرعة الصوت: <select id="spd">${[['0.7','بطيء'],['0.9','عادي'],['1.05','سريع']].map(s=>`<option value="${s[0]}" ${(P.spd||'0.9')==s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></label>
  <button class="b" id="rst">مسح تقدمي</button></div></div>`;
- $('#tst').onclick=()=>ptest();$('#homeBridge').onclick=()=>bridgeOpen(0,true);
+ $('#tst').onclick=()=>ptest();const signIn=$('#guestSignIn');if(signIn)signIn.onclick=()=>loginUI();$('#homeBridge').onclick=()=>bridgeOpen(0,true);
  document.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{const k=b.dataset.pj;plan.done[k]=1;save();
   if(k==='sh'){si=pSh;goTab('sh')}else if(k==='rd'){ri=pRd;goTab('rd')}else if(k==='wd'){wLv='all';wU=pUn;wM='learn';goTab('wd');unit()}else if(k==='ls'){goTab('ls');lsOne(pLs)}});
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!b.dataset.go)return;tab=b.dataset.go;sync();show()});
@@ -2171,7 +2173,7 @@ function guide(){$('#view').innerHTML=`<div class="card"><b>إزاي تستخد�
  <div><b>آيلتس:</b> تدريب بأسلوب الآيلتس على المهارات الأربع، وتمارين مفردات للمحادثة (مش اختبار رسمي).</div>
  <div><b>أصوات صعبة:</b> اتدرّب على تمييز P/B وV/F وTH/S بالسماع من غير تسجيل، أو راجع أمثلة أصوات تانية.</div>
  <div><b>زر التسجيل:</b> بيحتاج Chrome وإذن الميكروفون. لو مش شغال، كمّل بالاستماع والتكرار.</div>
- <div class="tip">الإيميل اللي دخلت بيه بيتسجل مع تاريخ الدخول ونتيجة اختبار المستوى. تقدمك في التدريب محفوظ على جهازك.</div></div>`}
+ <div class="tip">تقدر تدخل من غير إيميل؛ تقدّمك ونتيجة اختبار المستوى بيتحفظوا في المتصفح ده. لو اخترت تسجّل بجوجل، الإيميل وتواريخ الدخول ونتيجة اختبار المستوى بعد التسجيل بتظهر في لوحة المتابعة.</div></div>`}
 function sync(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab))}
 
 function bestScore(models,heard){return Math.max(...models.map(m=>score(m,heard).pct))}
@@ -2743,7 +2745,7 @@ async function api(o){const u=API+'?'+Object.keys(o).map(k=>k+'='+encodeURICompo
 const EMRE=/^[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9][A-Za-z0-9.\-]*\.[A-Za-z]{2,}$/;
 function nextV(){return (P.srv&&P.srv.next)||((P.tests||[]).length+1)}
 function applySrv(r){if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};P.off=0;if(r.last&&r.last.level&&!P.test){P.lvl=r.last.level;lvl=r.last.level}save()}}
-function avatar(){const a=$('#av');a.textContent=P.email?P.email[0]:'؟'}
+function avatar(){const a=$('#av');a.textContent=P.email?P.email[0]:'؟';a.setAttribute('aria-label',P.email?'حسابي':'تسجيل الدخول اختياري')}
 const GCID="673778476902-nuh30uf8r9sntk9nqus6udb8hdj24coa.apps.googleusercontent.com";
 function loadGsi(cb){if(window.google&&google.accounts&&google.accounts.id)return cb();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=cb;sc.onerror=()=>{$('#lerr').textContent='مقدرناش نحمّل زرار Google. اتأكد من النت وافتح الصفحة تاني.'};document.head.appendChild(sc)}
 function learnerBrowserHelp(){
@@ -2758,19 +2760,22 @@ function learnerBrowserHelp(){
   catch(e){link.hidden=false;link.focus();link.select();status.textContent='اضغط مطوّلًا على اللينك وانسخه يدويًا.'}
  };
 }
-function loginUI(msg){const L=$('#login');L.classList.add('on');$('#lerr').textContent=msg||'';learnerBrowserHelp();
+let loginReturnFocus=null;
+function closeLearnerLogin(){const L=$('#login');L.classList.remove('on');if(loginReturnFocus&&loginReturnFocus.isConnected)loginReturnFocus.focus();loginReturnFocus=null}
+$('#continue-guest').onclick=closeLearnerLogin;
+function loginUI(msg){const L=$('#login');loginReturnFocus=document.activeElement;L.classList.add('on');$('#lerr').textContent=msg||'';learnerBrowserHelp();$('#continue-guest').focus();
  loadGsi(()=>{google.accounts.id.initialize({client_id:GCID,callback:onCred,use_fedcm_for_prompt:true});google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill',width:280,logo_alignment:'left'})})}
 async function onCred(resp){const er=$('#lerr');er.textContent='ثانية واحدة...';
  const r=await api({a:'login',cred:resp.credential});er.textContent='';
- if(r.ok&&r.tok){P.email=r.email;P.tok=r.tok;delete P.off;applySrv(r);save();$('#login').classList.remove('on');avatar();tab='hm';sync();show();if(r.tests===0)setTimeout(()=>ptest(1),150)}
+ if(r.ok&&r.tok){P.email=r.email;P.tok=r.tok;delete P.off;applySrv(r);save();closeLearnerLogin();avatar();tab='hm';sync();show();if(r.tests===0&&!P.test)setTimeout(()=>ptest(1),150)}
  else if(r.error==='net'||r.error==='server'){er.textContent='مقدرناش نتصل بالسيرفر دلوقتي. جرّب تاني بعد شوية.'}
  else{er.textContent='معرفناش نتأكد من حساب Google. جرّب تاني.'}}
-function logout(){delete P.email;delete P.tok;delete P.srv;save();try{google.accounts.id.disableAutoSelect()}catch(e){}avatar();loginUI()}
-$('#plink').onclick=()=>{$('#privpage').classList.add('on')};$('#pback').onclick=()=>{$('#privpage').classList.remove('on');if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search)};
+function logout(){delete P.email;delete P.tok;delete P.srv;save();try{google.accounts.id.disableAutoSelect()}catch(e){}avatar();goTab('hm')}
+$('#plink').onclick=$('#footer-privacy').onclick=e=>{e.preventDefault();$('#privpage').classList.add('on')};$('#pback').onclick=()=>{$('#privpage').classList.remove('on');if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search)};
 if(location.hash==='#privacy')$('#privpage').classList.add('on');
 $('#av').onclick=()=>{if(!P.email){loginUI();return}if(confirm('إنت داخل بـ '+P.email+'\nتسجّل خروج؟'))logout()};
 /* versioned placement test */
-function ptQs(v){if(v<=1)return PT.map(q=>{const o=q[2].map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return [q[0],q[1],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[3])]});const out=[];['A1','A2','B1','B2','C1'].forEach(l=>{const Q=GL.filter(x=>x.lv==l).flatMap(x=>x.q);if(!Q.length)return;for(let k=0;k<5;k++){const q=Q[(((v-2)*5)+k*3)%Q.length];const o=q[1].split('|').map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}out.push([l,q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2])])}});return out}
+function ptQs(v){if(v<=1)return PT.map(q=>{const o=q[2].map((t,i)=>[t,i]).filter(([t])=>typeof t==='string');for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return [q[0],q[1],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[3])]});const out=[];['A1','A2','B1','B2','C1'].forEach(l=>{const Q=GL.filter(x=>x.lv==l).flatMap(x=>x.q);if(!Q.length)return;for(let k=0;k<5;k++){const q=Q[(((v-2)*5)+k*3)%Q.length];const o=q[1].split('|').map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}out.push([l,q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]===q[2])])}});return out}
 function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[],qa=[];
  const q=()=>{if(i>=QS.length)return fin();const t=QS[i];
   $('#view').innerHTML=`<div class="card"><div class="mute">اختبار تحديد المستوى · نسخة ${v} · سؤال ${i+1} / ${QS.length}</div><div class="bar"><i style="width:${100*i/QS.length}%"></i></div>
@@ -2781,7 +2786,7 @@ function ptest(v){v=v||nextV();const QS=ptQs(v);let i=0;const ans=[],qa=[];
   let res='A1';for(let k=0;k<5;k++){if(sc[k]>=3)res=L[k];else break}
   const total=sc.reduce((a,b)=>a+b,0),pct=Math.round(100*total/QS.length);P.test={total,date:new Date().toLocaleDateString('ar-EG'),sc,v};lvl=res;P.lvl=res;
   P.tests=(P.tests||[]);P.tests.push({v,res,pct});P.srv=P.srv||{};P.srv.next=v+1;save();
-  if(P.email){apiPost({a:'result',tok:P.tok,v:v,score:pct,level:res,qa:qa}).then(r=>{if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};save()}})}
+  if(P.email&&P.tok){apiPost({a:'result',tok:P.tok,v:v,score:pct,level:res,qa:qa}).then(r=>{if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};save()}})}
   $('#view').innerHTML=`<div class="card"><h2 style="margin:0">مستواك: ${res}</h2><div>درجتك ${total} من ${QS.length} (نسخة ${v})</div>${L.map((l,k)=>`<div class="mute">${l}: ${sc[k]}/5</div>`).join('')}
   <div class="tip">اختبار قصير، النتيجة تقريبية. لو أعدت الاختبار هتلاقي أسئلة جديدة. تقدر تغير المستوى بنفسك من القائمة في أي تبويب. ابدأ بالشادوينج على مستوى ${res}.</div>
   <div class="row"><button class="b p" id="go">ابدأ التدريب</button></div></div>`;
@@ -5167,5 +5172,10 @@ IEL.push(
 
 
 avatar();
-if(location.hash==='#admin'||/[?&]admin(=|&|$)/.test(location.search)){adminPage()}else if(!P.email||!P.tok){delete P.email;delete P.tok;sync();show();loginUI()}else{sync();show();api({a:'login',tok:P.tok}).then(r=>{if(r.ok){applySrv(r);if(tab==='hm')home()}else if(r.error==='bad_session'){delete P.email;delete P.tok;delete P.srv;save();avatar();loginUI('خلصت جلستك، ادخل بحساب Google تاني.')}else if(r.error==='net'){P.off=1}})}
+if(location.hash==='#admin'||/[?&]admin(=|&|$)/.test(location.search)){adminPage()}else{
+ if(!P.email||!P.tok){const partial=P.email||P.tok;delete P.email;delete P.tok;if(partial){delete P.srv;save()}}
+ avatar();sync();show();
+ const session=P.tok;
+ if(session)api({a:'login',tok:session}).then(r=>{if(P.tok!==session)return;if(r.ok){applySrv(r);if(tab==='hm')home()}else if(r.error==='bad_session'){delete P.email;delete P.tok;delete P.srv;save();avatar();if(tab==='hm')home()}else if(r.error==='net'){P.off=1}});
+}
 </script></body></html>
