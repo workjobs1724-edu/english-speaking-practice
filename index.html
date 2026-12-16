@@ -72,6 +72,7 @@ body.kidmode .card{border-radius:26px}
 .lcard{background:#fff;border-radius:28px;padding:26px 22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .5s ease both}
 .lcard h2{margin:0;font-size:1.4rem;text-align:center}
 .lcard input{width:100%;direction:ltr;text-align:left;font-size:1.05rem;padding:12px 14px}
+.learn-browser-help{background:#eef1ff;border:1px solid #d3dafd;border-radius:12px;padding:11px;font-size:.88rem;line-height:1.6;color:#25295e}.learn-browser-help p{margin:0 0 6px}.learn-browser-help .b{min-height:44px}.learn-browser-help input{font-size:.8rem;margin-top:6px}
 .lcard .priv{font-size:.8rem;color:var(--mute);background:#f4f5fb;border-radius:12px;padding:10px;line-height:1.6}
 .lerr{color:var(--bad);font-size:.9rem;min-height:1.2em}
 table.t{width:100%;border-collapse:collapse;font-size:.85rem;direction:ltr}
@@ -103,6 +104,12 @@ label{max-width:100%;min-width:0;display:inline-flex;flex-wrap:wrap;gap:6px;alig
 <nav id="bnav"><button data-t="hm" class="on"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg></i>الرئيسية</button><button data-t="cv"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4h16v12H9l-5 4V4z"/><path d="M8 9h8M8 12h5"/></svg></i>محادثة</button><button data-t="wd"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 19 8 5l5.5 14m-9-5h7m4.5-2c3-2 5.5-.5 5.5 2V19m0-3h-3a1.5 1.5 0 0 0 0 3h3"/></svg></i>كلمات</button><button data-t="kd"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6c-1-3 2-5 3-3"/><circle cx="12" cy="13" r="8"/><path d="M9 12h.01m5.99 0H15m-6 4c1.5 2 4.5 2 6 0"/></svg></i>أطفال</button><button id="more"><i aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h16M4 12h16M4 19h16"/></svg></i>المزيد</button></nav>
 <div id="scrim"></div>
 <div id="login"><div class="lcard"><div style="font-size:2.4rem;text-align:center">🎓</div><h2>أهلًا بيك</h2><div class="mute" style="text-align:center">اضغط الزرار ده وادخل بحساب Google بتاعك، من غير ما تكتب حاجة</div>
+<section id="learn-browser-help" class="learn-browser-help" hidden aria-label="فتح الكورس في المتصفح">
+<p>لو فاتح الكورس من واتساب أو تيليجرام، تسجيل الدخول بجوجل ممكن ما يشتغلش جوّه التطبيق. من قائمة التطبيق اختار «فتح في المتصفح»، أو انسخ اللينك وافتحه في Chrome أو Safari.</p>
+<button type="button" class="b" id="learn-copy">انسخ لينك الكورس</button>
+<input id="learn-url" aria-label="لينك الكورس" readonly hidden dir="ltr" type="url" value="https://workjobs1724-edu.github.io/english-speaking-practice/">
+<div id="learn-copy-status" role="status"></div>
+</section>
 <div id="gbtn" style="display:flex;justify-content:center;min-height:44px;direction:ltr"></div><div class="lerr" id="lerr"></div><a class="owner-entry" href="?admin=1">لوحة المتابعة</a>
 <div class="priv">🔒 بنسجّل إيميلك (اللي بيأكّده Google) وتاريخ دخولك وعدد زياراتك ونتيجة اختبار تحديد المستوى، وصاحب الموقع بس هو اللي بيشوفها. مش بنشوف باسورد حسابك ومش بنوصل لأي حاجة تانية في حسابك. <a href="#privacy" id="plink">سياسة الخصوصية</a></div></div></div>
 <div id="privpage"><div class="lcard" style="margin:auto"><h2>سياسة الخصوصية</h2><div class="priv" style="font-size:.9rem">
@@ -2739,7 +2746,19 @@ function applySrv(r){if(r&&r.ok){P.srv={tests:r.tests,next:r.nextVersion};P.off=
 function avatar(){const a=$('#av');a.textContent=P.email?P.email[0]:'؟'}
 const GCID="673778476902-nuh30uf8r9sntk9nqus6udb8hdj24coa.apps.googleusercontent.com";
 function loadGsi(cb){if(window.google&&google.accounts&&google.accounts.id)return cb();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=cb;sc.onerror=()=>{$('#lerr').textContent='مقدرناش نحمّل زرار Google. اتأكد من النت وافتح الصفحة تاني.'};document.head.appendChild(sc)}
-function loginUI(msg){const L=$('#login');L.classList.add('on');$('#lerr').textContent=msg||'';
+function learnerBrowserHelp(){
+ const ua=navigator.userAgent;
+ const androidWebView=/Android/i.test(ua)&&(/\bwv\b/i.test(ua)||/Version\/4\.0.*Chrome/i.test(ua));
+ const iosWebView=/iPhone|iPad|iPod/i.test(ua)&&/AppleWebKit/i.test(ua)&&!/Safari|CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+ if(!(/Telegram|WhatsApp/i.test(ua)||androidWebView||iosWebView))return;
+ const help=$('#learn-browser-help'),link=$('#learn-url'),status=$('#learn-copy-status');
+ help.hidden=false;
+ $('#learn-copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(link.value);status.textContent='اللينك اتنسخ. افتح متصفح الموبايل والصقه هناك.'}
+  catch(e){link.hidden=false;link.focus();link.select();status.textContent='اضغط مطوّلًا على اللينك وانسخه يدويًا.'}
+ };
+}
+function loginUI(msg){const L=$('#login');L.classList.add('on');$('#lerr').textContent=msg||'';learnerBrowserHelp();
  loadGsi(()=>{google.accounts.id.initialize({client_id:GCID,callback:onCred,use_fedcm_for_prompt:true});google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill',width:280,logo_alignment:'left'})})}
 async function onCred(resp){const er=$('#lerr');er.textContent='ثانية واحدة...';
  const r=await api({a:'login',cred:resp.credential});er.textContent='';
